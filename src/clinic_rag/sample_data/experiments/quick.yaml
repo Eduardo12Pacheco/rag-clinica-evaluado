@@ -1,0 +1,16 @@
+schema: clinic_rag.experiment-spec/v1
+name: quick
+dataset: golden.v1
+categories: [single_hop, multi_hop, paraphrase]
+corpus: [kb, kb-internal, adversarial]
+models:
+  embeddings: fake
+  reranker: fake
+selection_metric: ndcg
+reference_k: 5
+grid:
+  chunking: [fixed_400_80, markdown_600]
+  analyzer: [fold_stem]
+  retrieval: [bm25, hybrid]
+  rerank: [false]
+  k: [5]

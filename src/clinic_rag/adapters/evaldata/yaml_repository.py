@@ -12,6 +12,7 @@ from clinic_rag.adapters.evaldata.facts import load_facts_file
 from clinic_rag.application.evaluation.calibration import CalibrationItem, build_calibration
 from clinic_rag.application.evaluation.dataset import Dataset, build_dataset
 from clinic_rag.application.evaluation.gold import Facts
+from clinic_rag.application.experiments.spec import ExperimentSpec, build_experiment_spec
 from clinic_rag.domain.errors import DatasetError
 
 DEFAULT_SAMPLE_DATA = Path(__file__).resolve().parents[2] / "sample_data"
@@ -50,9 +51,18 @@ class YamlDatasetRepository:
             raise DatasetError("the calibration set must be a YAML mapping")
         return build_calibration(raw)
 
-    def load_experiment_spec(self, name_or_path: str) -> Any:
-        """Load an experiment spec (implemented by T13)."""
-        raise DatasetError(f"experiment specs are available after T13: {name_or_path}")
+    def load_experiment_spec(self, name_or_path: str) -> ExperimentSpec:
+        """Load a bundled preset name or an explicit YAML experiment spec."""
+        candidate = Path(name_or_path)
+        path = (
+            candidate
+            if candidate.is_file()
+            else self._root / "experiments" / f"{name_or_path}.yaml"
+        )
+        if not path.exists():
+            raise DatasetError(f"experiment spec does not exist: {name_or_path}")
+        raw, _ = _read_yaml(path)
+        return build_experiment_spec(raw)
 
 
 def _read_yaml(path: Path) -> tuple[Any, str]:
