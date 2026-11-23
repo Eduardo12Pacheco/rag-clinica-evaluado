@@ -44,7 +44,11 @@ def test_doctor_text_output_reports_ok(seeded_home: Path) -> None:
 
 
 def test_doctor_treats_a_missing_ui_as_a_warning(tmp_path: Path) -> None:
-    result = _invoke(tmp_path, "doctor", "--offline", "--json")
+    result = runner.invoke(
+        app,
+        ["--home", str(tmp_path), "--fake", "doctor", "--offline", "--json"],
+        env={"CLINIC_UI_DIR": str(tmp_path / "no-ui")},
+    )
 
     assert result.exit_code == 0, result.output + str(result.exception)
     checks = {item["name"]: item for item in json.loads(result.stdout)["checks"]}

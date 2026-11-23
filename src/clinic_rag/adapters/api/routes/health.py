@@ -21,7 +21,7 @@ def ui_built(ui_dir: Path | None) -> bool:
     """Return whether a built SPA ``index.html`` is available."""
     if ui_dir is not None:
         return (ui_dir / "index.html").is_file()
-    return (Path(__file__).resolve().parents[2] / "web" / "static" / "index.html").is_file()
+    return (Path(__file__).resolve().parents[3] / "web" / "static" / "index.html").is_file()
 
 
 def _migrations_at_head(services: Services) -> bool:

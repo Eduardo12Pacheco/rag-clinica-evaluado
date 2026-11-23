@@ -40,3 +40,15 @@ def test_ready_reports_every_dependency_after_seed(client) -> None:
     assert payload["chat"]["ok"] is True
     assert payload["ui_built"] is False
     assert payload["migrations"] is True
+
+
+def test_ready_reports_the_built_spa(tmp_path: Path) -> None:
+    ui_dir = tmp_path / "ui"
+    ui_dir.mkdir()
+    (ui_dir / "index.html").write_text('<!doctype html><div id="root"></div>', encoding="utf-8")
+    app = create_app(Settings(home=tmp_path, fake=True, ui_dir=ui_dir))
+    with TestClient(app) as client:
+        response = client.get("/api/v1/ready")
+
+    assert response.status_code == 503  # unseeded, but the SPA build is detected
+    assert response.json()["ui_built"] is True

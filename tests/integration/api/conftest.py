@@ -31,7 +31,7 @@ def seeded_home(tmp_path: Path) -> Path:
 @pytest.fixture
 def api_app(seeded_home: Path):
     """Application bound to the seeded temporary home."""
-    app = create_app(Settings(home=seeded_home, fake=True))
+    app = create_app(Settings(home=seeded_home, fake=True, ui_dir=seeded_home / "no-ui"))
     try:
         yield app
     finally:
