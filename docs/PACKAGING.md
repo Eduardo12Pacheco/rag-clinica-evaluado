@@ -207,3 +207,8 @@ publica el release con `gh release create`.
   Log del plan, no se estiman.
 - La UI debe construirse antes del bundle; el script la construye si falta el
   `index.html`.
+- **Release v0.1.0 pendiente de verificación externa:** al cierre de esta ronda
+  GitHub Actions no inició ningún job por un bloqueo de facturación de la
+  cuenta; los bundles de Windows/macOS y la publicación del release no se
+  pudieron verificar. Los artefactos Linux sí se construyeron y probaron
+  localmente.

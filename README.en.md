@@ -147,6 +147,7 @@ Captured by `scripts/capture_media.py` from the real app with fake models; final
 - Real-model numbers come from a single machine (RTX 4060 8 GB) on one date; real models are not bundled.
 - BM25 is lexical for Spanish; paraphrases depend on the embedder. The ONNX reranker is optional and downloaded on demand.
 - Windows and macOS bundles are produced in CI; only the Linux x64 bundle was validated locally in this round.
+- **v0.1.0 release pending:** GitHub Actions refuses to start jobs due to an account billing lock, so the three-OS matrix and the release publication could not be verified.
 - The assistant does not serve patient channels: it is the knowledge service that the WhatsApp, voice and email repositories could call.
 
 ## License

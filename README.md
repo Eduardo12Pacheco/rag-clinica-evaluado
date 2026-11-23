@@ -147,6 +147,7 @@ Capturadas por `scripts/capture_media.py` desde la app real con modelos fake; la
 - Las cifras con modelos reales provienen de una sola máquina (RTX 4060 8 GB) y de una fecha concreta; los modelos reales no se incluyen en el paquete.
 - BM25 es léxico para español; las paráfrasis dependen del embedder. El reranker ONNX es opcional y se descarga bajo demanda.
 - Los bundles de Windows y macOS se producen en CI; en esta ronda solo se validó localmente el bundle Linux x64.
+- **Release v0.1.0 pendiente:** GitHub Actions no inicia jobs por un bloqueo de facturación de la cuenta; la matriz de los tres sistemas y la publicación del release no se pudieron verificar.
 - El asistente no atiende canales de pacientes: es el servicio de conocimiento que los repositorios de WhatsApp, voz y correo podrían consultar.
 
 ## Licencia
