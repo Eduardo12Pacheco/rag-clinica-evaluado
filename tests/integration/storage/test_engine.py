@@ -60,7 +60,7 @@ def test_run_migrations_is_idempotent(tmp_path: Path) -> None:
 
     with engine.connect() as conn:
         versions = conn.exec_driver_sql("SELECT version_num FROM alembic_version").fetchall()
-    assert versions == [("0001_core",)]
+    assert versions == [("0002_auth",)]
 
 
 def test_create_checkpointer_persists_for_a_thread(tmp_path: Path) -> None:

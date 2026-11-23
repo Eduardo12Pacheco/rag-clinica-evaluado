@@ -17,6 +17,7 @@ from dataclasses import dataclass
 from typing import Protocol
 
 from mcp.server import MCPServer
+from mcp.server.transport_security import TransportSecuritySettings
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from clinic_rag.adapters.mcp.server import build_mcp_server
@@ -33,6 +34,32 @@ class ApiKeyVerifier(Protocol):
     def verify(self, bearer: str) -> Role | None:
         """Return the role bound to the key, or ``None`` when it is invalid."""
         ...
+
+
+class RepositoryApiKeyVerifier:
+    """Adapt the SQLite auth repository to the MCP bearer guard (T15).
+
+    The repository returns the fixed role of a live key (``patient`` or
+    ``operator``); revoked or unknown keys return ``None`` and the mount answers
+    401. This class deliberately depends on a structural protocol instead of
+    importing the storage adapter, so the MCP package stays independent.
+    """
+
+    def __init__(self, repository: object) -> None:
+        self._repository = repository
+
+    def verify(self, bearer: str) -> Role | None:
+        """Return the role bound to ``bearer`` or ``None`` when invalid."""
+        verify = getattr(self._repository, "verify_api_key", None)
+        if verify is None:  # pragma: no cover - misconfiguration guard
+            return None
+        role = verify(bearer)
+        if role is None:
+            return None
+        try:
+            return Role(str(role))
+        except ValueError:  # pragma: no cover - repository validates roles
+            return None
 
 
 @dataclass(frozen=True)
@@ -133,7 +160,12 @@ class _SlashNormalizer:
         await self._app(scope, receive, send)
 
 
-def build_mcp_mount(rag: ClinicRag, verifier: ApiKeyVerifier) -> McpMount:
+def build_mcp_mount(
+    rag: ClinicRag,
+    verifier: ApiKeyVerifier,
+    *,
+    transport_security: TransportSecuritySettings | None = None,
+) -> McpMount:
     """Build ``/mcp/patient`` and ``/mcp/operator`` apps with their lifespan."""
     patient = _role_server(rag, Role.PATIENT)
     operator = _role_server(rag, Role.OPERATOR)
@@ -143,12 +175,14 @@ def build_mcp_mount(rag: ClinicRag, verifier: ApiKeyVerifier) -> McpMount:
             verifier=verifier,
             allowed_roles=frozenset({Role.PATIENT, Role.OPERATOR}),
             mount=PATIENT_PATH,
+            transport_security=transport_security,
         ),
         OPERATOR_PATH: _guard(
             operator,
             verifier=verifier,
             allowed_roles=frozenset({Role.OPERATOR}),
             mount=OPERATOR_PATH,
+            transport_security=transport_security,
         ),
     }
 
@@ -172,8 +206,11 @@ def _guard(
     verifier: ApiKeyVerifier,
     allowed_roles: frozenset[Role],
     mount: str,
+    transport_security: TransportSecuritySettings | None,
 ) -> ASGIApp:
-    starlette_app = server.streamable_http_app(streamable_http_path="/")
+    starlette_app = server.streamable_http_app(
+        streamable_http_path="/", transport_security=transport_security
+    )
     return _BearerGuard(
         _SlashNormalizer(starlette_app),
         verifier=verifier,
@@ -187,5 +224,6 @@ __all__ = [
     "PATIENT_PATH",
     "ApiKeyVerifier",
     "McpMount",
+    "RepositoryApiKeyVerifier",
     "build_mcp_mount",
 ]

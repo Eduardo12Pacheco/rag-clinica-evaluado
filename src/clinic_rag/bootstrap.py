@@ -24,6 +24,7 @@ from clinic_rag.adapters.parsers.registry import ParserRegistry
 from clinic_rag.adapters.parsers.sidecar import YamlSidecarReader
 from clinic_rag.adapters.rerank.factory import build_reranker
 from clinic_rag.adapters.storage.audit_repo import SqlAuditLog
+from clinic_rag.adapters.storage.auth_repo import AuthRepository
 from clinic_rag.adapters.storage.checkpointer import create_checkpointer
 from clinic_rag.adapters.storage.clock import SystemClock
 from clinic_rag.adapters.storage.engine import make_engine, run_migrations
@@ -71,6 +72,7 @@ class Container:
     graph_deps: GraphDeps
     runner: RagRunner
     checkpointer: Any
+    auth: AuthRepository
 
     @property
     def vector_backend(self) -> str:
@@ -139,6 +141,7 @@ def build_container(settings: Settings) -> Container:
         },
     )
     runner = RagRunner(graph_deps, checkpointer=checkpointer)
+    auth = AuthRepository(engine, clock=clock)
     return Container(
         settings=settings,
         engine=engine,
@@ -158,6 +161,7 @@ def build_container(settings: Settings) -> Container:
         graph_deps=graph_deps,
         runner=runner,
         checkpointer=checkpointer,
+        auth=auth,
     )
 
 
