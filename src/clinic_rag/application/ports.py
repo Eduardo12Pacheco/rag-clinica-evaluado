@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
 from pathlib import Path
-from typing import Any, Literal, Protocol, TypeVar
+from typing import Any, Literal, Protocol
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -302,25 +302,22 @@ class LlmTask(StrEnum):
     JUDGE_ANSWER = "judge_answer"
 
 
-T = TypeVar("T", bound=BaseModel)
-
-
 @dataclass(frozen=True)
-class JsonRequest:
+class JsonRequest[T: BaseModel]:
     """A typed JSON-in/JSON-out request to a chat model."""
 
     task: LlmTask
     system: str
     user_json: dict[str, Any]
-    schema: type[BaseModel]
+    schema: type[T]
     max_tokens: int = 768
 
 
 @dataclass(frozen=True)
-class JsonResult:
+class JsonResult[T: BaseModel]:
     """A validated JSON response plus usage and latency."""
 
-    value: BaseModel
+    value: T
     usage: TokenUsage
     latency_ms: float
     raw: str
@@ -367,7 +364,7 @@ class ChatModelPort(Protocol):
         """Human-readable model name used in traces."""
         ...
 
-    def complete_json(self, request: JsonRequest) -> JsonResult:
+    def complete_json[T: BaseModel](self, request: JsonRequest[T]) -> JsonResult[T]:
         """Run one structured task and validate its output."""
         ...
 
