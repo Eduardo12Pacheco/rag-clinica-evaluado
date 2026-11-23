@@ -8,10 +8,14 @@ import { EmptyState } from "./components/ui/EmptyState";
 import { PageHeader } from "./components/ui/PageHeader";
 import { Skeleton } from "./components/ui/Skeleton";
 import { t, type TranslationKey } from "./i18n/es-EC";
+import { AuditoriaPage } from "./screens/auditoria/AuditoriaPage";
 import { DocumentosPage } from "./screens/documentos/DocumentosPage";
 import { DocumentViewerPage } from "./screens/documentos/DocumentViewerPage";
+import { EvaluacionPage } from "./screens/evaluacion/EvaluacionPage";
+import { ExperimentosPage } from "./screens/experimentos/ExperimentosPage";
 import { LoginPage } from "./screens/login/LoginPage";
 import { PlaygroundPage } from "./screens/playground/PlaygroundPage";
+import { TrazasPage } from "./screens/trazas/TrazasPage";
 
 /** Redirect anonymous visitors to /login while the session query resolves. */
 function RequireAuth() {
@@ -70,10 +74,11 @@ export function AppRoutes() {
           <Route index element={<PlaygroundPage />} />
           <Route path="documentos" element={<DocumentosPage />} />
           <Route path="documentos/:id" element={<DocumentViewerPage />} />
-          <Route path="experimentos" element={<SectionPlaceholder titleKey="nav.experimentos" />} />
-          <Route path="auditoria" element={<SectionPlaceholder titleKey="nav.auditoria" />} />
-          <Route path="trazas" element={<SectionPlaceholder titleKey="nav.trazas" />} />
-          <Route path="evaluacion" element={<SectionPlaceholder titleKey="nav.evaluacion" />} />
+          <Route path="experimentos" element={<ExperimentosPage />} />
+          <Route path="auditoria" element={<AuditoriaPage />} />
+          <Route path="trazas" element={<TrazasPage />} />
+          <Route path="trazas/:id" element={<TrazasPage />} />
+          <Route path="evaluacion" element={<EvaluacionPage />} />
           <Route path="ajustes" element={<SectionPlaceholder titleKey="nav.ajustes" />} />
         </Route>
       </Route>
