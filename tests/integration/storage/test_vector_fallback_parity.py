@@ -14,6 +14,7 @@ from clinic_rag.adapters.storage.vector_index import (
     BruteForceIndex,
     SqliteVecIndex,
     ensure_profile,
+    make_vector_index,
 )
 from clinic_rag.application.ports import EmbeddingWrite
 from clinic_rag.domain.models import EmbeddingProfile
@@ -80,8 +81,11 @@ def test_fallback_parity_top5_and_clearance(tmp_path: Path) -> None:
         pytest.skip("interpreter cannot load SQLite extensions")
     brute_engine = _build_engine(tmp_path / "brute.db")
 
-    vec_index = SqliteVecIndex(vec_engine)
-    brute_index = BruteForceIndex(brute_engine)
+    vec_index = make_vector_index(vec_engine)
+    brute_engine.info["vec_available"] = False
+    brute_index = make_vector_index(brute_engine)
+    assert isinstance(vec_index, SqliteVecIndex)
+    assert isinstance(brute_index, BruteForceIndex)
     vec_index.ensure(PROFILE)
     brute_index.ensure(PROFILE)
 

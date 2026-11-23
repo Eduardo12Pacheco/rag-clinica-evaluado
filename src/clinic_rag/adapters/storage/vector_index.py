@@ -203,7 +203,13 @@ class SqliteVecIndex:
                 "ORDER BY distance",
                 (serialize_vector(vector), limit, max_clearance),
             ).fetchall()
-        return [Hit(chunk_rowid=int(row[0]), score=1.0 - float(row[1])) for row in rows]
+        return [
+            Hit(
+                chunk_rowid=int(row[0]),
+                score=0.0 if row[1] is None else 1.0 - float(row[1]),
+            )
+            for row in rows
+        ]
 
     def rebuild(self, profile: EmbeddingProfile) -> int:
         """Rebuild the vec0 table from ``chunk_embeddings``."""
