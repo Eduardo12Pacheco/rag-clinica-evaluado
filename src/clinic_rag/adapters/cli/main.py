@@ -29,6 +29,7 @@ from clinic_rag.adapters.cli.commands.models import register as register_models
 from clinic_rag.adapters.cli.commands.search import register as register_search
 from clinic_rag.adapters.cli.commands.seed import register as register_seed
 from clinic_rag.adapters.cli.commands.serve import register as register_serve
+from clinic_rag.adapters.cli.commands.ui import register as register_ui
 from clinic_rag.adapters.cli.commands.users import register as register_users
 from clinic_rag.application.ports import DocumentFilters
 from clinic_rag.bootstrap import Container, build_container
@@ -364,6 +365,7 @@ register_doctor(app, container=_container)
 register_config(app, container=_container)
 register_users(app, container=_container)
 register_serve(app)
+register_ui(app)
 register_api(app)
 register_eval(app)
 register_experiment(app)

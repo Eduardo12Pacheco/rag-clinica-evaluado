@@ -80,9 +80,12 @@ build = [
     "pyinstaller-hooks-contrib>=2026.10",
 ]
 
+[tool.hatch.build]
+# Built UI assets are git-ignored but must ship in the wheel and the sdist (T16, S62).
+artifacts = ["src/clinic_rag/web/static/**"]
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/clinic_rag"]
-artifacts = ["src/clinic_rag/web/static/**"]
 
 [tool.hatch.build.targets.sdist]
 include = ["src/clinic_rag", "tests", "docs", "examples", "README.md", "LICENSE"]
