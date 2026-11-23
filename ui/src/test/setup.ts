@@ -1,15 +1,31 @@
 import "@testing-library/jest-dom/vitest";
 
 import { cleanup } from "@testing-library/react";
-import { afterEach } from "vitest";
+import { setupServer } from "msw/node";
+import { afterAll, afterEach, beforeAll } from "vitest";
+
+import { setCsrfToken } from "../api/client";
+import { handlers } from "./handlers";
+
+export const server = setupServer(...handlers);
+
+beforeAll(() => {
+  server.listen();
+});
 
 afterEach(() => {
+  server.resetHandlers();
   cleanup();
+  setCsrfToken(undefined);
   try {
     window.localStorage.clear();
   } catch {
     // ignore storage failures in jsdom
   }
+});
+
+afterAll(() => {
+  server.close();
 });
 
 // jsdom is missing a few browser APIs Radix and matchMedia rely on.
