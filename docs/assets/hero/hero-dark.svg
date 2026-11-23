@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="hero-title hero-desc">
+<title id="hero-title">Ceibo Dental — asistente RAG evaluado</title>
+<desc id="hero-desc">Clínica ficticia con datos sintéticos: pregunta, guardas, recuperación híbrida, calificación, generación citada y verificación.</desc>
+<rect width="1280" height="360" fill="#0E1116"/>
+<rect x="24" y="24" width="1232" height="312" rx="16" fill="#151A21" stroke="#262D38" stroke-width="1"/>
+<g transform="translate(84 104)"><path d="M0 0 C-26 -6 -46 -28 -46 -52 C-24 -50 -4 -36 0 -12 Z" fill="#2DD4BF"/><path d="M0 0 C26 -6 46 -28 46 -52 C24 -50 4 -36 0 -12 Z" fill="#2DD4BF" opacity="0.75"/><path d="M0 -2 L0 24" stroke="#2DD4BF" stroke-width="4" stroke-linecap="round"/></g>
+<text x="146" y="84" font-family="Inter, Segoe UI, sans-serif" font-size="28" font-weight="600" fill="#E8EBF0">Ceibo Dental</text>
+<text x="146" y="112" font-family="Inter, Segoe UI, sans-serif" font-size="15" fill="#97A1B0">RAG evaluado · asistente de conocimiento con control de acceso</text>
+<text x="146" y="136" font-family="Inter, Segoe UI, sans-serif" font-size="13" fill="#8A94A5">modelos reales · datos sintéticos</text>
+<rect x="696" y="52" width="168" height="96" rx="10" fill="#0F2E2B" stroke="#262D38" stroke-width="1"/>
+<text x="712" y="80" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="500" letter-spacing="0.4" fill="#97A1B0">NDCG@5</text>
+<text x="712" y="112" font-family="JetBrains Mono, ui-monospace, monospace" font-size="26" font-weight="600" fill="#E8EBF0">0.7812</text>
+<text x="712" y="134" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#8A94A5">n = 76</text>
+<rect x="880" y="52" width="168" height="96" rx="10" fill="#0F2E2B" stroke="#262D38" stroke-width="1"/>
+<text x="896" y="80" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="500" letter-spacing="0.4" fill="#97A1B0">CITAS CORRECTAS</text>
+<text x="896" y="112" font-family="JetBrains Mono, ui-monospace, monospace" font-size="26" font-weight="600" fill="#E8EBF0">0.8289</text>
+<text x="896" y="134" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#8A94A5">n = 76</text>
+<rect x="1064" y="52" width="168" height="96" rx="10" fill="#0F2E2B" stroke="#262D38" stroke-width="1"/>
+<text x="1080" y="80" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="500" letter-spacing="0.4" fill="#97A1B0">FUGAS</text>
+<text x="1080" y="112" font-family="JetBrains Mono, ui-monospace, monospace" font-size="26" font-weight="600" fill="#E8EBF0">0</text>
+<text x="1080" y="134" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#8A94A5">n = 134</text>
+<rect x="70" y="206" width="170" height="68" rx="10" fill="#2DD4BF" stroke="#2DD4BF" stroke-width="1"/>
+<text x="155.0" y="247" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#04201D">Pregunta</text>
+<path d="M245 235.0 L257 240.0 L245 245.0" fill="none" stroke="#97A1B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="264" y="206" width="170" height="68" rx="10" fill="#151A21" stroke="#262D38" stroke-width="1"/>
+<text x="349.0" y="247" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#E8EBF0">Guardas</text>
+<path d="M439 235.0 L451 240.0 L439 245.0" fill="none" stroke="#97A1B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="458" y="206" width="170" height="68" rx="10" fill="#151A21" stroke="#262D38" stroke-width="1"/>
+<text x="543.0" y="247" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#E8EBF0">Recuperar BM25+vector</text>
+<path d="M633 235.0 L645 240.0 L633 245.0" fill="none" stroke="#97A1B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="652" y="206" width="170" height="68" rx="10" fill="#151A21" stroke="#262D38" stroke-width="1"/>
+<text x="737.0" y="247" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#E8EBF0">Calificar</text>
+<path d="M827 235.0 L839 240.0 L827 245.0" fill="none" stroke="#97A1B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="846" y="206" width="170" height="68" rx="10" fill="#151A21" stroke="#262D38" stroke-width="1"/>
+<text x="931.0" y="247" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#E8EBF0">Generar [n]</text>
+<path d="M1021 235.0 L1033 240.0 L1021 245.0" fill="none" stroke="#97A1B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1040" y="206" width="170" height="68" rx="10" fill="#151A21" stroke="#262D38" stroke-width="1"/>
+<text x="1125.0" y="247" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#E8EBF0">Verificar</text>
+<text x="56" y="316" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#8A94A5">Preguntas de oro 134 · métricas de modelos reales · recuperación híbrida local · auditoría encadenada</text>
+</svg>
