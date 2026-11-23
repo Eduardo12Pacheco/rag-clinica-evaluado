@@ -8,7 +8,10 @@ import { EmptyState } from "./components/ui/EmptyState";
 import { PageHeader } from "./components/ui/PageHeader";
 import { Skeleton } from "./components/ui/Skeleton";
 import { t, type TranslationKey } from "./i18n/es-EC";
+import { DocumentosPage } from "./screens/documentos/DocumentosPage";
+import { DocumentViewerPage } from "./screens/documentos/DocumentViewerPage";
 import { LoginPage } from "./screens/login/LoginPage";
+import { PlaygroundPage } from "./screens/playground/PlaygroundPage";
 
 /** Redirect anonymous visitors to /login while the session query resolves. */
 function RequireAuth() {
@@ -39,10 +42,6 @@ function SectionPlaceholder({ titleKey, body }: { titleKey: TranslationKey; body
   );
 }
 
-function PlaygroundHome() {
-  return <SectionPlaceholder titleKey="nav.playground" />;
-}
-
 function NotFoundPage() {
   return (
     <div className="flex min-h-full flex-col bg-bg">
@@ -68,8 +67,9 @@ export function AppRoutes() {
       <Route path="/login" element={<LoginPage />} />
       <Route element={<RequireAuth />}>
         <Route element={<AppShell />}>
-          <Route index element={<PlaygroundHome />} />
-          <Route path="documentos" element={<SectionPlaceholder titleKey="nav.documentos" />} />
+          <Route index element={<PlaygroundPage />} />
+          <Route path="documentos" element={<DocumentosPage />} />
+          <Route path="documentos/:id" element={<DocumentViewerPage />} />
           <Route path="experimentos" element={<SectionPlaceholder titleKey="nav.experimentos" />} />
           <Route path="auditoria" element={<SectionPlaceholder titleKey="nav.auditoria" />} />
           <Route path="trazas" element={<SectionPlaceholder titleKey="nav.trazas" />} />
