@@ -167,8 +167,8 @@ wheel o en los bundles: se descargan bajo demanda y se verifican con SHA-256.
 
 | Componente | Versión / revisión | Licencia | URL | SHA-256 |
 |---|---|---|---|---|
-| Ollama `bge-m3` | `latest` (1.16 GB) | MIT | https://registry.ollama.ai/v2/library/bge-m3/manifests/latest | verificado por el digest OCI de Ollama |
-| Ollama `qwen2.5:7b-instruct` | `7b-instruct` (4.68 GB) | Apache-2.0 | https://registry.ollama.ai/v2/library/qwen2.5/manifests/7b-instruct | verificado por el digest OCI de Ollama |
+| Ollama `bge-m3` | `latest` (1.16 GB) | MIT | https://registry.ollama.ai/v2/library/bge-m3/manifests/latest | `7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab` |
+| Ollama `qwen2.5:7b-instruct` | `7b-instruct` (4.68 GB) | Apache-2.0 | https://registry.ollama.ai/v2/library/qwen2.5/manifests/7b-instruct | `845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e` |
 | Reranker `tokenizer.json` | revisión `1427fd652930e4ba29e8149678df786c240d8825` | Apache-2.0 | https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1 | `62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626` |
 | Reranker `onnx/model_quint8_avx2.onnx` | misma revisión (118,620,016 B) | Apache-2.0 | https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1 | `6c2513767fb63d008a4377bef7a7a3555433d9436342bb53e35a3a72ffc52d4b` |
 | Reranker `onnx/model_qint8_arm64.onnx` | misma revisión (118,620,017 B) | Apache-2.0 | https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1 | `1825907d6c1a9001ff78124780bbde20a614a8c3df3b63409cf3c72c6fe5c8b4` |
