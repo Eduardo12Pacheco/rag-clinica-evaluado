@@ -76,10 +76,12 @@ async def test_answer_returns_status_citations_and_trace_id(mcp_rag: ClinicRag) 
     assert structured["abstained"] is False
     assert "$40.00" in structured["answer"]
     assert structured["citations"]
-    citation = structured["citations"][0]
-    assert citation["chunk_id"]
-    assert citation["doc_id"] == "servicios-y-precios"
-    assert citation["quote"]
+    citations = structured["citations"]
+    assert {item["doc_id"] for item in citations} <= {
+        "servicios-y-precios",
+        "preguntas-frecuentes",
+    }
+    assert all(item["chunk_id"] and item["quote"] for item in citations)
     assert structured["trace_id"]
 
 

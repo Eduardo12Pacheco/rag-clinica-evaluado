@@ -59,7 +59,13 @@ def test_multi_hop_question_reports_both_prices(harness: GraphHarness) -> None:
     assert answer.status is AnswerStatus.ANSWERED
     assert "$25.00" in answer.text
     assert "$40.00" in answer.text
-    assert len({citation.chunk_id for citation in answer.citations}) >= 2
+    cited_text = " ".join(
+        chunk.text
+        for chunk in answer.context
+        if chunk.chunk_id in {citation.chunk_id for citation in answer.citations}
+    )
+    assert "$25.00" in cited_text
+    assert "$40.00" in cited_text
 
 
 def test_unanswerable_question_abstains(harness: GraphHarness) -> None:

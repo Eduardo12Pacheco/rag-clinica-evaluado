@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any
 
 from clinic_rag.adapters.llm.scripted import ScriptedChatModel
@@ -93,7 +93,13 @@ def build_graph_harness(  # noqa: PLR0913 - explicit test wiring
         audit=retrieval_harness.audit,
         clock=retrieval_harness.clock,
         ids=SequentialIds(),
-        settings=GraphSettings.from_settings(retrieval_harness.settings),
+        # Scripted scenarios assert a fixed candidate order; pin the retrieval
+        # mode to hybrid so they test graph mechanics independently of the
+        # product default (vector since T20).
+        settings=replace(
+            GraphSettings.from_settings(retrieval_harness.settings),
+            mode=RetrievalMode.HYBRID,
+        ),
         judges=dict(judges or {}),
         conversations=conversations,
         models={"chat": chat.name},
