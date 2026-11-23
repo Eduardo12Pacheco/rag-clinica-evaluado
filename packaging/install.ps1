@@ -178,11 +178,14 @@ try {
     if (Test-Path -LiteralPath $staging) {
         Remove-Item -LiteralPath $staging -Recurse -Force
     }
-    if (Get-Command tar -ErrorAction SilentlyContinue) {
-        New-Item -ItemType Directory -Path $staging -Force | Out-Null
+    New-Item -ItemType Directory -Path $staging -Force | Out-Null
+    if ($Archive.EndsWith(".zip", [System.StringComparison]::OrdinalIgnoreCase)) {
+        # The windows-x64 release asset is a zip; bsdtar's -z flag is gzip-only.
+        Expand-Archive -LiteralPath $archivePath -DestinationPath $staging -Force
+    } elseif (Get-Command tar -ErrorAction SilentlyContinue) {
         tar -xzf $archivePath -C $staging
     } else {
-        Expand-Archive -LiteralPath $archivePath -DestinationPath $staging -Force
+        throw "missing required tool: tar or Expand-Archive"
     }
     $binary = Join-Path $staging "clinic-rag\clinic-rag.exe"
     if (-not (Test-Path -LiteralPath $binary)) {
