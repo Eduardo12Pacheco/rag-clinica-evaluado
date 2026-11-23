@@ -140,14 +140,14 @@ export interface GuardOutcome {
 }
 
 export interface TokenUsage {
-  prompt_tokens: number;
-  completion_tokens: number;
-  total_tokens: number;
+  prompt: number;
+  completion: number;
 }
 
 export interface GroundednessSummary {
   supported: number;
   total: number;
+  citation_accuracy: number;
   judge: string;
   sentences: { index: number; supported: boolean; reason: string }[];
 }
@@ -217,8 +217,27 @@ export interface DocumentSummary {
 }
 
 export interface DocumentDetail extends DocumentSummary {
+  source_path?: string | null;
+  created_at?: string;
   canonical_text?: string;
   metadata?: Record<string, unknown>;
+}
+
+export interface DocumentListFilters {
+  q?: string;
+  classification?: Classification;
+  status?: string;
+  limit?: number;
+  offset?: number;
+}
+
+export interface IngestOutcome {
+  doc_id: string;
+  action: "added" | "updated" | "unchanged" | "quarantined" | "failed";
+  version: number;
+  n_chunks: number;
+  warnings: string[];
+  risk_flags: string[];
 }
 
 export interface VersionRow {
@@ -233,7 +252,7 @@ export interface VersionRow {
 
 export interface ChunkView {
   chunk_id: string;
-  document_id: string;
+  doc_id: string;
   version: number;
   ordinal: number;
   text: string;
@@ -243,6 +262,7 @@ export interface ChunkView {
   page: number | null;
   classification: Classification;
   risk_flags: string[];
+  token_estimate: number;
 }
 
 export interface Paginated<T> {

@@ -1,7 +1,15 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { api, setCsrfToken } from "./client";
-import type { CurrentUser, LoginResponse, ModelStatus, ReadyResponse } from "./types";
+import type {
+  CurrentUser,
+  DocumentListFilters,
+  DocumentSummary,
+  IngestOutcome,
+  LoginResponse,
+  ModelStatus,
+  ReadyResponse,
+} from "./types";
 
 export const queryKeys = {
   me: ["me"] as const,
@@ -9,7 +17,8 @@ export const queryKeys = {
   models: ["models"] as const,
   documents: (filters?: Record<string, unknown>) => ["documents", filters ?? {}] as const,
   document: (id: string) => ["document", id] as const,
-  chunks: (id: string) => ["chunks", id] as const,
+  versions: (id: string) => ["versions", id] as const,
+  chunks: (id: string, version?: number) => ["chunks", id, version ?? "current"] as const,
   experiments: ["experiments"] as const,
   experiment: (id: string) => ["experiment", id] as const,
   evalRuns: ["eval-runs"] as const,
@@ -74,5 +83,85 @@ export function useLogout() {
       setCsrfToken(undefined);
       queryClient.clear();
     },
+  });
+}
+
+export function useDocuments(filters: DocumentListFilters = {}) {
+  return useQuery<{ items: DocumentSummary[]; total: number }>({
+    queryKey: queryKeys.documents(filters as Record<string, unknown>),
+    queryFn: () => api.listDocuments(filters),
+  });
+}
+
+export function useDocument(id: string) {
+  return useQuery({
+    queryKey: queryKeys.document(id),
+    queryFn: () => api.getDocument(id),
+    enabled: id !== "",
+  });
+}
+
+export function useDocumentVersions(id: string) {
+  return useQuery({
+    queryKey: queryKeys.versions(id),
+    queryFn: () => api.getDocumentVersions(id),
+    enabled: id !== "",
+  });
+}
+
+export function useDocumentChunks(id: string, version?: number) {
+  return useQuery({
+    queryKey: queryKeys.chunks(id, version),
+    queryFn: () => api.getDocumentChunks(id, version),
+    enabled: id !== "",
+  });
+}
+
+function invalidateDocuments(queryClient: ReturnType<typeof useQueryClient>) {
+  void queryClient.invalidateQueries({ queryKey: ["documents"] });
+}
+
+export function useUploadDocument() {
+  const queryClient = useQueryClient();
+  return useMutation<IngestOutcome, Error, FormData>({
+    mutationFn: (body) => api.uploadDocument(body),
+    onSuccess: () => invalidateDocuments(queryClient),
+  });
+}
+
+export function useReingestDocument(id: string) {
+  const queryClient = useQueryClient();
+  return useMutation<IngestOutcome, Error, void>({
+    mutationFn: () => api.reingestDocument(id),
+    onSuccess: () => {
+      invalidateDocuments(queryClient);
+      void queryClient.invalidateQueries({ queryKey: queryKeys.document(id) });
+      void queryClient.invalidateQueries({ queryKey: ["chunks", id] });
+    },
+  });
+}
+
+export function useReleaseDocument(id: string) {
+  const queryClient = useQueryClient();
+  return useMutation<IngestOutcome, Error, void>({
+    mutationFn: () => api.releaseDocument(id),
+    onSuccess: () => {
+      invalidateDocuments(queryClient);
+      void queryClient.invalidateQueries({ queryKey: queryKeys.document(id) });
+    },
+  });
+}
+
+export function useDeleteDocument(id: string) {
+  const queryClient = useQueryClient();
+  return useMutation<void, Error, void>({
+    mutationFn: () => api.deleteDocument(id),
+    onSuccess: () => invalidateDocuments(queryClient),
+  });
+}
+
+export function useIndexEmbed() {
+  return useMutation<{ job_id: string }, Error, void>({
+    mutationFn: () => api.indexEmbed(),
   });
 }

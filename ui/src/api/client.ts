@@ -1,14 +1,21 @@
 import type {
   Answer,
   ApiErrorBody,
+  ChunkView,
   CurrentUser,
+  DocumentDetail,
+  DocumentListFilters,
+  DocumentSummary,
   HealthResponse,
+  IngestOutcome,
   LoginResponse,
   ModelStatus,
+  Paginated,
   QueryRequest,
   ReadyResponse,
   SearchRequest,
   SearchResponse,
+  VersionRow,
 } from "./types";
 import { API_BASE } from "./types";
 
@@ -44,6 +51,18 @@ export interface ApiClientOptions {
 }
 
 const UNSAFE_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
+
+/** Serialise defined filter values into a query string (D24 pagination). */
+export function buildQueryString(params: Record<string, string | number | undefined>): string {
+  const search = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (value !== undefined && value !== "") {
+      search.set(key, String(value));
+    }
+  }
+  const serialised = search.toString();
+  return serialised === "" ? "" : `?${serialised}`;
+}
 
 /** Resolve relative API paths against the current origin (Node fetch needs it). */
 export function resolveApiUrl(baseUrl: string, path: string): string {
@@ -141,6 +160,39 @@ export function createApiClient(options: ApiClientOptions = {}) {
     search: (body: SearchRequest) =>
       request<SearchResponse>("/search", { method: "POST", body }),
     modelsStatus: () => request<ModelStatus>("/models/status"),
+    listDocuments: (filters: DocumentListFilters = {}) =>
+      request<Paginated<DocumentSummary>>(
+        `/documents${buildQueryString({
+          q: filters.q,
+          classification: filters.classification,
+          status: filters.status,
+          limit: filters.limit,
+          offset: filters.offset,
+        })}`,
+      ),
+    getDocument: (id: string) =>
+      request<DocumentDetail>(`/documents/${encodeURIComponent(id)}`),
+    getDocumentVersions: (id: string) =>
+      request<Paginated<VersionRow>>(`/documents/${encodeURIComponent(id)}/versions`),
+    getDocumentChunks: (id: string, version?: number) =>
+      request<Paginated<ChunkView>>(
+        `/documents/${encodeURIComponent(id)}/chunks${buildQueryString({ version })}`,
+      ),
+    uploadDocument: (body: FormData) =>
+      request<IngestOutcome>("/documents", { method: "POST", body }),
+    reingestDocument: (id: string) =>
+      request<IngestOutcome>(`/documents/${encodeURIComponent(id)}/reingest`, {
+        method: "POST",
+        body: { allow_flagged: false },
+      }),
+    releaseDocument: (id: string) =>
+      request<IngestOutcome>(`/documents/${encodeURIComponent(id)}/release`, {
+        method: "POST",
+      }),
+    deleteDocument: (id: string) =>
+      request<void>(`/documents/${encodeURIComponent(id)}`, { method: "DELETE" }),
+    indexEmbed: () =>
+      request<{ job_id: string }>("/index/embed", { method: "POST" }),
   };
 }
 
