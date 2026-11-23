@@ -51,6 +51,7 @@ EXPECTED_PATHS = {
     "/api/v1/api-keys",
     "/api/v1/api-keys/{key_id}",
     "/api/v1/graph/mermaid",
+    "/api/v1/mcp/snippets",
 }
 
 

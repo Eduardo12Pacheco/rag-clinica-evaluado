@@ -113,3 +113,38 @@ def test_script_payload_in_a_chunk_is_returned_as_json_not_html(client) -> None:
 def test_health_endpoint_is_reachable_without_a_session(client) -> None:
     assert client.get("/api/v1/health").status_code == 200
     assert client.get("/api/v1/ready").status_code == 200
+
+
+def test_mcp_snippets_render_the_same_config_as_the_cli(client) -> None:
+    login(client, "recepcion")
+    default = client.get("/api/v1/mcp/snippets")
+    cursor = client.get("/api/v1/mcp/snippets?client=cursor&role=operator")
+    http = client.get("/api/v1/mcp/snippets?client=vscode&transport=http&role=operator")
+    unknown = client.get("/api/v1/mcp/snippets?client=unknown")
+    unsupported = client.get("/api/v1/mcp/snippets?client=claude-desktop&transport=http")
+
+    assert default.status_code == 200
+    payload = default.json()
+    assert payload["client"] == "claude-desktop"
+    assert payload["role"] == "patient"
+    assert "mcpServers" in payload["snippet"]
+    assert cursor.status_code == 200
+    assert "clinica-ceibo" in cursor.json()["snippet"]
+    assert "operator" in cursor.json()["snippet"]
+    assert http.status_code == 200
+    assert "<CLINIC_API_KEY>" in http.json()["snippet"]
+    assert unknown.status_code == 422
+    assert unsupported.status_code == 422
+
+
+def test_mcp_snippets_require_operator_access(client) -> None:
+    anonymous = client.get("/api/v1/mcp/snippets")
+    csrf = login(client)
+    patient_key = create_api_key(client, csrf, "patient")
+    client.cookies.clear()
+    as_patient_key = client.get(
+        "/api/v1/mcp/snippets", headers={"Authorization": f"Bearer {patient_key}"}
+    )
+
+    assert anonymous.status_code == 401
+    assert as_patient_key.status_code == 403

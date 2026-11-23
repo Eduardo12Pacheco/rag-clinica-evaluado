@@ -32,6 +32,7 @@ from clinic_rag.adapters.api.routes import (
     graph,
     health,
     jobs,
+    mcp_snippets,
     query,
     traces,
 )
@@ -161,6 +162,7 @@ def create_app(settings: Settings, *, container: Container | None = None) -> Fas
         settings_routes,
         apikeys,
         graph,
+        mcp_snippets,
     ):
         app.include_router(module.router, prefix=API_PREFIX)
 

@@ -1740,6 +1740,100 @@
         ]
       }
     },
+    "/api/v1/mcp/snippets": {
+      "get": {
+        "description": "Render the same ready-to-paste snippet as ``clinic-rag mcp config``.",
+        "operationId": "mcp_snippets_api_v1_mcp_snippets_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "client",
+            "required": false,
+            "schema": {
+              "default": "claude-desktop",
+              "enum": [
+                "claude-desktop",
+                "claude-code",
+                "cursor",
+                "vscode",
+                "generic"
+              ],
+              "title": "Client",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "transport",
+            "required": false,
+            "schema": {
+              "default": "stdio",
+              "enum": [
+                "stdio",
+                "http"
+              ],
+              "title": "Transport",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "role",
+            "required": false,
+            "schema": {
+              "default": "patient",
+              "enum": [
+                "patient",
+                "operator"
+              ],
+              "title": "Role",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "url",
+            "required": false,
+            "schema": {
+              "default": "http://127.0.0.1:24001/mcp",
+              "maxLength": 500,
+              "title": "Url",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Mcp Snippets Api V1 Mcp Snippets Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Mcp Snippets",
+        "tags": [
+          "mcp"
+        ]
+      }
+    },
     "/api/v1/models/reranker/pull": {
       "post": {
         "description": "Download and checksum-verify the optional ONNX reranker in a job.",
