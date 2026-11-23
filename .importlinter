@@ -1,0 +1,55 @@
+[importlinter]
+root_package = clinic_rag
+include_external_packages = True
+
+[importlinter:contract:1]
+name = Layered architecture
+type = layers
+layers =
+    clinic_rag.adapters
+    clinic_rag.application
+    clinic_rag.domain
+
+[importlinter:contract:2]
+name = Domain purity
+type = forbidden
+source_modules =
+    clinic_rag.domain
+forbidden_modules =
+    langchain_core
+    langgraph
+    sqlalchemy
+    httpx
+    fastapi
+    typer
+    mcp
+    yaml
+    numpy
+    onnxruntime
+    sqlite_vec
+    bs4
+    pypdf
+    defusedxml
+    clinic_rag.adapters
+    clinic_rag.application
+
+[importlinter:contract:3]
+name = Application purity
+type = forbidden
+source_modules =
+    clinic_rag.application
+forbidden_modules =
+    langchain_core
+    sqlalchemy
+    httpx
+    fastapi
+    typer
+    mcp
+    yaml
+    numpy
+    onnxruntime
+    sqlite_vec
+    bs4
+    pypdf
+    defusedxml
+    clinic_rag.adapters
