@@ -44,3 +44,7 @@ Thumbs.db
 .env.*
 !.env.example
 secrets/
+
+# Generated evaluation artifacts (committed baselines and results live in evals/)
+evals/results/eval-report.json
+evals/results/report.md

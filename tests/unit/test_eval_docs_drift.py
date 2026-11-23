@@ -1,0 +1,57 @@
+"""Generated evaluation docs and calibration CLI drift checks (T12)."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from typer.testing import CliRunner
+
+from clinic_rag.adapters.cli.main import app
+from clinic_rag.adapters.reporting.markdown import write_eval_docs
+from clinic_rag.adapters.reporting.store import FileReportStore
+from clinic_rag.application.evaluation.calibration import CalibrationResult
+from clinic_rag.application.evaluation.report import EvalReport
+
+runner = CliRunner()
+ROOT = Path(__file__).resolve().parents[2]
+DOCS = ROOT / "docs" / "EVAL.md"
+REPORT = ROOT / "evals" / "results" / "eval.fake.json"
+CALIBRATION = ROOT / "evals" / "results" / "calibration.deterministic.json"
+
+
+def test_docs_eval_is_generated_from_committed_json() -> None:
+    assert REPORT.exists(), "run: clinic-rag eval baseline --write"
+    assert CALIBRATION.exists(), "run: clinic-rag eval calibrate"
+    evaluation = EvalReport.model_validate(FileReportStore().read(REPORT))
+    calibration = CalibrationResult.model_validate(FileReportStore().read(CALIBRATION))
+
+    changed, expected = write_eval_docs(evaluation, calibration, DOCS, check=True)
+
+    assert changed is False, "docs/EVAL.md is out of date; run: clinic-rag eval docs --write"
+    assert expected == DOCS.read_text(encoding="utf-8")
+    assert "Calibración del juez" in expected
+    assert "n = 134" in expected
+
+
+def test_eval_docs_check_command_passes() -> None:
+    result = runner.invoke(app, ["eval", "docs", "--check"])
+    assert result.exit_code == 0, result.stdout + str(result.exception)
+
+
+def test_calibrate_command_writes_result(tmp_path: Path) -> None:
+    out = tmp_path / "calibration.json"
+    result = runner.invoke(app, ["--fake", "eval", "calibrate", "--out", str(out)])
+
+    assert result.exit_code == 0, result.stdout + str(result.exception)
+    payload = json.loads(out.read_text(encoding="utf-8"))
+    calibration = CalibrationResult.model_validate(payload)
+    assert calibration.accuracy >= 0.8
+    assert calibration.n == 42
+
+
+def test_docs_check_detects_drift(tmp_path: Path, monkeypatch) -> None:
+    # A missing docs file is drift, not a crash.
+    monkeypatch.setattr("clinic_rag.adapters.cli.commands.eval.DEFAULT_DOCS", tmp_path / "EVAL.md")
+    result = runner.invoke(app, ["eval", "docs", "--check"])
+    assert result.exit_code == 4
