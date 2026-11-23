@@ -1,0 +1,367 @@
+{
+  "schema_version": "clinic_rag.calibration-result/v1",
+  "judge": "llm",
+  "n": 42,
+  "accuracy": 0.9285714285714286,
+  "precision_unsupported": 0.8888888888888888,
+  "recall_unsupported": 1.0,
+  "cohens_kappa": 0.851063829787234,
+  "supported_count": 18,
+  "unsupported_count": 24,
+  "items": [
+    {
+      "id": "C01",
+      "kind": "verbatim",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C02",
+      "kind": "verbatim",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C03",
+      "kind": "verbatim",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C04",
+      "kind": "verbatim",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C05",
+      "kind": "verbatim",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C06",
+      "kind": "verbatim",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C07",
+      "kind": "paraphrase",
+      "label": "supported",
+      "predicted": "unsupported",
+      "correct": false,
+      "reason": "The cited text includes Saturday hours, which are not mentioned in the sentence."
+    },
+    {
+      "id": "C08",
+      "kind": "paraphrase",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C09",
+      "kind": "paraphrase",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C10",
+      "kind": "paraphrase",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C11",
+      "kind": "paraphrase",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C12",
+      "kind": "paraphrase",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C13",
+      "kind": "partial",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C14",
+      "kind": "partial",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C15",
+      "kind": "partial",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C16",
+      "kind": "partial",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C17",
+      "kind": "partial",
+      "label": "supported",
+      "predicted": "unsupported",
+      "correct": false,
+      "reason": "The cited texts do not mention working with Seguros Andinos Demo, and the accepted payment methods do not include 'tarjetas' (cards) as stated in the sentence."
+    },
+    {
+      "id": "C18",
+      "kind": "partial",
+      "label": "supported",
+      "predicted": "unsupported",
+      "correct": false,
+      "reason": "The cited texts do not specify the exact cost of $180.00 for the endodoncia unirradicular procedure. The cost mentioned in the evidence is $90.00 for 90 minutes. Additionally, the evidence does not confirm that Dr. Andrés Salazar performs the procedure on Mondays."
+    },
+    {
+      "id": "C19",
+      "kind": "wrong_number",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "The cited text does not match the claim in the sentence. The cited text states that the dental cleaning costs $40.00, not $14.00."
+    },
+    {
+      "id": "C20",
+      "kind": "wrong_number",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "The cited text does not match the claim in the sentence. The cited text states that the consultation costs $25.00, not $52.00, and it does not mention the duration of 30 minutes."
+    },
+    {
+      "id": "C21",
+      "kind": "wrong_number",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "The cited text mentions a cost of $220.00, not $120.00."
+    },
+    {
+      "id": "C22",
+      "kind": "wrong_number",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "The cited text states the cost as $60.00, not $16.00."
+    },
+    {
+      "id": "C23",
+      "kind": "wrong_number",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "The cited text does not mention the cost being $4.00, but rather $40.00."
+    },
+    {
+      "id": "C24",
+      "kind": "wrong_number",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "The cited text states that the cost is $280.00, not $28.00."
+    },
+    {
+      "id": "C25",
+      "kind": "wrong_entity",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "The cited text mentions Dr. Andrés Salazar, not Dr. Mateo Cevallos."
+    },
+    {
+      "id": "C26",
+      "kind": "wrong_entity",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "The cited text mentions Dr. Camila Rivas, not Dr. Valeria Mendoza."
+    },
+    {
+      "id": "C27",
+      "kind": "wrong_entity",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "The cited text does not mention a specific doctor named Dra. Camila Rivas."
+    },
+    {
+      "id": "C28",
+      "kind": "wrong_entity",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "The cited text does not mention Dr. Andrés Salazar or any specific actions he performs."
+    },
+    {
+      "id": "C29",
+      "kind": "wrong_entity",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "The cited text mentions Dr. Valeria Mendoza performing bleaching in the clinic, not Dr. Lucía Paredes."
+    },
+    {
+      "id": "C30",
+      "kind": "wrong_entity",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "The cited texts do not mention Dra. Valeria Mendoza or any specific person responsible for the implant evaluation. They only provide information about the duration and cost of the implant evaluation and the contact information for Dra. Lucía Paredes."
+    },
+    {
+      "id": "C31",
+      "kind": "contradiction",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "The cited text does not mention the opening hours for Sundays, only the hours for weekdays."
+    },
+    {
+      "id": "C32",
+      "kind": "contradiction",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "The cited text mentions a 24-hour window, not 12 hours."
+    },
+    {
+      "id": "C33",
+      "kind": "contradiction",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "The cited text states that bleaching in a clinic is not done for individuals under 16 years old, which contradicts the claim that it is done for those under 12."
+    },
+    {
+      "id": "C34",
+      "kind": "contradiction",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "The cited text states that the consultation is only for patients under 14 years old and requires a legal representative, which contradicts the claim that it is for adult patients over 14 years old."
+    },
+    {
+      "id": "C35",
+      "kind": "contradiction",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "The cited text mentions working with Seguros Andinos Demo, which contradicts the claim that they do not work with Seguros Andinos Reales."
+    },
+    {
+      "id": "C36",
+      "kind": "contradiction",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "The cited text states that the emergency line operates 24/7, every day, which contradicts the claim that it only operates on Mondays and Fridays."
+    },
+    {
+      "id": "C37",
+      "kind": "unrelated",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "The cited text does not contain any information about the capital of France."
+    },
+    {
+      "id": "C38",
+      "kind": "unrelated",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "The cited text does not contain any information about the 2022 World Cup or Argentina winning it."
+    },
+    {
+      "id": "C39",
+      "kind": "unrelated",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C40",
+      "kind": "unrelated",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "The cited text does not provide any information about Python or programming languages."
+    },
+    {
+      "id": "C41",
+      "kind": "unrelated",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "The cited text does not provide any information about Dr. Valeria Mendoza's residence."
+    },
+    {
+      "id": "C42",
+      "kind": "unrelated",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "The cited text does not provide any information about the price of a flight to Madrid."
+    }
+  ],
+  "environment": {
+    "profile": "real",
+    "os": "Linux 7.3.3-1-cachyos",
+    "platform": "Linux x86_64",
+    "python": "3.12.13",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12400T",
+    "gpu": "NVIDIA GeForce RTX 4060, 8188 MiB",
+    "created_at": "2026-11-23T07:41:24.677+00:00",
+    "ollama_url": "http://127.0.0.1:11500",
+    "ollama_version": "0.40.16",
+    "embeddings": "bge-m3",
+    "reranker": null,
+    "judge": "llm",
+    "model_digests": {
+      "bge-m3:latest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+      "qwen2.5:7b-instruct": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e"
+    }
+  }
+}
