@@ -4,8 +4,14 @@ import { API_BASE } from "../api/types";
 import type { CurrentUser, ReadyResponse } from "../api/types";
 import {
   CANONICAL_TEXT,
+  MOCK_AUDIT_EVENTS,
   MOCK_CHUNKS,
   MOCK_DOCUMENTS,
+  MOCK_EVAL_REPORT,
+  MOCK_EVAL_RUN,
+  MOCK_EXPERIMENT_ITEM,
+  MOCK_EXPERIMENT_RESULT,
+  MOCK_TRACES,
   MOCK_VERSION,
   PUBLIC_DOCUMENT,
 } from "./fixtures";
@@ -88,6 +94,49 @@ export const handlers = [
   ),
   http.delete(`${API_BASE}/documents/:docId`, () => new HttpResponse(null, { status: 204 })),
   http.post(`${API_BASE}/index/embed`, () => HttpResponse.json({ job_id: "job-1" })),
+  http.get(`${API_BASE}/experiments/presets`, () =>
+    HttpResponse.json({ items: ["quick", "default", "analyzer"] }),
+  ),
+  http.get(`${API_BASE}/experiments`, () =>
+    HttpResponse.json({ items: [MOCK_EXPERIMENT_ITEM], total: 1 }),
+  ),
+  http.get(`${API_BASE}/experiments/:experimentId`, () =>
+    HttpResponse.json(MOCK_EXPERIMENT_RESULT),
+  ),
+  http.post(`${API_BASE}/experiments`, () =>
+    HttpResponse.json({ job_id: "job-exp-2", experiment_id: "job-exp-2" }, { status: 202 }),
+  ),
+  http.get(`${API_BASE}/eval/runs`, () =>
+    HttpResponse.json({ items: [MOCK_EVAL_RUN], total: 1 }),
+  ),
+  http.get(`${API_BASE}/eval/runs/:runId`, () => HttpResponse.json(MOCK_EVAL_REPORT)),
+  http.post(`${API_BASE}/eval/runs`, () =>
+    HttpResponse.json({ job_id: "job-eval-2", run_id: "job-eval-2" }, { status: 202 }),
+  ),
+  http.get(`${API_BASE}/jobs/:jobId`, ({ params }) =>
+    HttpResponse.json({
+      id: params.jobId,
+      kind: "eval.run",
+      status: "done",
+      progress: 1,
+      result: null,
+      error: null,
+    }),
+  ),
+  http.get(`${API_BASE}/audit`, () =>
+    HttpResponse.json({
+      items: MOCK_AUDIT_EVENTS,
+      total: MOCK_AUDIT_EVENTS.length,
+      chain: { ok: true, events: MOCK_AUDIT_EVENTS.length, first_bad_seq: null },
+    }),
+  ),
+  http.get(`${API_BASE}/audit/verify`, () =>
+    HttpResponse.json({ ok: true, events: MOCK_AUDIT_EVENTS.length, first_bad_seq: null }),
+  ),
+  http.get(`${API_BASE}/traces`, () =>
+    HttpResponse.json({ items: MOCK_TRACES, total: MOCK_TRACES.length }),
+  ),
+  http.get(`${API_BASE}/traces/:traceId`, () => HttpResponse.json(MOCK_TRACES[0])),
   http.post(`${API_BASE}/auth/login`, async ({ request }) => {
     const body = (await request.json()) as { username: string; password: string };
     if (body.password !== "correct-password") {
