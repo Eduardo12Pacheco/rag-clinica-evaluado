@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -36,6 +37,29 @@ jobs:
         run: uv run lint-imports
       - name: Lockfile check
         run: uv lock --check
+      - name: Graph documentation drift
+        run: uv run clinic-rag graph --mermaid --check
+      - name: Configuration documentation drift
+        run: uv run clinic-rag config docs --check
+      - name: OpenAPI snapshot drift
+        run: uv run clinic-rag api openapi --check
+      - name: Evaluation documentation drift
+        run: uv run clinic-rag eval docs --check
+      - name: Experiment report drift
+        run: uv run clinic-rag experiment report evals/results/experiments.fake.json --check
+      - name: Format fixture drift
+        run: uv run python scripts/gen_format_fixtures.py --check
+      - name: README metrics drift
+        run: uv run python scripts/render_readme_metrics.py --check
+      - name: Hero SVG drift
+        run: |
+          if [ -f scripts/gen_hero.py ]; then
+            uv run python scripts/gen_hero.py --check
+          else
+            echo "scripts/gen_hero.py lands in T23; drift check activates then"
+          fi
+      - name: Third-party inventory
+        run: uv run python scripts/check_third_party.py
 
   test:
     name: test (${{ matrix.os }}, Python ${{ matrix.python }})
@@ -68,6 +92,134 @@ jobs:
         if: matrix.os != 'ubuntu-24.04' || matrix.python != '3.12'
         run: uv run pytest -m "not e2e and not docker and not model" -q
 
+  eval-gate:
+    name: eval-gate
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          version: "0.13.9"
+          enable-cache: true
+          python-version: "3.12"
+      - name: Install dependencies
+        run: uv sync --frozen --all-extras --group dev
+      - name: Evaluation regression gate
+        run: uv run clinic-rag --fake eval --full --gate evals/baseline.fake.json
+      - name: Experiment regression gate
+        run: uv run clinic-rag --fake experiment run --preset default --fake --compare evals/results/experiments.fake.json
+
+  ui:
+    name: ui
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: pnpm/action-setup@v6.1.1
+        with:
+          version: 12.21.0
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: ui/pnpm-lock.yaml
+      - name: Install UI dependencies
+        run: pnpm --dir ui install --frozen-lockfile
+      - name: Lint
+        run: pnpm --dir ui lint
+      - name: Typecheck
+        run: pnpm --dir ui typecheck
+      - name: Unit tests
+        run: pnpm --dir ui test
+      - name: Build
+        run: pnpm --dir ui build
+      - name: Audit production dependencies
+        run: pnpm --dir ui audit --prod
+
+  e2e:
+    name: e2e
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          version: "0.13.9"
+          enable-cache: true
+          python-version: "3.12"
+      - uses: pnpm/action-setup@v6.1.1
+        with:
+          version: 12.21.0
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: ui/pnpm-lock.yaml
+      - name: Install dependencies
+        run: uv sync --frozen --all-extras --group dev
+      - name: Build the SPA
+        run: uv run clinic-rag ui build
+      - name: Install Chromium
+        run: pnpm --dir ui exec playwright install --with-deps chromium
+      - name: Playwright suite
+        run: pnpm --dir ui e2e
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: playwright-report
+          path: |
+            ui/playwright-report
+            ui/test-results
+          if-no-files-found: ignore
+
+  docker:
+    name: docker
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          version: "0.13.9"
+          enable-cache: true
+          python-version: "3.12"
+      - uses: pnpm/action-setup@v6.1.1
+        with:
+          version: 12.21.0
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: ui/pnpm-lock.yaml
+      - uses: docker/setup-compose-action@v2.4.0
+      - name: Build the wheel with the SPA
+        run: |
+          uv sync --frozen --all-extras --group dev
+          uv run clinic-rag ui build
+          uv build
+      - name: Start the fake compose stack
+        run: |
+          docker compose -p rag-clinica-evaluado \
+            -f packaging/compose/docker-compose.yml \
+            -f packaging/compose/docker-compose.fake.yml up -d --build
+      - name: Wait for readiness
+        run: |
+          for _ in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:24000/api/v1/ready >/dev/null; then
+              echo "ready"
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose -p rag-clinica-evaluado \
+            -f packaging/compose/docker-compose.yml \
+            -f packaging/compose/docker-compose.fake.yml logs
+          exit 1
+      - name: Stop the stack
+        if: always()
+        run: |
+          docker compose -p rag-clinica-evaluado \
+            -f packaging/compose/docker-compose.yml \
+            -f packaging/compose/docker-compose.fake.yml down -v
+
   security:
     name: security
     runs-on: ubuntu-24.04
@@ -84,9 +236,64 @@ jobs:
           version: "0.13.9"
           enable-cache: true
           python-version: "3.12"
+      - uses: pnpm/action-setup@v6.1.1
+        with:
+          version: 12.21.0
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: ui/pnpm-lock.yaml
       - name: Install dependencies
         run: uv sync --frozen --all-extras --group dev
       - name: Export runtime dependencies
         run: uv export --frozen --no-emit-project -o audit.txt
-      - name: Audit dependencies
+      - name: Audit Python dependencies
         run: uvx pip-audit -r audit.txt --disable-pip --no-deps
+      - name: Audit Node dependencies
+        run: pnpm --dir ui audit --prod
+
+  binary-smoke:
+    name: binary-smoke (${{ matrix.os }})
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+          - os: windows-2025
+          - os: macos-15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          version: "0.13.9"
+          enable-cache: true
+          python-version: "3.12"
+      - uses: pnpm/action-setup@v6.1.1
+        with:
+          version: 12.21.0
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: ui/pnpm-lock.yaml
+      - name: Install dependencies
+        run: uv sync --frozen --all-extras --group dev --group build
+      - name: Resolve version
+        id: meta
+        shell: bash
+        run: echo "version=$(uv run clinic-rag version)" >> "$GITHUB_OUTPUT"
+      - name: Build the bundle
+        run: uv run --group build python scripts/build_bundle.py --version ${{ steps.meta.outputs.version }}
+      - name: Smoke-test the bundle
+        run: uv run python scripts/smoke_install.py dist/clinic-rag/clinic-rag --expect-version ${{ steps.meta.outputs.version }}
+      - name: Upload the bundle
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: binary-${{ matrix.os }}
+          path: |
+            dist/rag-clinica-evaluado-${{ steps.meta.outputs.version }}-*
+            dist/SHA256SUMS
+          if-no-files-found: error
