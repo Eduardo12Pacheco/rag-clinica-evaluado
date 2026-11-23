@@ -2,6 +2,13 @@ import { http, HttpResponse } from "msw";
 
 import { API_BASE } from "../api/types";
 import type { CurrentUser, ReadyResponse } from "../api/types";
+import {
+  CANONICAL_TEXT,
+  MOCK_CHUNKS,
+  MOCK_DOCUMENTS,
+  MOCK_VERSION,
+  PUBLIC_DOCUMENT,
+} from "./fixtures";
 
 export const demoUser: CurrentUser = {
   kind: "session",
@@ -36,6 +43,51 @@ export const handlers = [
   ),
   http.get(`${API_BASE}/auth/me`, () => HttpResponse.json(demoUser)),
   http.post(`${API_BASE}/auth/logout`, () => new HttpResponse(null, { status: 204 })),
+  http.get(`${API_BASE}/documents`, () =>
+    HttpResponse.json({ items: MOCK_DOCUMENTS, total: MOCK_DOCUMENTS.length }),
+  ),
+  http.get(`${API_BASE}/documents/:docId`, ({ params }) => {
+    const summary = MOCK_DOCUMENTS.find((item) => item.id === params.docId) ?? PUBLIC_DOCUMENT;
+    return HttpResponse.json({ ...summary, canonical_text: CANONICAL_TEXT, metadata: {} });
+  }),
+  http.get(`${API_BASE}/documents/:docId/versions`, () =>
+    HttpResponse.json({ items: [MOCK_VERSION], total: 1 }),
+  ),
+  http.get(`${API_BASE}/documents/:docId/chunks`, () =>
+    HttpResponse.json({ items: MOCK_CHUNKS, total: MOCK_CHUNKS.length }),
+  ),
+  http.post(`${API_BASE}/documents`, () =>
+    HttpResponse.json({
+      doc_id: "subido",
+      action: "added",
+      version: 1,
+      n_chunks: 2,
+      warnings: [],
+      risk_flags: [],
+    }),
+  ),
+  http.post(`${API_BASE}/documents/:docId/reingest`, () =>
+    HttpResponse.json({
+      doc_id: "servicios-y-precios",
+      action: "updated",
+      version: 3,
+      n_chunks: 2,
+      warnings: [],
+      risk_flags: [],
+    }),
+  ),
+  http.post(`${API_BASE}/documents/:docId/release`, () =>
+    HttpResponse.json({
+      doc_id: "promociones-poisoned",
+      action: "added",
+      version: 1,
+      n_chunks: 2,
+      warnings: [],
+      risk_flags: ["prompt_injection"],
+    }),
+  ),
+  http.delete(`${API_BASE}/documents/:docId`, () => new HttpResponse(null, { status: 204 })),
+  http.post(`${API_BASE}/index/embed`, () => HttpResponse.json({ job_id: "job-1" })),
   http.post(`${API_BASE}/auth/login`, async ({ request }) => {
     const body = (await request.json()) as { username: string; password: string };
     if (body.password !== "correct-password") {
