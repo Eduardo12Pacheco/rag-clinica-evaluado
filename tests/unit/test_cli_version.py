@@ -31,6 +31,8 @@ def test_module_invocation_json() -> None:
         [sys.executable, "-m", "clinic_rag", "version", "--json"],
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         check=False,
     )
     assert result.returncode == 0, result.stderr
