@@ -13,6 +13,9 @@ from rich.console import Console
 from rich.table import Column, Table
 
 from clinic_rag import __version__
+from clinic_rag.adapters.cli.commands.index import register as register_index
+from clinic_rag.adapters.cli.commands.models import register as register_models
+from clinic_rag.adapters.cli.commands.search import register as register_search
 from clinic_rag.application.ports import DocumentFilters
 from clinic_rag.bootstrap import Container, build_container
 from clinic_rag.config import Settings
@@ -342,3 +345,8 @@ def docs_release(ctx: typer.Context, doc_id: str) -> None:
         typer.echo(f"error: {exc}", err=True)
         raise typer.Exit(1) from exc
     typer.echo(f"{outcome.action} {outcome.doc_id} v{outcome.version} ({outcome.n_chunks} chunks)")
+
+
+register_search(app, container=_container)
+register_index(app, container=_container)
+register_models(app, container=_container)
