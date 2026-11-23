@@ -17,6 +17,7 @@ _INVISIBLE = re.compile("[\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]")
 _WORD = re.compile(r"[^\W_]+")
 _BULLET = re.compile(r"^\s*(?:[-*\u2022]|\d+[.)])\s+")
 _SENTENCE_BREAK = re.compile(r"(?<=[.!?])\s+|\n+")
+_CITATION_ONLY = re.compile(r"^(?:\[\d{1,2}(?:\s*,\s*\d{1,2})*\][\s.!?]*)+$")
 
 STOPWORDS: frozenset[str] = frozenset(
     """
@@ -87,5 +88,13 @@ def sentences(text: str) -> list[str]:
     if not stripped:
         return []
     parts = _SENTENCE_BREAK.split(stripped)
-    cleaned = (_BULLET.sub("", part).strip() for part in parts)
-    return [part for part in cleaned if part]
+    result: list[str] = []
+    for part in parts:
+        clean = _BULLET.sub("", part).strip()
+        if not clean:
+            continue
+        if result and _CITATION_ONLY.match(clean):
+            result[-1] = f"{result[-1]} {clean}"
+            continue
+        result.append(clean)
+    return result

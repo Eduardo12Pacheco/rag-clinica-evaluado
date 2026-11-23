@@ -45,6 +45,12 @@ def test_split_sentences_matches_shared_splitter() -> None:
     assert split_sentences(text) == ["Primera oración.", "¿Segunda?", "Tercera"]
 
 
+def test_trailing_citation_group_stays_with_its_sentence() -> None:
+    text = "Atendemos de lunes a viernes de 08:00 a 19:00. [1, 4]"
+
+    assert split_sentences(text) == [text]
+
+
 def test_extract_citations_supports_both_forms() -> None:
     assert extract_citations("Texto [1]. Otro [2, 3] y [4][5].") == [1, 2, 3, 4, 5]
     assert extract_citations("Sin citas.") == []
