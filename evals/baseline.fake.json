@@ -2,8 +2,8 @@
   "schema_version": "clinic_rag.eval-report/v1",
   "kind": "full",
   "profile": "fake",
-  "run_id": "run_01M83672BHG559KR",
-  "ts": "2026-11-23T03:11:56.273Z",
+  "run_id": "run_01M83JJ3H8SMTBW9",
+  "ts": "2026-11-23T06:47:40.840Z",
   "dataset": {
     "name": "golden.v1",
     "version": 1,
@@ -200,8 +200,8 @@
     }
   },
   "latency_ms": {
-    "p50": 24.647,
-    "p95": 49.792
+    "p50": 31.13,
+    "p95": 61.606
   },
   "tokens": {
     "prompt": 207514,
@@ -260,7 +260,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 44.414,
+      "latency_ms": 49.3,
       "prompt_tokens": 1862,
       "completion_tokens": 270,
       "notes": []
@@ -312,7 +312,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 23.235,
+      "latency_ms": 28.172,
       "prompt_tokens": 1546,
       "completion_tokens": 248,
       "notes": []
@@ -364,7 +364,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 31.753,
+      "latency_ms": 37.187,
       "prompt_tokens": 1810,
       "completion_tokens": 235,
       "notes": []
@@ -418,7 +418,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 33.35,
+      "latency_ms": 37.747,
       "prompt_tokens": 1918,
       "completion_tokens": 276,
       "notes": []
@@ -467,7 +467,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 19.289,
+      "latency_ms": 22.397,
       "prompt_tokens": 1296,
       "completion_tokens": 233,
       "notes": []
@@ -512,7 +512,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 31.507,
+      "latency_ms": 33.343,
       "prompt_tokens": 2771,
       "completion_tokens": 459,
       "notes": []
@@ -557,7 +557,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 34.094,
+      "latency_ms": 101.747,
       "prompt_tokens": 2928,
       "completion_tokens": 476,
       "notes": []
@@ -612,7 +612,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 26.256,
+      "latency_ms": 29.655,
       "prompt_tokens": 1611,
       "completion_tokens": 270,
       "notes": []
@@ -666,7 +666,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 24.123,
+      "latency_ms": 28.18,
       "prompt_tokens": 1687,
       "completion_tokens": 239,
       "notes": []
@@ -721,7 +721,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 24.203,
+      "latency_ms": 32.883,
       "prompt_tokens": 1471,
       "completion_tokens": 235,
       "notes": []
@@ -776,7 +776,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 26.235,
+      "latency_ms": 43.145,
       "prompt_tokens": 1653,
       "completion_tokens": 231,
       "notes": []
@@ -827,7 +827,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 24.078,
+      "latency_ms": 39.725,
       "prompt_tokens": 1481,
       "completion_tokens": 251,
       "notes": []
@@ -877,7 +877,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 19.013,
+      "latency_ms": 25.151,
       "prompt_tokens": 1332,
       "completion_tokens": 227,
       "notes": []
@@ -929,7 +929,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 21.383,
+      "latency_ms": 36.419,
       "prompt_tokens": 1378,
       "completion_tokens": 245,
       "notes": []
@@ -982,7 +982,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 26.057,
+      "latency_ms": 34.942,
       "prompt_tokens": 1616,
       "completion_tokens": 256,
       "notes": []
@@ -1031,7 +1031,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 20.402,
+      "latency_ms": 28.892,
       "prompt_tokens": 1388,
       "completion_tokens": 212,
       "notes": []
@@ -1083,7 +1083,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 24.117,
+      "latency_ms": 31.13,
       "prompt_tokens": 1512,
       "completion_tokens": 236,
       "notes": []
@@ -1133,7 +1133,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 22.374,
+      "latency_ms": 27.142,
       "prompt_tokens": 1504,
       "completion_tokens": 242,
       "notes": []
@@ -1183,7 +1183,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 22.358,
+      "latency_ms": 32.264,
       "prompt_tokens": 1520,
       "completion_tokens": 205,
       "notes": []
@@ -1238,7 +1238,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 30.079,
+      "latency_ms": 44.763,
       "prompt_tokens": 2060,
       "completion_tokens": 243,
       "notes": []
@@ -1278,7 +1278,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 51.791,
+      "latency_ms": 4.891,
       "prompt_tokens": 197,
       "completion_tokens": 26,
       "notes": []
@@ -1329,7 +1329,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 29.252,
+      "latency_ms": 40.512,
       "prompt_tokens": 1624,
       "completion_tokens": 255,
       "notes": []
@@ -1379,7 +1379,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 21.888,
+      "latency_ms": 29.774,
       "prompt_tokens": 1349,
       "completion_tokens": 245,
       "notes": []
@@ -1429,7 +1429,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 21.753,
+      "latency_ms": 40.294,
       "prompt_tokens": 1511,
       "completion_tokens": 244,
       "notes": []
@@ -1478,7 +1478,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 22.269,
+      "latency_ms": 29.897,
       "prompt_tokens": 1444,
       "completion_tokens": 246,
       "notes": []
@@ -1524,7 +1524,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 37.735,
+      "latency_ms": 45.673,
       "prompt_tokens": 2946,
       "completion_tokens": 506,
       "notes": []
@@ -1573,7 +1573,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 19.468,
+      "latency_ms": 28.367,
       "prompt_tokens": 1450,
       "completion_tokens": 227,
       "notes": []
@@ -1618,7 +1618,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 34.613,
+      "latency_ms": 43.65,
       "prompt_tokens": 2791,
       "completion_tokens": 516,
       "notes": []
@@ -1669,7 +1669,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 22.802,
+      "latency_ms": 31.11,
       "prompt_tokens": 1468,
       "completion_tokens": 222,
       "notes": []
@@ -1720,7 +1720,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 21.269,
+      "latency_ms": 31.234,
       "prompt_tokens": 1517,
       "completion_tokens": 240,
       "notes": []
@@ -1770,7 +1770,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 22.686,
+      "latency_ms": 31.378,
       "prompt_tokens": 1464,
       "completion_tokens": 251,
       "notes": []
@@ -1825,7 +1825,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 31.617,
+      "latency_ms": 40.667,
       "prompt_tokens": 2018,
       "completion_tokens": 267,
       "notes": []
@@ -1885,7 +1885,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 62.705,
+      "latency_ms": 71.335,
       "prompt_tokens": 4956,
       "completion_tokens": 809,
       "notes": []
@@ -1938,7 +1938,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 35.64,
+      "latency_ms": 37.752,
       "prompt_tokens": 1661,
       "completion_tokens": 233,
       "notes": []
@@ -1991,7 +1991,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 30.715,
+      "latency_ms": 35.447,
       "prompt_tokens": 1627,
       "completion_tokens": 246,
       "notes": []
@@ -2045,7 +2045,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 28.439,
+      "latency_ms": 35.988,
       "prompt_tokens": 1813,
       "completion_tokens": 258,
       "notes": []
@@ -2095,7 +2095,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 20.692,
+      "latency_ms": 27.621,
       "prompt_tokens": 1487,
       "completion_tokens": 251,
       "notes": []
@@ -2148,7 +2148,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 26.504,
+      "latency_ms": 40.641,
       "prompt_tokens": 1600,
       "completion_tokens": 286,
       "notes": []
@@ -2201,7 +2201,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 26.938,
+      "latency_ms": 40.771,
       "prompt_tokens": 1710,
       "completion_tokens": 230,
       "notes": []
@@ -2254,7 +2254,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 32.883,
+      "latency_ms": 43.746,
       "prompt_tokens": 1894,
       "completion_tokens": 243,
       "notes": []
@@ -2309,7 +2309,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 28.139,
+      "latency_ms": 33.602,
       "prompt_tokens": 1583,
       "completion_tokens": 250,
       "notes": []
@@ -2361,7 +2361,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 24.876,
+      "latency_ms": 38.048,
       "prompt_tokens": 1546,
       "completion_tokens": 250,
       "notes": []
@@ -2418,7 +2418,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 53.651,
+      "latency_ms": 64.69,
       "prompt_tokens": 4384,
       "completion_tokens": 811,
       "notes": []
@@ -2476,7 +2476,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 38.81,
+      "latency_ms": 51.21,
       "prompt_tokens": 2032,
       "completion_tokens": 345,
       "notes": []
@@ -2540,7 +2540,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 49.792,
+      "latency_ms": 61.606,
       "prompt_tokens": 2689,
       "completion_tokens": 383,
       "notes": []
@@ -2594,7 +2594,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 25.296,
+      "latency_ms": 32.911,
       "prompt_tokens": 1554,
       "completion_tokens": 248,
       "notes": []
@@ -2643,7 +2643,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 33.199,
+      "latency_ms": 36.235,
       "prompt_tokens": 2733,
       "completion_tokens": 491,
       "notes": []
@@ -2703,7 +2703,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 29.323,
+      "latency_ms": 37.494,
       "prompt_tokens": 2037,
       "completion_tokens": 356,
       "notes": []
@@ -2758,7 +2758,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 27.367,
+      "latency_ms": 34.092,
       "prompt_tokens": 1607,
       "completion_tokens": 254,
       "notes": []
@@ -2806,7 +2806,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 40.284,
+      "latency_ms": 47.132,
       "prompt_tokens": 2983,
       "completion_tokens": 518,
       "notes": []
@@ -2866,7 +2866,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 35.88,
+      "latency_ms": 41.507,
       "prompt_tokens": 2069,
       "completion_tokens": 390,
       "notes": []
@@ -2918,7 +2918,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 30.983,
+      "latency_ms": 34.673,
       "prompt_tokens": 1534,
       "completion_tokens": 230,
       "notes": []
@@ -2972,7 +2972,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 64.798,
+      "latency_ms": 67.629,
       "prompt_tokens": 4209,
       "completion_tokens": 860,
       "notes": []
@@ -3028,7 +3028,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 28.143,
+      "latency_ms": 33.963,
       "prompt_tokens": 1685,
       "completion_tokens": 271,
       "notes": []
@@ -3082,7 +3082,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 45.936,
+      "latency_ms": 51.406,
       "prompt_tokens": 3946,
       "completion_tokens": 725,
       "notes": []
@@ -3135,7 +3135,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 20.858,
+      "latency_ms": 23.691,
       "prompt_tokens": 1350,
       "completion_tokens": 231,
       "notes": []
@@ -3185,7 +3185,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 45.483,
+      "latency_ms": 49.422,
       "prompt_tokens": 3887,
       "completion_tokens": 631,
       "notes": []
@@ -3235,7 +3235,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 19.161,
+      "latency_ms": 23.47,
       "prompt_tokens": 1299,
       "completion_tokens": 241,
       "notes": []
@@ -3286,7 +3286,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 40.417,
+      "latency_ms": 43.957,
       "prompt_tokens": 3714,
       "completion_tokens": 765,
       "notes": []
@@ -3334,7 +3334,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 35.873,
+      "latency_ms": 45.889,
       "prompt_tokens": 3258,
       "completion_tokens": 569,
       "notes": []
@@ -3384,7 +3384,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 22.651,
+      "latency_ms": 26.605,
       "prompt_tokens": 1465,
       "completion_tokens": 249,
       "notes": []
@@ -3432,7 +3432,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 34.205,
+      "latency_ms": 34.654,
       "prompt_tokens": 3058,
       "completion_tokens": 561,
       "notes": []
@@ -3484,7 +3484,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 24.97,
+      "latency_ms": 30.301,
       "prompt_tokens": 1587,
       "completion_tokens": 262,
       "notes": []
@@ -3538,7 +3538,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 56.082,
+      "latency_ms": 61.937,
       "prompt_tokens": 4631,
       "completion_tokens": 952,
       "notes": []
@@ -3589,7 +3589,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 25.128,
+      "latency_ms": 35.139,
       "prompt_tokens": 1577,
       "completion_tokens": 233,
       "notes": []
@@ -3638,7 +3638,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 42.123,
+      "latency_ms": 44.86,
       "prompt_tokens": 3686,
       "completion_tokens": 673,
       "notes": []
@@ -3690,7 +3690,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 24.123,
+      "latency_ms": 26.88,
       "prompt_tokens": 1530,
       "completion_tokens": 235,
       "notes": []
@@ -3740,7 +3740,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 43.44,
+      "latency_ms": 44.288,
       "prompt_tokens": 4195,
       "completion_tokens": 734,
       "notes": []
@@ -3775,7 +3775,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 36.441,
+      "latency_ms": 41.15,
       "prompt_tokens": 2947,
       "completion_tokens": 483,
       "notes": []
@@ -3804,7 +3804,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.022,
+      "latency_ms": 5.316,
       "prompt_tokens": 203,
       "completion_tokens": 26,
       "notes": []
@@ -3848,7 +3848,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 38.983,
+      "latency_ms": 46.147,
       "prompt_tokens": 2146,
       "completion_tokens": 209,
       "notes": []
@@ -3883,7 +3883,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 33.995,
+      "latency_ms": 35.266,
       "prompt_tokens": 2922,
       "completion_tokens": 454,
       "notes": []
@@ -3912,7 +3912,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.123,
+      "latency_ms": 4.083,
       "prompt_tokens": 201,
       "completion_tokens": 26,
       "notes": []
@@ -3947,7 +3947,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 28.243,
+      "latency_ms": 28.354,
       "prompt_tokens": 2319,
       "completion_tokens": 482,
       "notes": []
@@ -3982,7 +3982,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 29.888,
+      "latency_ms": 30.478,
       "prompt_tokens": 2558,
       "completion_tokens": 477,
       "notes": []
@@ -4026,7 +4026,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 37.609,
+      "latency_ms": 43.022,
       "prompt_tokens": 1988,
       "completion_tokens": 239,
       "notes": []
@@ -4061,7 +4061,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 33.885,
+      "latency_ms": 34.618,
       "prompt_tokens": 2960,
       "completion_tokens": 480,
       "notes": []
@@ -4100,7 +4100,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 27.955,
+      "latency_ms": 31.973,
       "prompt_tokens": 1595,
       "completion_tokens": 238,
       "notes": []
@@ -4135,7 +4135,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 32.306,
+      "latency_ms": 34.194,
       "prompt_tokens": 2669,
       "completion_tokens": 487,
       "notes": []
@@ -4164,7 +4164,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.111,
+      "latency_ms": 4.509,
       "prompt_tokens": 199,
       "completion_tokens": 26,
       "notes": []
@@ -4199,7 +4199,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 32.475,
+      "latency_ms": 38.395,
       "prompt_tokens": 2678,
       "completion_tokens": 469,
       "notes": []
@@ -4240,7 +4240,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 35.76,
+      "latency_ms": 39.397,
       "prompt_tokens": 1737,
       "completion_tokens": 242,
       "notes": []
@@ -4269,7 +4269,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.223,
+      "latency_ms": 4.126,
       "prompt_tokens": 198,
       "completion_tokens": 26,
       "notes": []
@@ -4298,7 +4298,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.03,
+      "latency_ms": 3.946,
       "prompt_tokens": 196,
       "completion_tokens": 26,
       "notes": []
@@ -4327,7 +4327,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.544,
+      "latency_ms": 3.758,
       "prompt_tokens": 196,
       "completion_tokens": 26,
       "notes": []
@@ -4356,7 +4356,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.033,
+      "latency_ms": 3.827,
       "prompt_tokens": 196,
       "completion_tokens": 26,
       "notes": []
@@ -4385,7 +4385,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.123,
+      "latency_ms": 4.032,
       "prompt_tokens": 202,
       "completion_tokens": 26,
       "notes": []
@@ -4414,7 +4414,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.96,
+      "latency_ms": 4.05,
       "prompt_tokens": 201,
       "completion_tokens": 26,
       "notes": []
@@ -4443,7 +4443,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.816,
+      "latency_ms": 4.098,
       "prompt_tokens": 195,
       "completion_tokens": 26,
       "notes": []
@@ -4472,7 +4472,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.966,
+      "latency_ms": 3.985,
       "prompt_tokens": 200,
       "completion_tokens": 26,
       "notes": []
@@ -4501,7 +4501,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.85,
+      "latency_ms": 3.813,
       "prompt_tokens": 197,
       "completion_tokens": 26,
       "notes": []
@@ -4530,7 +4530,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.876,
+      "latency_ms": 3.933,
       "prompt_tokens": 198,
       "completion_tokens": 26,
       "notes": []
@@ -4559,7 +4559,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.254,
+      "latency_ms": 3.744,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4588,7 +4588,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.164,
+      "latency_ms": 3.6,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4617,7 +4617,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 2.893,
+      "latency_ms": 3.353,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4646,7 +4646,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.074,
+      "latency_ms": 3.543,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4675,7 +4675,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.461,
+      "latency_ms": 3.416,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4704,7 +4704,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.029,
+      "latency_ms": 2.975,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4733,7 +4733,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 2.908,
+      "latency_ms": 2.893,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4762,7 +4762,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 2.908,
+      "latency_ms": 2.823,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4791,7 +4791,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 2.937,
+      "latency_ms": 2.978,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4820,7 +4820,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 2.927,
+      "latency_ms": 3.005,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4849,7 +4849,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.008,
+      "latency_ms": 2.966,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4878,7 +4878,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 2.995,
+      "latency_ms": 2.969,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4907,7 +4907,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 2.896,
+      "latency_ms": 3.033,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4936,7 +4936,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.048,
+      "latency_ms": 3.024,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4965,7 +4965,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 2.99,
+      "latency_ms": 3.124,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4994,7 +4994,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 2.825,
+      "latency_ms": 2.88,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -5023,7 +5023,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.119,
+      "latency_ms": 3.518,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -5052,7 +5052,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.008,
+      "latency_ms": 3.258,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -5081,7 +5081,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 2.91,
+      "latency_ms": 2.911,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -5110,7 +5110,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.128,
+      "latency_ms": 4.035,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -5139,7 +5139,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 2.907,
+      "latency_ms": 3.455,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -5168,7 +5168,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.023,
+      "latency_ms": 3.403,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -5223,7 +5223,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 24.925,
+      "latency_ms": 27.165,
       "prompt_tokens": 1471,
       "completion_tokens": 235,
       "notes": []
@@ -5254,7 +5254,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.15,
+      "latency_ms": 5.587,
       "prompt_tokens": 204,
       "completion_tokens": 26,
       "notes": []
@@ -5295,7 +5295,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 23.775,
+      "latency_ms": 35.942,
       "prompt_tokens": 1492,
       "completion_tokens": 268,
       "notes": []
@@ -5351,7 +5351,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 27.539,
+      "latency_ms": 31.077,
       "prompt_tokens": 2019,
       "completion_tokens": 243,
       "notes": []
@@ -5394,7 +5394,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 24.647,
+      "latency_ms": 28.451,
       "prompt_tokens": 1454,
       "completion_tokens": 285,
       "notes": []
@@ -5435,7 +5435,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 20.259,
+      "latency_ms": 22.234,
       "prompt_tokens": 1282,
       "completion_tokens": 250,
       "notes": []
@@ -5470,7 +5470,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 35.714,
+      "latency_ms": 36.307,
       "prompt_tokens": 3048,
       "completion_tokens": 488,
       "notes": []
@@ -5509,7 +5509,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 26.762,
+      "latency_ms": 30.415,
       "prompt_tokens": 1539,
       "completion_tokens": 252,
       "notes": []
@@ -5544,7 +5544,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 14.141,
+      "latency_ms": 14.182,
       "prompt_tokens": 1019,
       "completion_tokens": 194,
       "notes": []
@@ -5579,7 +5579,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 30.222,
+      "latency_ms": 31.187,
       "prompt_tokens": 2664,
       "completion_tokens": 476,
       "notes": []
@@ -5614,7 +5614,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 15.166,
+      "latency_ms": 15.448,
       "prompt_tokens": 1132,
       "completion_tokens": 201,
       "notes": []
@@ -5649,7 +5649,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 36.932,
+      "latency_ms": 36.815,
       "prompt_tokens": 2663,
       "completion_tokens": 499,
       "notes": []
@@ -5684,7 +5684,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 39.63,
+      "latency_ms": 38.715,
       "prompt_tokens": 2744,
       "completion_tokens": 493,
       "notes": []
@@ -5724,7 +5724,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 71.962,
+      "latency_ms": 71.006,
       "prompt_tokens": 4808,
       "completion_tokens": 874,
       "notes": []
@@ -5775,7 +5775,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 42.635,
+      "latency_ms": 31.763,
       "prompt_tokens": 1695,
       "completion_tokens": 261,
       "notes": []
@@ -5824,7 +5824,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 23.337,
+      "latency_ms": 23.374,
       "prompt_tokens": 1496,
       "completion_tokens": 214,
       "notes": []
@@ -5875,7 +5875,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 30.062,
+      "latency_ms": 32.954,
       "prompt_tokens": 1662,
       "completion_tokens": 277,
       "notes": []
@@ -5924,7 +5924,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 19.574,
+      "latency_ms": 22.594,
       "prompt_tokens": 1372,
       "completion_tokens": 249,
       "notes": []
@@ -5963,7 +5963,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.08,
+      "latency_ms": 4.243,
       "prompt_tokens": 205,
       "completion_tokens": 25,
       "notes": []
@@ -6017,7 +6017,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 30.515,
+      "latency_ms": 33.233,
       "prompt_tokens": 1745,
       "completion_tokens": 264,
       "notes": []
@@ -6036,5 +6036,20 @@
     "abstention_precision": 0.7262686567164179,
     "abstention_recall": 0.889090909090909,
     "out_of_domain_pass_rate": 0.98
+  },
+  "environment": {
+    "profile": "fake",
+    "os": "Linux 7.3.3-1-cachyos",
+    "platform": "Linux x86_64",
+    "python": "3.12.13",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12400T",
+    "gpu": "NVIDIA GeForce RTX 4060, 8188 MiB",
+    "created_at": "2026-11-23T06:47:40.855+00:00",
+    "ollama_url": null,
+    "ollama_version": null,
+    "embeddings": null,
+    "reranker": null,
+    "judge": "deterministic",
+    "model_digests": {}
   }
 }
