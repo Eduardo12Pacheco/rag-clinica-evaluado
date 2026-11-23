@@ -84,7 +84,8 @@ def test_edit_creates_a_new_version_and_replaces_indexes(ingest_harness, tmp_pat
     assert harness.lexical.count() == len(new_chunks)
     with harness.engine.connect() as conn:
         table = vec_table_name(harness.embeddings.profile)
-        assert conn.exec_driver_sql(f"SELECT count(*) FROM {table}").scalar_one() == len(new_chunks)
+        count = conn.exec_driver_sql(f"SELECT count(*) FROM {table}").scalar_one()  # noqa: S608
+        assert count == len(new_chunks)
 
 
 def test_delete_keeps_versions_and_reingest_reactivates(ingest_harness, tmp_path: Path) -> None:
@@ -109,7 +110,8 @@ def test_delete_keeps_versions_and_reingest_reactivates(ingest_harness, tmp_path
     assert harness.lexical.count() == 0
     with harness.engine.connect() as conn:
         table = vec_table_name(harness.embeddings.profile)
-        assert conn.exec_driver_sql(f"SELECT count(*) FROM {table}").scalar_one() == 0
+        count = conn.exec_driver_sql(f"SELECT count(*) FROM {table}").scalar_one()  # noqa: S608
+        assert count == 0
     assert len(harness.store.list_versions("demo-doc")) == 2
     assert {event.event for event in harness.audit.list()} >= {"doc.delete", "ingest.document"}
 
