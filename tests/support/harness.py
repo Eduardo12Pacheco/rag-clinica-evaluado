@@ -29,6 +29,7 @@ from clinic_rag.config import Settings
 SAMPLE = Path(clinic_rag.__file__).parent / "sample_data"
 KB = SAMPLE / "kb"
 INTERNAL = SAMPLE / "kb-internal"
+ADVERSARIAL = SAMPLE / "adversarial"
 FROZEN = FrozenClock(datetime(2026, 12, 1, 14, 0, tzinfo=UTC))
 
 
@@ -101,6 +102,7 @@ def build_retrieval_harness(
 
 
 __all__ = [
+    "ADVERSARIAL",
     "INTERNAL",
     "KB",
     "RetrievalHarness",

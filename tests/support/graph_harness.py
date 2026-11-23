@@ -72,16 +72,17 @@ class GraphHarness:
     conversations: SqlConversationStore
 
 
-def build_graph_harness(
+def build_graph_harness(  # noqa: PLR0913 - explicit test wiring
     home: Any,
     chat: ScriptedChatModel,
     *,
     judge: Any = None,
     retrieval: Any = None,
     runner_retrieval: Any = None,
+    retrieval_harness: RetrievalHarness | None = None,
 ) -> GraphHarness:
     """Ingest the bundled KB and compile the graph around a scripted chat model."""
-    retrieval_harness = build_retrieval_harness(home)
+    retrieval_harness = retrieval_harness or build_retrieval_harness(home)
     inner = runner_retrieval or retrieval or retrieval_harness.service
     spy = SpyRetrieval(inner)
     conversations = SqlConversationStore(retrieval_harness.engine, clock=retrieval_harness.clock)
