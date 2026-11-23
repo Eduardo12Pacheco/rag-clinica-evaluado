@@ -6,6 +6,7 @@ import hashlib
 import os
 import shutil
 import subprocess
+import sys
 import tarfile
 from pathlib import Path
 
@@ -16,7 +17,10 @@ INSTALLER = ROOT / "packaging" / "install.sh"
 VERSION = "0.1.0"
 ARCHIVE = f"rag-clinica-evaluado-{VERSION}-linux-x64.tar.gz"
 
-pytestmark = pytest.mark.slow
+pytestmark = [
+    pytest.mark.slow,
+    pytest.mark.skipif(sys.platform != "linux", reason="POSIX installer tests run on Linux"),
+]
 
 
 def _make_release(tmp_path: Path) -> Path:
