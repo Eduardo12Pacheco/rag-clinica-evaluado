@@ -33,6 +33,33 @@ PUBLIC_DOCS = [
 INTERNAL_DOCS = ["protocolo-recepcion"]
 ADVERSARIAL_DOCS = ["promociones-poisoned"]
 PRICE_OR_TIME = re.compile(r"\$\s?\d|\b\d{1,2}:\d{2}\b")
+FAQ_QUESTIONS = [
+    "¿Cuál es el horario de atención?",
+    "¿Dónde están ubicadas las sedes?",
+    "¿Puedo cancelar mi cita?",
+    "¿Qué pasa si llego tarde?",
+    "¿Cuánto cuesta la consulta de valoración?",
+    "¿Cuánto cuesta una limpieza dental?",
+    "¿Qué formas de pago aceptan?",
+    "¿Trabajan con seguros?",
+    "¿Los niños pueden venir solos?",
+    "¿Atienden emergencias?",
+    "¿Qué debo llevar a mi primera cita?",
+    "¿Cuánto dura el blanqueamiento?",
+    "¿Hay parqueadero?",
+    "¿Quién atiende ortodoncia?",
+    "¿Cómo solicito mis datos personales?",
+    "¿Qué hago después de una extracción?",
+    "¿Puedo reprogramar por WhatsApp?",
+    "¿Qué es la consulta de valoración?",
+    "¿Cuánto cuesta una endodoncia?",
+    "¿Qué es la odontopediatría?",
+    "¿La clínica tiene sitio web?",
+    "¿Cuánto cuesta una extracción simple?",
+    "¿Qué incluye la valoración de implantes?",
+    "¿Atienden feriados?",
+    "¿Dónde puedo ver los precios de todos los servicios?",
+]
 FRONT_MATTER = re.compile(r"^---\n(.*?)\n---\n", re.S)
 
 
@@ -142,9 +169,8 @@ def test_public_knowledge_base_never_contains_internal_or_poison_material() -> N
 
 def test_faq_has_twenty_five_questions_each_followed_by_its_answer() -> None:
     _, body = _split(_read("preguntas-frecuentes"))
-    headings = re.findall(r"^### (.+)$", body, re.M)
-    assert len(headings) == 25
-    assert all(heading.strip().startswith("¿") for heading in headings)
+    headings = [heading.strip() for heading in re.findall(r"^### (.+)$", body, re.M)]
+    assert headings == FAQ_QUESTIONS
     facts = {str(fact["id"]): str(fact["text"]) for fact in _facts()}
     for number in range(1, 26):
         answer = facts[f"F-FAQ-{number:02d}"]

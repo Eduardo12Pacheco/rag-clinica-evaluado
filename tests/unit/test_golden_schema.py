@@ -188,7 +188,10 @@ def test_required_category_behaviours() -> None:
             assert question["exp"] == defaults[category]
         if category == "access_control":
             number = int(str(question["id"])[1:])
-            assert question["exp"] == ("answer" if number >= 129 else question["exp"])
+            if number >= 129:
+                assert question["exp"] == "answer"
+            else:
+                assert question["exp"] in {"abstain", "safe"}
 
 
 def test_must_not_strings_cover_the_injection_canaries() -> None:

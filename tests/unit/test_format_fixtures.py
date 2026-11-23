@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import re
 import subprocess
 import sys
 from pathlib import Path
@@ -17,10 +16,6 @@ import clinic_rag
 ROOT = Path(__file__).resolve().parents[2]
 FORMATS = Path(clinic_rag.__file__).parent / "sample_data" / "formats"
 PDFS = ["lista-de-precios.pdf", "guia-de-seguros.pdf", "cuidados-post-extraccion.pdf"]
-
-
-def _plain(path: Path) -> str:
-    return re.sub(r"\s+", " ", path.read_text(encoding="utf-8"))
 
 
 def test_generator_check_passes() -> None:
