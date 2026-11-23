@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
 
@@ -13,7 +14,7 @@ from clinic_rag.application.ports import JsonRequest
 from clinic_rag.application.services.retrieval import RetrievalResult
 from clinic_rag.domain.citations import split_sentences
 from clinic_rag.domain.leak import LeakDetector
-from clinic_rag.domain.models import RetrievalMode, Role
+from clinic_rag.domain.models import JudgeKind, RetrievalMode, Role
 from support.harness import RetrievalHarness, build_retrieval_harness
 
 
@@ -76,10 +77,10 @@ def build_graph_harness(  # noqa: PLR0913 - explicit test wiring
     home: Any,
     chat: ScriptedChatModel,
     *,
-    judge: Any = None,
     retrieval: Any = None,
     runner_retrieval: Any = None,
     retrieval_harness: RetrievalHarness | None = None,
+    judges: Mapping[JudgeKind, Any] | None = None,
 ) -> GraphHarness:
     """Ingest the bundled KB and compile the graph around a scripted chat model."""
     retrieval_harness = retrieval_harness or build_retrieval_harness(home)
@@ -93,7 +94,7 @@ def build_graph_harness(  # noqa: PLR0913 - explicit test wiring
         clock=retrieval_harness.clock,
         ids=SequentialIds(),
         settings=GraphSettings.from_settings(retrieval_harness.settings),
-        judge=judge,
+        judges=dict(judges or {}),
         conversations=conversations,
         models={"chat": chat.name},
     )

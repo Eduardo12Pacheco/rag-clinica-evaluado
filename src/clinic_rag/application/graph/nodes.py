@@ -677,8 +677,9 @@ def make_judge_groundedness(deps: GraphDeps) -> NodeFunction:
             ]
             judged.append(JudgedSentence(index=check.index, text=check.text, cited_texts=cited))
         verdicts: list[SentenceVerdict] = []
-        if deps.judge is not None and judged:
-            verdicts = list(deps.judge.judge_groundedness(judged))
+        judge = deps.judges.get(_options(state).judge)
+        if judge is not None and judged:
+            verdicts = list(judge.judge_groundedness(judged))
         unsupported = [
             {"index": verdict.index, "reason": verdict.reason}
             for verdict in verdicts
@@ -756,7 +757,13 @@ def make_finalize(deps: GraphDeps) -> NodeFunction:
                 leak_blocked = True
 
         options = _options(state)
-        judge_name = options.judge.value if options.judge is not JudgeKind.OFF else "off"
+        judge_name = (
+            options.judge.value
+            if options.judge is not JudgeKind.OFF
+            and options.judge in deps.judges
+            and substantive_total > 0
+            else "off"
+        )
         groundedness = {
             "supported": supported_total,
             "total": substantive_total,

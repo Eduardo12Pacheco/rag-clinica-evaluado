@@ -116,24 +116,26 @@ def route_after_generate(state: RagState) -> str:
     return "abstain" if state.get("error_reason") in LLM_FAILURES else "validate_citations"
 
 
-def _judge_requested(state: RagState) -> bool:
+def _judge_requested(state: RagState) -> str:
     options = state.get("options") or {}
-    return str(options.get("judge", "off")) == "llm"
+    judge = str(options.get("judge", "off"))
+    return judge if judge in {"deterministic", "llm"} else "off"
 
 
 def route_after_validation(
     state: RagState,
     *,
-    judge_available: bool = True,
+    available_judges: frozenset[str] = frozenset(),
     max_attempts: int = 2,
 ) -> str:
-    """Route a citation report to the judge, regeneration or finalisation."""
+    """Route a citation report to the configured judge, regeneration or finalisation."""
     report = state.get("citation_report") or {}
     if not report.get("valid", False):
         if int(state.get("generation_attempt", 0)) < max_attempts:
             return "generate"
         return "finalize"
-    if judge_available and _judge_requested(state):
+    requested = _judge_requested(state)
+    if requested != "off" and requested in available_judges:
         return "judge_groundedness"
     return "finalize"
 

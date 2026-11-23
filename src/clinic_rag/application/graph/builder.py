@@ -79,7 +79,7 @@ def build_graph(
         "validate_citations",
         partial(
             routing.route_after_validation,
-            judge_available=deps.judge is not None,
+            available_judges=frozenset(kind.value for kind in deps.judges),
             max_attempts=deps.settings.max_generation_attempts,
         ),
         {

@@ -87,10 +87,19 @@ def test_context_and_generation_routes() -> None:
     assert routing.route_after_generate(_state()) == "validate_citations"
 
 
-def test_validation_routes_through_the_judge_and_regeneration() -> None:
-    valid_judge = _state(citation_report={"valid": True}, options={"judge": "llm"})
-    assert routing.route_after_validation(valid_judge) == "judge_groundedness"
-    assert routing.route_after_validation(_state(citation_report={"valid": True})) == "finalize"
+def test_validation_routes_through_the_configured_judge_and_regeneration() -> None:
+    judges = frozenset({"deterministic", "llm"})
+    valid_llm = _state(citation_report={"valid": True}, options={"judge": "llm"})
+    valid_det = _state(citation_report={"valid": True}, options={"judge": "deterministic"})
+    disabled = _state(citation_report={"valid": True}, options={"judge": "off"})
+    assert (
+        routing.route_after_validation(valid_llm, available_judges=judges) == "judge_groundedness"
+    )
+    assert (
+        routing.route_after_validation(valid_det, available_judges=judges) == "judge_groundedness"
+    )
+    assert routing.route_after_validation(valid_llm, available_judges=frozenset()) == "finalize"
+    assert routing.route_after_validation(disabled, available_judges=judges) == "finalize"
     assert (
         routing.route_after_validation(
             _state(citation_report={"valid": False}, generation_attempt=1)

@@ -36,6 +36,7 @@ from clinic_rag.adapters.storage.vector_index import (
     SqliteVecIndex,
     make_vector_index,
 )
+from clinic_rag.application.evaluation.judge import DeterministicJudge, LlmJudge
 from clinic_rag.application.graph.deps import GraphDeps, GraphSettings
 from clinic_rag.application.graph.runner import RagRunner
 from clinic_rag.application.ports import (
@@ -48,6 +49,7 @@ from clinic_rag.application.ports import (
 from clinic_rag.application.services.ingest import IngestService
 from clinic_rag.application.services.retrieval import RetrievalService
 from clinic_rag.config import Settings
+from clinic_rag.domain.models import JudgeKind
 
 
 @dataclass
@@ -132,6 +134,10 @@ def build_container(settings: Settings) -> Container:
         clock=clock,
         ids=UlidLikeIds(),
         settings=GraphSettings.from_settings(settings),
+        judges={
+            JudgeKind.DETERMINISTIC: DeterministicJudge(),
+            JudgeKind.LLM: LlmJudge(chat),
+        },
         trace_sink=TraceRecorder(traces, clock=clock),
         conversations=conversations,
         models={

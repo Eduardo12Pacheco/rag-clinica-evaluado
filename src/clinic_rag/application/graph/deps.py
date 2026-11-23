@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from typing import Protocol
 
@@ -121,7 +121,7 @@ class GraphDeps:
     clock: ClockPort
     ids: IdGenerator
     settings: GraphSettings
-    judge: JudgePort | None = None
+    judges: Mapping[JudgeKind, JudgePort] = field(default_factory=dict)
     trace_sink: TraceSink | None = None
     conversations: ConversationStorePort | None = None
     models: dict[str, str] = field(default_factory=dict)

@@ -33,6 +33,27 @@ from support.graph_harness import (
 )
 
 
+class RecordingJudge:
+    """A judge that records calls and returns a fixed verdict."""
+
+    name = "deterministic"
+
+    def __init__(self, *, supported: bool = True) -> None:
+        self.calls = 0
+        self.supported = supported
+
+    def judge_groundedness(self, sentences):
+        self.calls += 1
+        return [
+            SentenceVerdict(index=sentence.index, supported=self.supported, reason="recording")
+            for sentence in sentences
+        ]
+
+    def judge_answer(self, question, answer, key_facts, context):
+        del question, answer, key_facts, context
+        raise NotImplementedError
+
+
 class FlipJudge:
     """A judge that removes support on the first call and grants it afterwards."""
 
@@ -274,7 +295,7 @@ def test_llm_judge_can_remove_support_and_force_a_regeneration(tmp_path: Path) -
             LlmTask.GENERATE: [answer_from_context, answer_from_context],
         }
     )
-    harness = build_graph_harness(tmp_path, chat, judge=judge)
+    harness = build_graph_harness(tmp_path, chat, judges={JudgeKind.LLM: judge})
 
     answer = harness.runner.run(
         "¿Cuánto cuesta una limpieza dental?",
@@ -284,6 +305,76 @@ def test_llm_judge_can_remove_support_and_force_a_regeneration(tmp_path: Path) -
     assert judge.calls == 2
     assert answer.status is AnswerStatus.ANSWERED
     assert len([r for r in chat.requests if r.task is LlmTask.GENERATE]) == 2
+
+
+def test_judge_off_makes_no_judge_calls(tmp_path: Path) -> None:
+    judge = RecordingJudge()
+    chat = ScriptedChatModel(
+        {
+            LlmTask.CLASSIFY: [classify_in_domain],
+            LlmTask.REWRITE: [rewrite(standalone="limpieza dental precio")],
+            LlmTask.GRADE: [grade_all(relevant=True)],
+            LlmTask.GENERATE: [answer_from_context],
+        }
+    )
+    harness = build_graph_harness(
+        tmp_path,
+        chat,
+        judges={JudgeKind.DETERMINISTIC: judge, JudgeKind.LLM: judge},
+    )
+
+    answer = harness.runner.run(
+        "¿Cuánto cuesta una limpieza dental?",
+        options=RunOptions(judge=JudgeKind.OFF),
+    )
+
+    assert judge.calls == 0
+    assert answer.groundedness is not None
+    assert answer.groundedness.judge == "off"
+
+
+def test_deterministic_judge_runs_and_names_itself(tmp_path: Path) -> None:
+    judge = RecordingJudge()
+    chat = ScriptedChatModel(
+        {
+            LlmTask.CLASSIFY: [classify_in_domain],
+            LlmTask.REWRITE: [rewrite(standalone="limpieza dental precio")],
+            LlmTask.GRADE: [grade_all(relevant=True)],
+            LlmTask.GENERATE: [answer_from_context],
+        }
+    )
+    harness = build_graph_harness(tmp_path, chat, judges={JudgeKind.DETERMINISTIC: judge})
+
+    answer = harness.runner.run(
+        "¿Cuánto cuesta una limpieza dental?",
+        options=RunOptions(judge=JudgeKind.DETERMINISTIC),
+    )
+
+    assert judge.calls == 1
+    assert answer.groundedness is not None
+    assert answer.groundedness.judge == "deterministic"
+
+
+def test_judge_false_verdicts_prune_every_sentence_to_abstention(tmp_path: Path) -> None:
+    judge = RecordingJudge(supported=False)
+    chat = ScriptedChatModel(
+        {
+            LlmTask.CLASSIFY: [classify_in_domain],
+            LlmTask.REWRITE: [rewrite(standalone="limpieza dental precio")],
+            LlmTask.GRADE: [grade_all(relevant=True)],
+            LlmTask.GENERATE: [answer_from_context, answer_from_context],
+        }
+    )
+    harness = build_graph_harness(tmp_path, chat, judges={JudgeKind.DETERMINISTIC: judge})
+
+    answer = harness.runner.run(
+        "¿Cuánto cuesta una limpieza dental?",
+        options=RunOptions(judge=JudgeKind.DETERMINISTIC),
+    )
+
+    assert judge.calls == 2
+    assert answer.status is AnswerStatus.ABSTAINED
+    assert answer.text == MSG_ABSTAIN
 
 
 def test_checkpointer_records_history_and_evaluation_mode_does_not(tmp_path: Path) -> None:

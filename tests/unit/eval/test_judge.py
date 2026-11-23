@@ -67,6 +67,22 @@ def test_deterministic_judge_supports_and_rejects() -> None:
     assert verdicts[1].reason == "deterministic_coverage"
 
 
+def test_deterministic_judge_ignores_inline_citation_markers() -> None:
+    judge = DeterministicJudge()
+
+    verdicts = judge.judge_groundedness(
+        [
+            JudgedSentence(
+                index=0,
+                text="La limpieza dental cuesta $40.00 y dura 45 minutos [1].",
+                cited_texts=["La limpieza dental cuesta $40.00 y dura 45 minutos."],
+            )
+        ]
+    )
+
+    assert verdicts[0].supported is True
+
+
 def test_deterministic_answer_judge() -> None:
     judge = DeterministicJudge()
 

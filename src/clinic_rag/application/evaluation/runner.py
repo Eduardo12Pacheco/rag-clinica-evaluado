@@ -218,7 +218,7 @@ class EvalRunner:
         options = RunOptions(
             k=self._settings.k,
             mode=RetrievalMode(self._settings.retrieval_mode),
-            judge=JudgeKind.DETERMINISTIC,
+            judge=JudgeKind(self._settings.judge),
             context_k=self._settings.context_k,
             include_flagged=False,
         )

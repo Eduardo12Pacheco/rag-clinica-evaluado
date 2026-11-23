@@ -28,6 +28,7 @@ DETERMINISTIC_COVERAGE = 0.8
 """Minimum analyzed-token coverage for a deterministic "supported" verdict."""
 
 _NUMBER = re.compile(r"\$?\d+(?:[.,:]\d+)*%?")
+_CITATION = re.compile(r"\[\s*\d+(?:\s*,\s*\d+)*\s*\]")
 
 
 def digits(text: str) -> set[str]:
@@ -65,9 +66,8 @@ class DeterministicJudge:
         verdicts: list[SentenceVerdict] = []
         for sentence in sentences:
             cited = " ".join(sentence.cited_texts)
-            supported = coverage(sentence.text, cited) >= self.threshold and (
-                digits(sentence.text) <= digits(cited)
-            )
+            text = _CITATION.sub(" ", sentence.text)
+            supported = coverage(text, cited) >= self.threshold and (digits(text) <= digits(cited))
             verdicts.append(
                 SentenceVerdict(
                     index=sentence.index,
