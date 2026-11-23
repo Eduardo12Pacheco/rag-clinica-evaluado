@@ -82,7 +82,11 @@ def test_api_key_creation_is_admin_only_and_revoke_invalidates_it(client) -> Non
 def test_security_headers_are_present_on_every_response(client) -> None:
     response = client.get("/api/v1/health")
 
-    assert "default-src 'self'" in response.headers["content-security-policy"]
+    policy = response.headers["content-security-policy"]
+    assert policy == (
+        "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; "
+        "script-src 'self'; connect-src 'self'; frame-ancestors 'none'"
+    )
     assert response.headers["x-content-type-options"] == "nosniff"
     assert response.headers["referrer-policy"] == "no-referrer"
 
