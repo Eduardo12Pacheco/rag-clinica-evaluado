@@ -11,6 +11,7 @@ from sqlalchemy.engine import Engine
 from clinic_rag.adapters.embeddings.factory import build_embeddings
 from clinic_rag.adapters.parsers.registry import ParserRegistry
 from clinic_rag.adapters.parsers.sidecar import YamlSidecarReader
+from clinic_rag.adapters.rerank.factory import build_reranker
 from clinic_rag.adapters.storage.audit_repo import SqlAuditLog
 from clinic_rag.adapters.storage.clock import SystemClock
 from clinic_rag.adapters.storage.engine import make_engine, run_migrations
@@ -21,8 +22,9 @@ from clinic_rag.adapters.storage.vector_index import (
     SqliteVecIndex,
     make_vector_index,
 )
-from clinic_rag.application.ports import EmbeddingsPort
+from clinic_rag.application.ports import EmbeddingsPort, RerankerPort
 from clinic_rag.application.services.ingest import IngestService
+from clinic_rag.application.services.retrieval import RetrievalService
 from clinic_rag.config import Settings
 
 
@@ -37,7 +39,9 @@ class Container:
     document_store: SqlDocumentStore
     audit: SqlAuditLog
     embeddings: EmbeddingsPort
+    reranker: RerankerPort | None
     ingest: IngestService
+    retrieval: RetrievalService
     clock: SystemClock
 
     def close(self) -> None:
@@ -59,6 +63,7 @@ def build_container(settings: Settings) -> Container:
     store = SqlDocumentStore(engine, lexical=lexical, vector=vector, clock=clock)
     audit = SqlAuditLog(engine, clock=clock)
     embeddings = build_embeddings(settings)
+    reranker = build_reranker(settings)
     ingest = IngestService(
         store=store,
         embeddings=embeddings,
@@ -68,6 +73,15 @@ def build_container(settings: Settings) -> Container:
         registry=ParserRegistry(),
         sidecar_reader=YamlSidecarReader(),
     )
+    retrieval = RetrievalService(
+        store=store,
+        lexical=lexical,
+        vector=vector,
+        embeddings=embeddings,
+        audit=audit,
+        settings=settings,
+        reranker=reranker,
+    )
     return Container(
         settings=settings,
         engine=engine,
@@ -76,7 +90,9 @@ def build_container(settings: Settings) -> Container:
         document_store=store,
         audit=audit,
         embeddings=embeddings,
+        reranker=reranker,
         ingest=ingest,
+        retrieval=retrieval,
         clock=clock,
     )
 

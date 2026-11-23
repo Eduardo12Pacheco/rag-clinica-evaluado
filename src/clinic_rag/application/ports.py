@@ -50,6 +50,7 @@ class ChunkRecord(StorageRecord):
     chunk_id: str
     document_id: str
     doc_title: str = ""
+    source_type: str = ""
     version: int
     ordinal: int
     text: str
@@ -556,6 +557,10 @@ class DocumentStore(Protocol):
 
     def all_chunk_texts(self) -> list[str]:
         """Return the text of every persisted chunk."""
+        ...
+
+    def index_revision(self) -> tuple[int, int]:
+        """Return ``(chunk_count, max_chunk_rowid)`` for cache invalidation."""
         ...
 
     def missing_embeddings(self, profile: EmbeddingProfile) -> list[ChunkRecord]:

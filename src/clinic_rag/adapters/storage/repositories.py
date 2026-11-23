@@ -62,6 +62,7 @@ def _chunk_from(row: RowMapping, doc_title: str = "") -> ChunkRecord:
         chunk_id=str(row["chunk_id"]),
         document_id=str(row["document_id"]),
         doc_title=doc_title or str(row.get("title", "")),
+        source_type=str(row.get("source_type", "")),
         version=int(row["version"]),
         ordinal=int(row["ordinal"]),
         text=str(row["text"]),
@@ -513,7 +514,7 @@ class SqlDocumentStore(DocumentStore):
                 return []
             version = document.current_version
         statement = (
-            select(ChunkRow, DocumentRow.title)
+            select(ChunkRow, DocumentRow.title, DocumentRow.source_type)
             .join(DocumentRow, DocumentRow.id == ChunkRow.document_id)
             .where(ChunkRow.document_id == doc_id, ChunkRow.version == version)
             .order_by(ChunkRow.ordinal, ChunkRow.id)
@@ -524,7 +525,7 @@ class SqlDocumentStore(DocumentStore):
 
     def get_chunk(self, chunk_id: str) -> ChunkRecord | None:
         statement = (
-            select(ChunkRow, DocumentRow.title)
+            select(ChunkRow, DocumentRow.title, DocumentRow.source_type)
             .join(DocumentRow, DocumentRow.id == ChunkRow.document_id)
             .where(ChunkRow.chunk_id == chunk_id)
         )
@@ -536,7 +537,7 @@ class SqlDocumentStore(DocumentStore):
         if not chunk_rowids:
             return []
         statement = (
-            select(ChunkRow, DocumentRow.title)
+            select(ChunkRow, DocumentRow.title, DocumentRow.source_type)
             .join(DocumentRow, DocumentRow.id == ChunkRow.document_id)
             .where(ChunkRow.id.in_(chunk_rowids))
         )
@@ -553,7 +554,7 @@ class SqlDocumentStore(DocumentStore):
 
     def _chunks_by_classification(self, classification: Classification) -> list[ChunkRecord]:
         statement = (
-            select(ChunkRow, DocumentRow.title)
+            select(ChunkRow, DocumentRow.title, DocumentRow.source_type)
             .join(DocumentRow, DocumentRow.id == ChunkRow.document_id)
             .where(ChunkRow.classification == classification.value)
             .order_by(ChunkRow.id)
@@ -568,10 +569,15 @@ class SqlDocumentStore(DocumentStore):
                 str(row[0]) for row in conn.exec_driver_sql("SELECT text FROM chunks ORDER BY id")
             ]
 
+    def index_revision(self) -> tuple[int, int]:
+        with self._engine.connect() as conn:
+            row = conn.exec_driver_sql("SELECT count(*), coalesce(max(id), 0) FROM chunks").one()
+        return int(row[0]), int(row[1])
+
     # ------------------------------------------------------------------ embeddings
     def missing_embeddings(self, profile: EmbeddingProfile) -> list[ChunkRecord]:
         statement = (
-            select(ChunkRow, DocumentRow.title)
+            select(ChunkRow, DocumentRow.title, DocumentRow.source_type)
             .join(DocumentRow, DocumentRow.id == ChunkRow.document_id)
             .outerjoin(
                 ChunkEmbeddingRow,
