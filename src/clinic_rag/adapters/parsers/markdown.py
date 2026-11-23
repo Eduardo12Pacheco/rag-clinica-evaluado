@@ -16,9 +16,10 @@ from clinic_rag.adapters.parsers.base import (
     extract_headings,
     fallback_title,
 )
-from clinic_rag.domain.errors import ClinicalDataRejected, FrontMatterError, ParseError
+from clinic_rag.domain.documents import validate_classification
+from clinic_rag.domain.errors import FrontMatterError, ParseError
 from clinic_rag.domain.ids import slugify
-from clinic_rag.domain.models import Classification, ParsedDocument
+from clinic_rag.domain.models import ParsedDocument
 
 _FRONT_MATTER = re.compile(r"^---\n(.*?)\n---[ \t]*(?:\n|$)", re.DOTALL)
 _SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -57,20 +58,6 @@ class FrontMatter(BaseModel):
         if value is not None and not isinstance(value, str):
             return value.isoformat() if hasattr(value, "isoformat") else str(value)
         return value
-
-
-def validate_classification(value: str | None) -> Classification | None:
-    """Validate a classification string; ``clinical`` is explicitly rejected (S6)."""
-    if value is None:
-        return None
-    normalized = value.strip().lower()
-    if normalized == "clinical":
-        raise ClinicalDataRejected(
-            "clinical (P3) data is out of scope: this repository never stores patient records"
-        )
-    if normalized not in {item.value for item in Classification}:
-        raise FrontMatterError(f"unknown classification {value!r}; expected 'public' or 'internal'")
-    return Classification(normalized)
 
 
 def parse_front_matter(text: str) -> tuple[FrontMatter | None, str]:
