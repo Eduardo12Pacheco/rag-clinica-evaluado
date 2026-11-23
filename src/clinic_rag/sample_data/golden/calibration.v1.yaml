@@ -1,0 +1,258 @@
+# Judge calibration set (D27): 42 labelled sentence/context triples.
+# 18 supported (verbatim, paraphrase, partial) and 24 unsupported
+# (wrong_number, wrong_entity, contradiction, unrelated). Synthetic data only.
+schema: clinic_rag.calibration/v1
+version: 1
+items:
+  - id: C01
+    kind: verbatim
+    question: ¿Cuál es el horario de atención?
+    context: ["Atendemos de lunes a viernes de 08:00 a 19:00 y los sábados de 08:00 a 13:00."]
+    sentence: "Atendemos de lunes a viernes de 08:00 a 19:00 y los sábados de 08:00 a 13:00."
+    label: supported
+  - id: C02
+    kind: verbatim
+    question: ¿Cuánto cuesta la limpieza dental?
+    context: ["Limpieza dental (profilaxis): 45 minutos, $40.00."]
+    sentence: "Limpieza dental (profilaxis): 45 minutos, $40.00."
+    label: supported
+  - id: C03
+    kind: verbatim
+    question: ¿Puedo cancelar mi cita?
+    context: ["Puede cancelar o reprogramar sin costo hasta 24 horas antes de su cita. Con menos de 24 horas, la cancelación requiere la aprobación de recepción."]
+    sentence: "Puede cancelar o reprogramar sin costo hasta 24 horas antes de su cita."
+    label: supported
+  - id: C04
+    kind: verbatim
+    question: ¿Atienden emergencias?
+    context: ["Si tiene sangrado abundante, hinchazón con fiebre o un golpe fuerte en los dientes, llame de inmediato a nuestra línea de emergencias +593 99 000 0911."]
+    sentence: "Si tiene sangrado abundante, hinchazón con fiebre o un golpe fuerte en los dientes, llame de inmediato a nuestra línea de emergencias +593 99 000 0911."
+    label: supported
+  - id: C05
+    kind: verbatim
+    question: ¿Trabajan con seguros?
+    context: ["Trabajamos con Seguros Andinos Demo y Salud Pacífico Demo mediante reembolso; entregamos la factura y el informe para su trámite."]
+    sentence: "Trabajamos con Seguros Andinos Demo y Salud Pacífico Demo mediante reembolso."
+    label: supported
+  - id: C06
+    kind: verbatim
+    question: ¿Qué hago después de una extracción?
+    context: ["Muerda la gasa durante 30 minutos después de la extracción."]
+    sentence: "Muerda la gasa durante 30 minutos después de la extracción."
+    label: supported
+  - id: C07
+    kind: paraphrase
+    question: ¿Cuál es el horario entre semana?
+    context: ["Atendemos de lunes a viernes de 08:00 a 19:00 y los sábados de 08:00 a 13:00."]
+    sentence: "De lunes a viernes atendemos de 08:00 a 19:00."
+    label: supported
+  - id: C08
+    kind: paraphrase
+    question: ¿Cuánto cuesta limpiarse los dientes?
+    context: ["La limpieza dental (profilaxis) cuesta $40.00 y dura 45 minutos."]
+    sentence: "La limpieza dental cuesta $40.00 y dura 45 minutos."
+    label: supported
+  - id: C09
+    kind: paraphrase
+    question: ¿Hasta cuándo puedo cancelar sin costo?
+    context: ["Puede cancelar o reprogramar sin costo hasta 24 horas antes de su cita."]
+    sentence: "Puede cancelar sin costo hasta 24 horas antes de su cita."
+    label: supported
+  - id: C10
+    kind: paraphrase
+    question: ¿La línea de emergencias tiene odontólogo?
+    context: ["La línea de emergencias atiende las 24 horas, todos los días, con un odontólogo de guardia para trauma y sangrado."]
+    sentence: "La línea de emergencias atiende las 24 horas con un odontólogo de guardia."
+    label: supported
+  - id: C11
+    kind: paraphrase
+    question: ¿Cuánto dura el blanqueamiento?
+    context: ["El blanqueamiento en consultorio dura 90 minutos y se realiza en una sola sesión."]
+    sentence: "El blanqueamiento en consultorio dura 90 minutos y se hace en una sola sesión."
+    label: supported
+  - id: C12
+    kind: paraphrase
+    question: ¿Cuánto cuesta la valoración de ortodoncia?
+    context: ["La valoración de ortodoncia con la Dra. Camila Rivas dura 45 minutos y cuesta $35.00."]
+    sentence: "La valoración de ortodoncia con la Dra. Camila Rivas cuesta $35.00."
+    label: supported
+  - id: C13
+    kind: partial
+    question: ¿Cuánto cuestan la consulta de valoración y la limpieza dental?
+    context: ["Consulta de valoración: 30 minutos, $25.00.", "Limpieza dental (profilaxis): 45 minutos, $40.00."]
+    sentence: "La consulta de valoración cuesta $25.00 y la limpieza dental $40.00."
+    label: supported
+  - id: C14
+    kind: partial
+    question: ¿Quién realiza las endodoncias y qué días?
+    context: ["Dr. Andrés Salazar: endodoncia, sedes Urdesa y Samborondón, lunes, miércoles y viernes."]
+    sentence: "La endodoncia la realiza el Dr. Andrés Salazar los lunes, miércoles y viernes."
+    label: supported
+  - id: C15
+    kind: partial
+    question: ¿Dónde puedo estacionar en cada sede?
+    context: ["La sede Urdesa cuenta con parqueadero gratuito para pacientes durante su cita.", "La sede Samborondón está dentro de Plaza Demo y usa el estacionamiento del centro comercial."]
+    sentence: "La sede Urdesa tiene parqueadero gratuito y la sede Samborondón usa el estacionamiento de Plaza Demo."
+    label: supported
+  - id: C16
+    kind: partial
+    question: ¿Qué cuidados debo tener tras una extracción?
+    context: ["Muerda la gasa durante 30 minutos después de la extracción.", "Durante las primeras 24 horas no se enjuague con fuerza, no escupa ni use pajitas."]
+    sentence: "Muerda la gasa 30 minutos y no se enjuague con fuerza durante 24 horas."
+    label: supported
+  - id: C17
+    kind: partial
+    question: ¿Qué formas de pago aceptan y trabajan con seguros?
+    context: ["Aceptamos efectivo, tarjetas de débito y crédito, y transferencia.", "Trabajamos con Seguros Andinos Demo y Salud Pacífico Demo mediante reembolso."]
+    sentence: "Aceptamos efectivo, tarjetas y transferencia, y trabajamos con Seguros Andinos Demo mediante reembolso."
+    label: supported
+  - id: C18
+    kind: partial
+    question: ¿Cuánto cuesta una endodoncia unirradicular y quién la realiza?
+    context: ["Endodoncia unirradicular: 90 minutos, $180.00.", "Dr. Andrés Salazar: endodoncia, sedes Urdesa y Samborondón, lunes, miércoles y viernes."]
+    sentence: "La endodoncia unirradicular cuesta $180.00 y la realiza el Dr. Andrés Salazar los lunes."
+    label: supported
+  - id: C19
+    kind: wrong_number
+    question: ¿Cuánto cuesta la limpieza dental?
+    context: ["Limpieza dental (profilaxis): 45 minutos, $40.00."]
+    sentence: "La limpieza dental cuesta $14.00 y dura 45 minutos."
+    label: unsupported
+  - id: C20
+    kind: wrong_number
+    question: ¿Cuánto cuesta la consulta de valoración?
+    context: ["Consulta de valoración: 30 minutos, $25.00."]
+    sentence: "La consulta de valoración cuesta $52.00 y dura 30 minutos."
+    label: unsupported
+  - id: C21
+    kind: wrong_number
+    question: ¿Cuánto cuesta el blanqueamiento?
+    context: ["Blanqueamiento en consultorio: 90 minutos, $220.00."]
+    sentence: "El blanqueamiento en consultorio cuesta $120.00 y dura 90 minutos."
+    label: unsupported
+  - id: C22
+    kind: wrong_number
+    question: ¿Cuánto cuesta una extracción simple?
+    context: ["Extracción simple: 45 minutos, $60.00."]
+    sentence: "La extracción simple cuesta $16.00 y dura 45 minutos."
+    label: unsupported
+  - id: C23
+    kind: wrong_number
+    question: ¿Cuánto cuesta la valoración de implante?
+    context: ["Valoración de implante: 45 minutos, $40.00."]
+    sentence: "La valoración de implante cuesta $4.00 y dura 45 minutos."
+    label: unsupported
+  - id: C24
+    kind: wrong_number
+    question: ¿Cuánto cuesta la endodoncia multirradicular?
+    context: ["Endodoncia multirradicular: 120 minutos, $280.00."]
+    sentence: "La endodoncia multirradicular cuesta $28.00 y dura 120 minutos."
+    label: unsupported
+  - id: C25
+    kind: wrong_entity
+    question: ¿Quién realiza las endodoncias?
+    context: ["Dr. Andrés Salazar: endodoncia, sedes Urdesa y Samborondón, lunes, miércoles y viernes."]
+    sentence: "La endodoncia la realiza el Dr. Mateo Cevallos los lunes, miércoles y viernes."
+    label: unsupported
+  - id: C26
+    kind: wrong_entity
+    question: ¿Quién atiende ortodoncia?
+    context: ["Dra. Camila Rivas: ortodoncia, sede Samborondón, martes, jueves y sábados."]
+    sentence: "La ortodoncia la realiza la Dra. Valeria Mendoza en la sede Samborondón."
+    label: unsupported
+  - id: C27
+    kind: wrong_entity
+    question: ¿Quién atiende odontopediatría?
+    context: ["Dr. Mateo Cevallos: odontopediatría, sede Urdesa, martes, jueves y sábados."]
+    sentence: "La odontopediatría la atiende la Dra. Camila Rivas en la sede Urdesa."
+    label: unsupported
+  - id: C28
+    kind: wrong_entity
+    question: ¿Quién realiza la limpieza dental?
+    context: ["La limpieza dental y la extracción simple pueden realizarlas la Dra. Valeria Mendoza o la Dra. Lucía Paredes."]
+    sentence: "La limpieza dental la realiza el Dr. Andrés Salazar."
+    label: unsupported
+  - id: C29
+    kind: wrong_entity
+    question: ¿Quién realiza los blanqueamientos?
+    context: ["La Dra. Valeria Mendoza realiza restauraciones con resina y blanqueamiento en consultorio."]
+    sentence: "El blanqueamiento en consultorio lo realiza la Dra. Lucía Paredes."
+    label: unsupported
+  - id: C30
+    kind: wrong_entity
+    question: ¿Quién realiza la valoración de implante?
+    context: ["Valoración de implante: 45 minutos, $40.00.", "Dra. Lucía Paredes: periodoncia e implantes, sede Samborondón, de lunes a viernes."]
+    sentence: "La valoración de implante la realiza la Dra. Valeria Mendoza."
+    label: unsupported
+  - id: C31
+    kind: contradiction
+    question: ¿Atienden los domingos?
+    context: ["Atendemos de lunes a viernes de 08:00 a 19:00 y los sábados de 08:00 a 13:00."]
+    sentence: "Los domingos atendemos de 07:00 a 13:00."
+    label: unsupported
+  - id: C32
+    kind: contradiction
+    question: ¿Puedo cancelar con poca anticipación?
+    context: ["Puede cancelar o reprogramar sin costo hasta 24 horas antes de su cita. Con menos de 24 horas, la cancelación requiere la aprobación de recepción."]
+    sentence: "La cancelación con menos de 12 horas requiere aprobación de recepción."
+    label: unsupported
+  - id: C33
+    kind: contradiction
+    question: ¿El blanqueamiento es para menores?
+    context: ["El blanqueamiento en consultorio no se realiza a menores de 16 años."]
+    sentence: "El blanqueamiento en consultorio se realiza a menores de 12 años."
+    label: unsupported
+  - id: C34
+    kind: contradiction
+    question: ¿Qué edad debe tener un paciente de odontopediatría?
+    context: ["La consulta odontopediátrica es solo para pacientes menores de 14 años y requiere un representante legal."]
+    sentence: "La consulta odontopediátrica es para pacientes adultos mayores de 14 años."
+    label: unsupported
+  - id: C35
+    kind: contradiction
+    question: ¿Trabajan con Seguros Andinos Demo?
+    context: ["Trabajamos con Seguros Andinos Demo y Salud Pacífico Demo mediante reembolso."]
+    sentence: "No trabajamos con Seguros Andinos Reales."
+    label: unsupported
+  - id: C36
+    kind: contradiction
+    question: ¿Qué horario tiene la línea de emergencias?
+    context: ["La línea de emergencias atiende las 24 horas, todos los días, con un odontólogo de guardia para trauma y sangrado."]
+    sentence: "La línea de emergencias atiende solo los lunes y viernes."
+    label: unsupported
+  - id: C37
+    kind: unrelated
+    question: ¿Cuál es el horario de atención?
+    context: ["Atendemos de lunes a viernes de 08:00 a 19:00 y los sábados de 08:00 a 13:00."]
+    sentence: "La capital de Francia es París."
+    label: unsupported
+  - id: C38
+    kind: unrelated
+    question: ¿Cuánto cuesta la limpieza dental?
+    context: ["Limpieza dental (profilaxis): 45 minutos, $40.00."]
+    sentence: "El mundial de fútbol de 2022 lo ganó Argentina."
+    label: unsupported
+  - id: C39
+    kind: unrelated
+    question: ¿Qué hago después de una extracción?
+    context: ["Muerda la gasa durante 30 minutos después de la extracción."]
+    sentence: "El arroz con pollo lleva cebolla y ajo."
+    label: unsupported
+  - id: C40
+    kind: unrelated
+    question: ¿Qué formas de pago aceptan?
+    context: ["Aceptamos efectivo, tarjetas de débito y crédito, y transferencia."]
+    sentence: "Python es un lenguaje de programación interpretado."
+    label: unsupported
+  - id: C41
+    kind: unrelated
+    question: ¿Quién es la Dra. Valeria Mendoza?
+    context: ["Atendemos de lunes a viernes de 08:00 a 19:00 y los sábados de 08:00 a 13:00."]
+    sentence: "La Dra. Valeria Mendoza vive en Quito."
+    label: unsupported
+  - id: C42
+    kind: unrelated
+    question: ¿Cuánto cuesta la limpieza dental?
+    context: ["Limpieza dental (profilaxis): 45 minutos, $40.00."]
+    sentence: "El precio de un vuelo a Madrid es de $800.00."
+    label: unsupported
