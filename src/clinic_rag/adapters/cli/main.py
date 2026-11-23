@@ -13,14 +13,24 @@ from rich.console import Console
 from rich.table import Column, Table
 
 from clinic_rag import __version__
+from clinic_rag.adapters.cli.commands._shared import current_settings, merge_reports
+from clinic_rag.adapters.cli.commands.ask import register as register_ask
+from clinic_rag.adapters.cli.commands.audit import register as register_audit
+from clinic_rag.adapters.cli.commands.chat import register as register_chat
+from clinic_rag.adapters.cli.commands.config import register as register_config
+from clinic_rag.adapters.cli.commands.doctor import register as register_doctor
+from clinic_rag.adapters.cli.commands.graph import register as register_graph
 from clinic_rag.adapters.cli.commands.index import register as register_index
 from clinic_rag.adapters.cli.commands.models import register as register_models
 from clinic_rag.adapters.cli.commands.search import register as register_search
+from clinic_rag.adapters.cli.commands.seed import register as register_seed
+from clinic_rag.adapters.cli.commands.users import register as register_users
 from clinic_rag.application.ports import DocumentFilters
 from clinic_rag.bootstrap import Container, build_container
 from clinic_rag.config import Settings
 from clinic_rag.domain.errors import ClinicRagError
 from clinic_rag.domain.models import DocumentSummary, IngestReport, Role
+from clinic_rag.logging import configure_logging
 
 app = typer.Typer(
     name="clinic-rag",
@@ -65,16 +75,13 @@ def main(
         overrides["fake"] = True
     if verbose:
         overrides["log_level"] = "DEBUG"
-    ctx.obj = {"settings": Settings(**overrides)}
+    settings = Settings(**overrides)
+    configure_logging(settings)
+    ctx.obj = {"settings": settings}
 
 
 def _settings(ctx: typer.Context) -> Settings:
-    obj = ctx.ensure_object(dict)
-    settings = obj.get("settings")
-    if not isinstance(settings, Settings):  # pragma: no cover - callback always sets it
-        settings = Settings()
-        obj["settings"] = settings
-    return settings
+    return current_settings(ctx)
 
 
 @contextmanager
@@ -87,15 +94,7 @@ def _container(ctx: typer.Context) -> Iterator[Container]:
 
 
 def _merge_report(total: IngestReport, report: IngestReport) -> IngestReport:
-    return IngestReport(
-        added=total.added + report.added,
-        updated=total.updated + report.updated,
-        unchanged=total.unchanged + report.unchanged,
-        deleted=total.deleted + report.deleted,
-        quarantined=total.quarantined + report.quarantined,
-        failed=total.failed + report.failed,
-        warnings=[*total.warnings, *report.warnings],
-    )
+    return merge_reports(total, report)
 
 
 def _report_payload(report: IngestReport) -> dict[str, Any]:
@@ -350,3 +349,11 @@ def docs_release(ctx: typer.Context, doc_id: str) -> None:
 register_search(app, container=_container)
 register_index(app, container=_container)
 register_models(app, container=_container)
+register_seed(app, container=_container)
+register_ask(app, container=_container)
+register_chat(app, container=_container)
+register_graph(app, container=_container)
+register_audit(app, container=_container)
+register_doctor(app, container=_container)
+register_config(app, container=_container)
+register_users(app, container=_container)
