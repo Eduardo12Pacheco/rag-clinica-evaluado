@@ -123,6 +123,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **ui:** Keep document timestamp width stable in visual tests
 - **arch:** Decode subprocess output as UTF-8 on Windows
 - **storage:** Handle null sqlite-vec distance for zero vectors
 - **api:** Report the built SPA in readiness
@@ -138,6 +139,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Documentation
 
+- Add the Spanish and English README with generated metrics, hero SVGs and captured media
+- Add ARCHITECTURE, POLICY, CHANNELS, SDK and ADR 0003/0004/0006/0007/0008 guides
+- Refresh captured screenshots and demo GIF from the final UI build
 - Add license, contributing, security and first ADRs
 - Add ADR-0005 and ADR-0009
 - Add SDK guide and raise the coverage gate to 85
