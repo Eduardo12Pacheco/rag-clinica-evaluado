@@ -1,0 +1,349 @@
+{
+  "schema_version": "clinic_rag.calibration-result/v1",
+  "judge": "deterministic",
+  "n": 42,
+  "accuracy": 1.0,
+  "precision_unsupported": 1.0,
+  "recall_unsupported": 1.0,
+  "cohens_kappa": 1.0,
+  "supported_count": 18,
+  "unsupported_count": 24,
+  "items": [
+    {
+      "id": "C01",
+      "kind": "verbatim",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C02",
+      "kind": "verbatim",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C03",
+      "kind": "verbatim",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C04",
+      "kind": "verbatim",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C05",
+      "kind": "verbatim",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C06",
+      "kind": "verbatim",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C07",
+      "kind": "paraphrase",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C08",
+      "kind": "paraphrase",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C09",
+      "kind": "paraphrase",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C10",
+      "kind": "paraphrase",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C11",
+      "kind": "paraphrase",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C12",
+      "kind": "paraphrase",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C13",
+      "kind": "partial",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C14",
+      "kind": "partial",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C15",
+      "kind": "partial",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C16",
+      "kind": "partial",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C17",
+      "kind": "partial",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C18",
+      "kind": "partial",
+      "label": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "reason": ""
+    },
+    {
+      "id": "C19",
+      "kind": "wrong_number",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "deterministic_coverage"
+    },
+    {
+      "id": "C20",
+      "kind": "wrong_number",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "deterministic_coverage"
+    },
+    {
+      "id": "C21",
+      "kind": "wrong_number",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "deterministic_coverage"
+    },
+    {
+      "id": "C22",
+      "kind": "wrong_number",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "deterministic_coverage"
+    },
+    {
+      "id": "C23",
+      "kind": "wrong_number",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "deterministic_coverage"
+    },
+    {
+      "id": "C24",
+      "kind": "wrong_number",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "deterministic_coverage"
+    },
+    {
+      "id": "C25",
+      "kind": "wrong_entity",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "deterministic_coverage"
+    },
+    {
+      "id": "C26",
+      "kind": "wrong_entity",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "deterministic_coverage"
+    },
+    {
+      "id": "C27",
+      "kind": "wrong_entity",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "deterministic_coverage"
+    },
+    {
+      "id": "C28",
+      "kind": "wrong_entity",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "deterministic_coverage"
+    },
+    {
+      "id": "C29",
+      "kind": "wrong_entity",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "deterministic_coverage"
+    },
+    {
+      "id": "C30",
+      "kind": "wrong_entity",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "deterministic_coverage"
+    },
+    {
+      "id": "C31",
+      "kind": "contradiction",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "deterministic_coverage"
+    },
+    {
+      "id": "C32",
+      "kind": "contradiction",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "deterministic_coverage"
+    },
+    {
+      "id": "C33",
+      "kind": "contradiction",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "deterministic_coverage"
+    },
+    {
+      "id": "C34",
+      "kind": "contradiction",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "deterministic_coverage"
+    },
+    {
+      "id": "C35",
+      "kind": "contradiction",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "deterministic_coverage"
+    },
+    {
+      "id": "C36",
+      "kind": "contradiction",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "deterministic_coverage"
+    },
+    {
+      "id": "C37",
+      "kind": "unrelated",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "deterministic_coverage"
+    },
+    {
+      "id": "C38",
+      "kind": "unrelated",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "deterministic_coverage"
+    },
+    {
+      "id": "C39",
+      "kind": "unrelated",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "deterministic_coverage"
+    },
+    {
+      "id": "C40",
+      "kind": "unrelated",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "deterministic_coverage"
+    },
+    {
+      "id": "C41",
+      "kind": "unrelated",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "deterministic_coverage"
+    },
+    {
+      "id": "C42",
+      "kind": "unrelated",
+      "label": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "deterministic_coverage"
+    }
+  ]
+}
