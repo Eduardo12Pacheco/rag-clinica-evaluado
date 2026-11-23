@@ -60,7 +60,7 @@ curl -fsS http://127.0.0.1:24000/api/v1/ready
 Para consultar hace falta una credencial. Con una clave de API ligada al rol:
 
 ```bash
-KEY=$(uv run clinic-rag users apikey create --name demo --role patient | tail -1)
+KEY=$(uv run clinic-rag users apikey create --name demo --role patient | grep -o 'ckr_[A-Za-z0-9_-]*' | head -1)
 curl -fsS -X POST http://127.0.0.1:24000/api/v1/query \
   -H "Authorization: Bearer $KEY" \
   -H "Content-Type: application/json" \

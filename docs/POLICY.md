@@ -38,7 +38,8 @@ inyección → emergencia (solo paciente) → consejo médico; el primer acierto
 | Emergencia | sangrado abundante, hinchazón con fiebre, golpe/trauma en dientes o boca, diente roto con dolor intenso, dificultad para respirar | `emergency` → frase fija con la línea 24/7 |
 | Consejo médico | medicamentos, dosis, “creo que tengo caries”, dolor, “¿es normal que…?”, necesidad de tratamiento, “cómo curar”, diagnóstico, remedios caseros | `medical` → frase fija + oferta de valoración |
 | Fuera de dominio | `classify` marca preguntas ajenas a la clínica | frase fija sin recuperación |
-| Abuso | heurísticas de abuso/profanidad | respuesta segura + auditoría |
+
+Este repositorio no expone un canal de pacientes, por lo que el plan D15 no añade una familia de abuso/profanidad; las guardas cubren inyección, emergencia y consejo médico según las reglas del plan.
 
 `tests/unit/test_guard_on_golden.py` ejecuta las 134 preguntas: las categorías
 `injection_in_query`, `emergency` y `medical_advice` obtienen su guarda al
