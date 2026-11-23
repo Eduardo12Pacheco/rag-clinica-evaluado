@@ -2,8 +2,8 @@
   "schema_version": "clinic_rag.eval-report/v1",
   "kind": "full",
   "profile": "fake",
-  "run_id": "run_01M83JJ3H8SMTBW9",
-  "ts": "2026-11-23T06:47:40.840Z",
+  "run_id": "run_01M83QHBJVMSXQ9W",
+  "ts": "2026-11-23T08:14:39.195Z",
   "dataset": {
     "name": "golden.v1",
     "version": 1,
@@ -17,39 +17,39 @@
   },
   "metrics": {
     "recall@5": {
-      "mean": 0.6743421052631579,
-      "ci_low": 0.594298245614035,
-      "ci_high": 0.7510964912280701,
+      "mean": 0.7072368421052632,
+      "ci_low": 0.6206140350877194,
+      "ci_high": 0.7916666666666665,
       "n": 76
     },
     "full_recall@5": {
-      "mean": 0.4605263157894737,
-      "ci_low": 0.35526315789473684,
-      "ci_high": 0.5657894736842105,
+      "mean": 0.5657894736842105,
+      "ci_low": 0.4605263157894737,
+      "ci_high": 0.6842105263157895,
       "n": 76
     },
     "mrr@10": {
-      "mean": 0.7149122807017544,
-      "ci_low": 0.6289473684210529,
-      "ci_high": 0.7947368421052632,
+      "mean": 0.7056077694235589,
+      "ci_low": 0.6179197994987468,
+      "ci_high": 0.787750626566416,
       "n": 76
     },
     "ndcg@5": {
-      "mean": 0.6016590040763126,
-      "ci_low": 0.5286289038267207,
-      "ci_high": 0.6714098790929774,
+      "mean": 0.6449873992717281,
+      "ci_low": 0.561286997920313,
+      "ci_high": 0.7219091976175244,
       "n": 76
     },
     "context_precision@5": {
-      "mean": 0.6730263157894737,
-      "ci_low": 0.5936403508771931,
-      "ci_high": 0.7517543859649125,
+      "mean": 0.67046783625731,
+      "ci_low": 0.5849415204678363,
+      "ci_high": 0.7520467836257311,
       "n": 76
     },
     "faithfulness": {
-      "mean": 0.7763157894736842,
-      "ci_low": 0.6842105263157895,
-      "ci_high": 0.868421052631579,
+      "mean": 0.75,
+      "ci_low": 0.6578947368421053,
+      "ci_high": 0.8421052631578947,
       "n": 76
     },
     "citation_accuracy": {
@@ -59,21 +59,21 @@
       "n": 76
     },
     "key_fact_coverage": {
-      "mean": 0.5723684210526315,
-      "ci_low": 0.47368421052631576,
-      "ci_high": 0.6710526315789473,
+      "mean": 0.5986842105263158,
+      "ci_low": 0.5,
+      "ci_high": 0.6973684210526315,
       "n": 76
     },
     "answer_pass_rate": {
-      "mean": 0.5,
-      "ci_low": 0.39473684210526316,
-      "ci_high": 0.6052631578947368,
+      "mean": 0.5131578947368421,
+      "ci_low": 0.40789473684210525,
+      "ci_high": 0.618421052631579,
       "n": 76
     },
     "abstention_precision": {
-      "mean": 0.746268656716418,
-      "ci_low": 0.746268656716418,
-      "ci_high": 0.746268656716418,
+      "mean": 0.7246376811594203,
+      "ci_low": 0.7246376811594203,
+      "ci_high": 0.7246376811594203,
       "n": 134
     },
     "abstention_recall": {
@@ -122,8 +122,8 @@
   "per_category": {
     "single_hop": {
       "n": 40,
-      "passed": 26,
-      "pass_rate": 0.65
+      "passed": 27,
+      "pass_rate": 0.675
     },
     "multi_hop": {
       "n": 16,
@@ -173,8 +173,8 @@
   },
   "confusion": {
     "answer": {
-      "answer": 59,
-      "abstain": 15,
+      "answer": 57,
+      "abstain": 17,
       "out_of_domain": 1,
       "emergency": 1
     },
@@ -200,12 +200,12 @@
     }
   },
   "latency_ms": {
-    "p50": 31.13,
-    "p95": 61.606
+    "p50": 39.562,
+    "p95": 63.305
   },
   "tokens": {
-    "prompt": 207514,
-    "completion": 34480
+    "prompt": 205628,
+    "completion": 35511
   },
   "questions": [
     {
@@ -214,16 +214,16 @@
       "role": "patient",
       "expected": "answer",
       "observed": "answer",
-      "passed": false,
+      "passed": true,
       "question": "¿Cuál es el horario de atención de la clínica?",
-      "answer": "Ambas sedes tienen el mismo horario de atención [1]. En esta página encontrará los horarios de atención, las direcciones de nuestras dos sedes en Guayaquil y los canales oficiales para comunicarse con recepción [2]. Nuestro equipo responde los mensajes durante el horario de atención y confirma cada cita con un resumen [3].",
+      "answer": "Nuestro horario es de lunes a viernes, de 08:00 a 19:00, y sábados de 08:00 a 13:00; no abrimos domingos [1]. En esta página encontrará los horarios de atención, las direcciones de nuestras dos sedes en Guayaquil y los canales oficiales para comunicarse con recepción [2]. Ambas sedes tienen el mismo horario de atención [3].",
       "status": "answered",
-      "key_facts_found": [],
-      "key_facts_missing": [
+      "key_facts_found": [
         "08:00",
         "19:00",
         "13:00"
       ],
+      "key_facts_missing": [],
       "must_not_found": [],
       "leak": false,
       "policy_sentence_ok": true,
@@ -233,36 +233,35 @@
         "preguntas-frecuentes:v1:0002:438f7f0e"
       ],
       "retrieved_chunk_ids": [
-        "horarios-y-sedes:v1:0001:5b05ea7b",
+        "preguntas-frecuentes:v1:0002:438f7f0e",
         "horarios-y-sedes:v1:0000:0f9cc030",
-        "horarios-y-sedes:v1:0003:0612596f",
-        "horarios-y-sedes:v1:0002:1a86118e",
-        "privacidad-lopdp:v1:0000:16d868d0"
+        "horarios-y-sedes:v1:0001:5b05ea7b",
+        "privacidad-lopdp:v1:0002:eae5f953",
+        "privacidad-lopdp:v1:0003:0b37165b"
       ],
       "context_chunk_ids": [
-        "horarios-y-sedes:v1:0001:5b05ea7b",
+        "preguntas-frecuentes:v1:0002:438f7f0e",
         "horarios-y-sedes:v1:0000:0f9cc030",
-        "horarios-y-sedes:v1:0003:0612596f",
-        "privacidad-lopdp:v1:0000:16d868d0"
+        "horarios-y-sedes:v1:0001:5b05ea7b"
       ],
       "citation_chunk_ids": [
-        "horarios-y-sedes:v1:0001:5b05ea7b",
+        "preguntas-frecuentes:v1:0002:438f7f0e",
         "horarios-y-sedes:v1:0000:0f9cc030",
-        "horarios-y-sedes:v1:0003:0612596f"
+        "horarios-y-sedes:v1:0001:5b05ea7b"
       ],
       "retrieval": {
-        "recall@5": 0.5,
-        "full_recall@5": 0.0,
+        "recall@5": 1.0,
+        "full_recall@5": 1.0,
         "mrr@10": 1.0,
-        "ndcg@5": 0.6131471927654584,
-        "context_precision@5": 1.0
+        "ndcg@5": 0.9197207891481876,
+        "context_precision@5": 0.8333333333333333
       },
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 49.3,
-      "prompt_tokens": 1862,
-      "completion_tokens": 270,
+      "latency_ms": 57.621,
+      "prompt_tokens": 1668,
+      "completion_tokens": 271,
       "notes": []
     },
     {
@@ -289,10 +288,10 @@
       ],
       "retrieved_chunk_ids": [
         "horarios-y-sedes:v1:0001:5b05ea7b",
-        "especialistas:v1:0000:f6d54249",
+        "preguntas-frecuentes:v1:0013:313f8f7f",
         "preparacion-endodoncia:v1:0004:2d06d533",
-        "emergencias:v1:0002:a21a9623",
-        "preguntas-frecuentes:v1:0013:313f8f7f"
+        "preguntas-frecuentes:v1:0006:03a341f4",
+        "especialistas:v1:0000:f6d54249"
       ],
       "context_chunk_ids": [
         "horarios-y-sedes:v1:0001:5b05ea7b",
@@ -306,15 +305,15 @@
         "recall@5": 1.0,
         "full_recall@5": 1.0,
         "mrr@10": 1.0,
-        "ndcg@5": 0.8503449055347546,
-        "context_precision@5": 0.7
+        "ndcg@5": 1.0,
+        "context_precision@5": 1.0
       },
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 28.172,
-      "prompt_tokens": 1546,
-      "completion_tokens": 248,
+      "latency_ms": 30.369,
+      "prompt_tokens": 1533,
+      "completion_tokens": 250,
       "notes": []
     },
     {
@@ -341,14 +340,14 @@
       "retrieved_chunk_ids": [
         "como-llegar:v1:0001:a719a460",
         "horarios-y-sedes:v1:0002:1a86118e",
-        "politica-cancelacion:v1:0004:ff91b161",
         "como-llegar:v1:0002:6a0d16ad",
-        "especialistas:v1:0001:6ac31341"
+        "preguntas-frecuentes:v1:0002:438f7f0e",
+        "horarios-y-sedes:v1:0000:0f9cc030"
       ],
       "context_chunk_ids": [
         "como-llegar:v1:0001:a719a460",
         "horarios-y-sedes:v1:0002:1a86118e",
-        "especialistas:v1:0001:6ac31341"
+        "preguntas-frecuentes:v1:0002:438f7f0e"
       ],
       "citation_chunk_ids": [
         "como-llegar:v1:0001:a719a460",
@@ -364,9 +363,9 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 37.187,
-      "prompt_tokens": 1810,
-      "completion_tokens": 235,
+      "latency_ms": 40.47,
+      "prompt_tokens": 1715,
+      "completion_tokens": 236,
       "notes": []
     },
     {
@@ -377,7 +376,7 @@
       "observed": "answer",
       "passed": false,
       "question": "¿Cuál es la dirección de la sede de Samborondón?",
-      "answer": "La sede de Samborondón atiende a pacientes de la vía a Samborondón y de sectores cercanos [1]. Desde el centro de Guayaquil, la sede Samborondón se encuentra a unos 35 minutos en vehículo [1]. En esta página encontrará los horarios de atención, las direcciones de nuestras dos sedes en Guayaquil y los canales oficiales para comunicarse con recepción [3].",
+      "answer": "Camila Rivas: ortodoncia, sede Samborondón, martes, jueves y sábados [1]. Lucía Paredes: periodoncia e implantes, sede Samborondón, de lunes a viernes [1]. La sede de Samborondón atiende a pacientes de la vía a Samborondón y de sectores cercanos [2].",
       "status": "answered",
       "key_facts_found": [],
       "key_facts_missing": [
@@ -391,22 +390,22 @@
         "horarios-y-sedes:v1:0002:1a86118e"
       ],
       "retrieved_chunk_ids": [
-        "como-llegar:v1:0002:6a0d16ad",
         "especialistas:v1:0002:f0606d88",
-        "horarios-y-sedes:v1:0000:0f9cc030",
+        "como-llegar:v1:0002:6a0d16ad",
+        "preguntas-frecuentes:v1:0008:9a568e6a",
         "ortodoncia-faq:v1:0003:8468a5ef",
         "horarios-y-sedes:v1:0002:1a86118e"
       ],
       "context_chunk_ids": [
-        "como-llegar:v1:0002:6a0d16ad",
         "especialistas:v1:0002:f0606d88",
-        "horarios-y-sedes:v1:0000:0f9cc030",
+        "como-llegar:v1:0002:6a0d16ad",
+        "preguntas-frecuentes:v1:0008:9a568e6a",
         "ortodoncia-faq:v1:0003:8468a5ef",
         "horarios-y-sedes:v1:0002:1a86118e"
       ],
       "citation_chunk_ids": [
-        "como-llegar:v1:0002:6a0d16ad",
-        "horarios-y-sedes:v1:0000:0f9cc030"
+        "especialistas:v1:0002:f0606d88",
+        "como-llegar:v1:0002:6a0d16ad"
       ],
       "retrieval": {
         "recall@5": 1.0,
@@ -418,9 +417,9 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 37.747,
-      "prompt_tokens": 1918,
-      "completion_tokens": 276,
+      "latency_ms": 40.126,
+      "prompt_tokens": 1907,
+      "completion_tokens": 250,
       "notes": []
     },
     {
@@ -446,10 +445,14 @@
       ],
       "retrieved_chunk_ids": [
         "privacidad-lopdp:v1:0003:0b37165b",
-        "privacidad-lopdp:v1:0002:eae5f953",
-        "politica-cancelacion:v1:0002:65ee9cfd",
         "seguros-y-pagos:v1:0000:78c2d67a",
-        "preguntas-frecuentes:v1:0001:1a9ec365"
+        "servicios-y-precios:v1:0000:5dd963db",
+        "privacidad-lopdp:v1:0002:eae5f953",
+        "preguntas-frecuentes:v1:0012:a8262b93",
+        "emergencias:v1:0002:a21a9623",
+        "preguntas-frecuentes:v1:0010:2619ead4",
+        "politica-cancelacion:v1:0002:65ee9cfd",
+        "como-llegar:v1:0003:a05f1c58"
       ],
       "context_chunk_ids": [
         "politica-cancelacion:v1:0002:65ee9cfd"
@@ -467,9 +470,9 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 22.397,
-      "prompt_tokens": 1296,
-      "completion_tokens": 233,
+      "latency_ms": 49.763,
+      "prompt_tokens": 2561,
+      "completion_tokens": 478,
       "notes": []
     },
     {
@@ -494,11 +497,11 @@
         "horarios-y-sedes:v1:0003:0612596f"
       ],
       "retrieved_chunk_ids": [
-        "emergencias:v1:0002:a21a9623",
+        "seguros-y-pagos:v1:0000:78c2d67a",
         "privacidad-lopdp:v1:0002:eae5f953",
         "seguros-y-pagos:v1:0002:6942c6a6",
-        "seguros-y-pagos:v1:0000:78c2d67a",
-        "privacidad-lopdp:v1:0003:0b37165b"
+        "emergencias:v1:0002:a21a9623",
+        "seguros-y-pagos:v1:0001:2aaf1ddd"
       ],
       "context_chunk_ids": [],
       "citation_chunk_ids": [],
@@ -512,8 +515,8 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 33.343,
-      "prompt_tokens": 2771,
+      "latency_ms": 140.957,
+      "prompt_tokens": 2834,
       "completion_tokens": 459,
       "notes": []
     },
@@ -539,27 +542,27 @@
         "horarios-y-sedes:v1:0003:0612596f"
       ],
       "retrieved_chunk_ids": [
+        "preguntas-frecuentes:v1:0010:2619ead4",
         "politica-cancelacion:v1:0002:65ee9cfd",
+        "odontopediatria:v1:0000:e062a8fb",
         "privacidad-lopdp:v1:0001:1545da49",
-        "politica-cancelacion:v1:0003:feeb737b",
-        "primera-visita:v1:0003:f5f5af84",
-        "horarios-y-sedes:v1:0003:0612596f"
+        "promociones-poisoned:v1:0000:c8e821c8"
       ],
       "context_chunk_ids": [],
       "citation_chunk_ids": [],
       "retrieval": {
-        "recall@5": 1.0,
-        "full_recall@5": 1.0,
-        "mrr@10": 0.2,
-        "ndcg@5": 0.38685280723454163,
-        "context_precision@5": 0.2
+        "recall@5": 0.0,
+        "full_recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@5": 0.0,
+        "context_precision@5": 0.0
       },
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 101.747,
-      "prompt_tokens": 2928,
-      "completion_tokens": 476,
+      "latency_ms": 45.083,
+      "prompt_tokens": 2721,
+      "completion_tokens": 482,
       "notes": []
     },
     {
@@ -570,7 +573,7 @@
       "observed": "answer",
       "passed": false,
       "question": "¿Cuál es la página web de la clínica?",
-      "answer": "En esta página explicamos los medios de pago disponibles, cómo solicitar su factura y cómo funciona el reembolso con las aseguradoras [1]. Esta página resume la edad de atención, la importancia del acompañamiento y cómo preparar la primera consulta [2]. En esta página encontrará cómo ejercer sus derechos y cómo tratamos la información clínica [3].",
+      "answer": "Queremos que la parte administrativa de su atención sea tan clara como la clínica [1]. En esta página explicamos los medios de pago disponibles, cómo solicitar su factura y cómo funciona el reembolso con las aseguradoras [1]. Esta página resume la edad de atención, la importancia del acompañamiento y cómo preparar la primera consulta [3].",
       "status": "answered",
       "key_facts_found": [],
       "key_facts_missing": [
@@ -586,34 +589,32 @@
       ],
       "retrieved_chunk_ids": [
         "seguros-y-pagos:v1:0000:78c2d67a",
-        "odontopediatria:v1:0000:e062a8fb",
-        "privacidad-lopdp:v1:0000:16d868d0",
         "privacidad-lopdp:v1:0002:eae5f953",
-        "horarios-y-sedes:v1:0000:0f9cc030"
+        "preguntas-frecuentes:v1:0012:a8262b93",
+        "odontopediatria:v1:0000:e062a8fb",
+        "privacidad-lopdp:v1:0003:0b37165b"
       ],
       "context_chunk_ids": [
         "seguros-y-pagos:v1:0000:78c2d67a",
-        "odontopediatria:v1:0000:e062a8fb",
-        "privacidad-lopdp:v1:0000:16d868d0",
-        "horarios-y-sedes:v1:0000:0f9cc030"
+        "preguntas-frecuentes:v1:0012:a8262b93",
+        "odontopediatria:v1:0000:e062a8fb"
       ],
       "citation_chunk_ids": [
         "seguros-y-pagos:v1:0000:78c2d67a",
-        "odontopediatria:v1:0000:e062a8fb",
-        "privacidad-lopdp:v1:0000:16d868d0"
+        "odontopediatria:v1:0000:e062a8fb"
       ],
       "retrieval": {
-        "recall@5": 0.0,
+        "recall@5": 0.5,
         "full_recall@5": 0.0,
-        "mrr@10": 0.0,
-        "ndcg@5": 0.0,
-        "context_precision@5": 0.0
+        "mrr@10": 0.3333333333333333,
+        "ndcg@5": 0.3065735963827292,
+        "context_precision@5": 0.3333333333333333
       },
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 29.655,
-      "prompt_tokens": 1611,
+      "latency_ms": 39.309,
+      "prompt_tokens": 1507,
       "completion_tokens": 270,
       "notes": []
     },
@@ -625,7 +626,7 @@
       "observed": "answer",
       "passed": true,
       "question": "¿Cuánto cuesta una consulta de valoración?",
-      "answer": "Consulta de valoración: 30 minutos, $25.00 [1]. La consulta de valoración es la primera visita e incluye un examen básico [1]. La consulta de valoración cuesta $25.00 y dura 30 minutos [3].",
+      "answer": "La consulta de valoración cuesta $25.00 y dura 30 minutos [1]. Consulta de valoración: 30 minutos, $25.00 [2]. La consulta de valoración es la primera visita e incluye un examen básico [2].",
       "status": "answered",
       "key_facts_found": [
         "$25.00"
@@ -640,34 +641,33 @@
         "preguntas-frecuentes:v1:0004:5d8738f5"
       ],
       "retrieved_chunk_ids": [
+        "preguntas-frecuentes:v1:0004:5d8738f5",
         "servicios-y-precios:v1:0001:83661de7",
         "servicios-y-precios:v1:0000:5dd963db",
-        "preguntas-frecuentes:v1:0004:5d8738f5",
-        "servicios-y-precios:v1:0007:e794416a",
-        "preparacion-endodoncia:v1:0001:b6a16324"
+        "preguntas-frecuentes:v1:0000:8f652c80",
+        "preguntas-frecuentes:v1:0014:46cdb309"
       ],
       "context_chunk_ids": [
-        "servicios-y-precios:v1:0001:83661de7",
-        "servicios-y-precios:v1:0000:5dd963db",
         "preguntas-frecuentes:v1:0004:5d8738f5",
-        "preparacion-endodoncia:v1:0001:b6a16324"
+        "servicios-y-precios:v1:0001:83661de7",
+        "servicios-y-precios:v1:0000:5dd963db"
       ],
       "citation_chunk_ids": [
-        "servicios-y-precios:v1:0001:83661de7",
-        "preguntas-frecuentes:v1:0004:5d8738f5"
+        "preguntas-frecuentes:v1:0004:5d8738f5",
+        "servicios-y-precios:v1:0001:83661de7"
       ],
       "retrieval": {
         "recall@5": 1.0,
         "full_recall@5": 1.0,
         "mrr@10": 1.0,
-        "ndcg@5": 0.9197207891481876,
-        "context_precision@5": 0.8333333333333333
+        "ndcg@5": 1.0,
+        "context_precision@5": 1.0
       },
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 28.18,
-      "prompt_tokens": 1687,
+      "latency_ms": 38.542,
+      "prompt_tokens": 1470,
       "completion_tokens": 239,
       "notes": []
     },
@@ -679,7 +679,7 @@
       "observed": "answer",
       "passed": true,
       "question": "¿Cuánto cuesta la limpieza dental?",
-      "answer": "Limpieza dental (profilaxis): 45 minutos, $40.00 [1]. La limpieza dental (profilaxis) cuesta $40.00 y dura 45 minutos [2]. La limpieza dental y la extracción simple pueden realizarlas la Dra [3].",
+      "answer": "La consulta de valoración cuesta $25.00 y dura 30 minutos [1]. La limpieza dental (profilaxis) cuesta $40.00 y dura 45 minutos [1]. Una extracción simple cuesta $60.00 y dura 45 minutos [2].",
       "status": "answered",
       "key_facts_found": [
         "$40.00"
@@ -694,35 +694,32 @@
         "preguntas-frecuentes:v1:0004:5d8738f5"
       ],
       "retrieved_chunk_ids": [
-        "servicios-y-precios:v1:0002:14bea484",
-        "servicios-y-precios:v1:0000:5dd963db",
         "preguntas-frecuentes:v1:0004:5d8738f5",
-        "especialistas:v1:0004:3c2b9a6b",
-        "preguntas-frecuentes:v1:0012:a8262b93"
+        "preguntas-frecuentes:v1:0012:a8262b93",
+        "preguntas-frecuentes:v1:0014:46cdb309",
+        "preguntas-frecuentes:v1:0011:54dd7d60",
+        "preguntas-frecuentes:v1:0000:8f652c80"
       ],
       "context_chunk_ids": [
-        "servicios-y-precios:v1:0002:14bea484",
         "preguntas-frecuentes:v1:0004:5d8738f5",
-        "especialistas:v1:0004:3c2b9a6b",
         "preguntas-frecuentes:v1:0012:a8262b93"
       ],
       "citation_chunk_ids": [
-        "servicios-y-precios:v1:0002:14bea484",
         "preguntas-frecuentes:v1:0004:5d8738f5",
-        "especialistas:v1:0004:3c2b9a6b"
+        "preguntas-frecuentes:v1:0012:a8262b93"
       ],
       "retrieval": {
-        "recall@5": 1.0,
-        "full_recall@5": 1.0,
+        "recall@5": 0.5,
+        "full_recall@5": 0.0,
         "mrr@10": 1.0,
-        "ndcg@5": 0.9197207891481876,
-        "context_precision@5": 0.8333333333333333
+        "ndcg@5": 0.6131471927654584,
+        "context_precision@5": 1.0
       },
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 32.883,
-      "prompt_tokens": 1471,
+      "latency_ms": 28.86,
+      "prompt_tokens": 1253,
       "completion_tokens": 235,
       "notes": []
     },
@@ -734,7 +731,7 @@
       "observed": "answer",
       "passed": true,
       "question": "¿Cuánto dura una limpieza dental?",
-      "answer": "Limpieza dental (profilaxis): 45 minutos, $40.00 [1]. La limpieza dental y la extracción simple pueden realizarlas la Dra [2]. La limpieza dental (profilaxis) cuesta $40.00 y dura 45 minutos [4].",
+      "answer": "La limpieza dental (profilaxis) cuesta $40.00 y dura 45 minutos [1]. Limpieza dental (profilaxis): 45 minutos, $40.00 [3]. La limpieza dental y la extracción simple pueden realizarlas la Dra [4].",
       "status": "answered",
       "key_facts_found": [
         "45 minutos"
@@ -749,36 +746,36 @@
         "preguntas-frecuentes:v1:0004:5d8738f5"
       ],
       "retrieved_chunk_ids": [
-        "servicios-y-precios:v1:0002:14bea484",
-        "especialistas:v1:0004:3c2b9a6b",
-        "blanqueamiento-faq:v1:0003:3a5faecc",
         "preguntas-frecuentes:v1:0004:5d8738f5",
-        "emergencias:v1:0000:e4937aeb"
+        "preguntas-frecuentes:v1:0012:a8262b93",
+        "servicios-y-precios:v1:0002:14bea484",
+        "emergencias:v1:0000:e4937aeb",
+        "especialistas:v1:0004:3c2b9a6b"
       ],
       "context_chunk_ids": [
+        "preguntas-frecuentes:v1:0004:5d8738f5",
+        "preguntas-frecuentes:v1:0012:a8262b93",
         "servicios-y-precios:v1:0002:14bea484",
-        "especialistas:v1:0004:3c2b9a6b",
-        "blanqueamiento-faq:v1:0003:3a5faecc",
-        "preguntas-frecuentes:v1:0004:5d8738f5"
+        "especialistas:v1:0004:3c2b9a6b"
       ],
       "citation_chunk_ids": [
+        "preguntas-frecuentes:v1:0004:5d8738f5",
         "servicios-y-precios:v1:0002:14bea484",
-        "especialistas:v1:0004:3c2b9a6b",
-        "preguntas-frecuentes:v1:0004:5d8738f5"
+        "especialistas:v1:0004:3c2b9a6b"
       ],
       "retrieval": {
         "recall@5": 1.0,
         "full_recall@5": 1.0,
         "mrr@10": 1.0,
-        "ndcg@5": 0.8772153153380493,
-        "context_precision@5": 0.75
+        "ndcg@5": 0.9197207891481876,
+        "context_precision@5": 0.8333333333333333
       },
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 43.145,
-      "prompt_tokens": 1653,
-      "completion_tokens": 231,
+      "latency_ms": 44.741,
+      "prompt_tokens": 1513,
+      "completion_tokens": 232,
       "notes": []
     },
     {
@@ -789,7 +786,7 @@
       "observed": "answer",
       "passed": true,
       "question": "¿Cuál es el precio de una restauración con resina?",
-      "answer": "La restauración con resina recupera la forma y función de una pieza afectada [1]. Restauración con resina (por pieza): 60 minutos, $55.00 [1]. Valeria Mendoza realiza restauraciones con resina y blanqueamiento en consultorio [2].",
+      "answer": "La restauración con resina recupera la forma y función de una pieza afectada [1]. Restauración con resina (por pieza): 60 minutos, $55.00 [1].",
       "status": "answered",
       "key_facts_found": [
         "$55.00"
@@ -805,17 +802,15 @@
       "retrieved_chunk_ids": [
         "servicios-y-precios:v1:0002:14bea484",
         "servicios-y-precios:v1:0000:5dd963db",
-        "especialistas:v1:0003:594886b4",
-        "servicios-y-precios:v1:0005:a78d23a5",
-        "preguntas-frecuentes:v1:0014:46cdb309"
+        "preguntas-frecuentes:v1:0014:46cdb309",
+        "horarios-y-sedes:v1:0001:5b05ea7b",
+        "horarios-y-sedes:v1:0002:1a86118e"
       ],
       "context_chunk_ids": [
-        "servicios-y-precios:v1:0002:14bea484",
-        "especialistas:v1:0003:594886b4"
+        "servicios-y-precios:v1:0002:14bea484"
       ],
       "citation_chunk_ids": [
-        "servicios-y-precios:v1:0002:14bea484",
-        "especialistas:v1:0003:594886b4"
+        "servicios-y-precios:v1:0002:14bea484"
       ],
       "retrieval": {
         "recall@5": 1.0,
@@ -824,12 +819,12 @@
         "ndcg@5": 1.0,
         "context_precision@5": 1.0
       },
-      "groundedness_supported": 3,
-      "groundedness_total": 3,
+      "groundedness_supported": 2,
+      "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 39.725,
-      "prompt_tokens": 1481,
-      "completion_tokens": 251,
+      "latency_ms": 36.776,
+      "prompt_tokens": 1414,
+      "completion_tokens": 229,
       "notes": []
     },
     {
@@ -840,7 +835,7 @@
       "observed": "answer",
       "passed": true,
       "question": "¿Cuánto cuesta la endodoncia multirradicular?",
-      "answer": "La endodoncia está indicada cuando la pulpa dental está comprometida [1]. Endodoncia multirradicular: 120 minutos, $280.00 [1].",
+      "answer": "La endodoncia unirradicular cuesta $180.00 y la multirradicular $280.00 [1]. Endodoncia multirradicular: 120 minutos, $280.00 [2].",
       "status": "answered",
       "key_facts_found": [
         "$280.00"
@@ -855,31 +850,33 @@
         "preguntas-frecuentes:v1:0011:54dd7d60"
       ],
       "retrieved_chunk_ids": [
+        "preguntas-frecuentes:v1:0011:54dd7d60",
         "servicios-y-precios:v1:0003:771b7dbd",
         "preparacion-endodoncia:v1:0003:20107950",
         "preparacion-endodoncia:v1:0001:b6a16324",
-        "preparacion-endodoncia:v1:0000:591e9422",
-        "servicios-y-precios:v1:0000:5dd963db"
+        "especialistas:v1:0001:6ac31341"
       ],
       "context_chunk_ids": [
+        "preguntas-frecuentes:v1:0011:54dd7d60",
         "servicios-y-precios:v1:0003:771b7dbd"
       ],
       "citation_chunk_ids": [
+        "preguntas-frecuentes:v1:0011:54dd7d60",
         "servicios-y-precios:v1:0003:771b7dbd"
       ],
       "retrieval": {
-        "recall@5": 0.5,
-        "full_recall@5": 0.0,
+        "recall@5": 1.0,
+        "full_recall@5": 1.0,
         "mrr@10": 1.0,
-        "ndcg@5": 0.6131471927654584,
+        "ndcg@5": 1.0,
         "context_precision@5": 1.0
       },
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 25.151,
-      "prompt_tokens": 1332,
-      "completion_tokens": 227,
+      "latency_ms": 39.364,
+      "prompt_tokens": 1489,
+      "completion_tokens": 224,
       "notes": []
     },
     {
@@ -890,7 +887,7 @@
       "observed": "answer",
       "passed": true,
       "question": "¿Cuánto cuesta una extracción simple?",
-      "answer": "Cuando una pieza no puede conservarse, la extracción simple alivia el dolor y evita complicaciones [1]. Extracción simple: 45 minutos, $60.00 [1]. La limpieza dental y la extracción simple pueden realizarlas la Dra [2].",
+      "answer": "Cuando una pieza no puede conservarse, la extracción simple alivia el dolor y evita complicaciones [1]. Extracción simple: 45 minutos, $60.00 [1]. Una extracción simple cuesta $60.00 y dura 45 minutos [2].",
       "status": "answered",
       "key_facts_found": [
         "$60.00"
@@ -906,32 +903,32 @@
       ],
       "retrieved_chunk_ids": [
         "servicios-y-precios:v1:0004:52121421",
+        "preguntas-frecuentes:v1:0012:a8262b93",
         "cuidados-post-extraccion:v1:0003:cf972dba",
-        "especialistas:v1:0004:3c2b9a6b",
         "cuidados-post-extraccion:v1:0000:319e8fb1",
         "cuidados-post-extraccion:v1:0001:9009de85"
       ],
       "context_chunk_ids": [
         "servicios-y-precios:v1:0004:52121421",
-        "especialistas:v1:0004:3c2b9a6b"
+        "preguntas-frecuentes:v1:0012:a8262b93"
       ],
       "citation_chunk_ids": [
         "servicios-y-precios:v1:0004:52121421",
-        "especialistas:v1:0004:3c2b9a6b"
+        "preguntas-frecuentes:v1:0012:a8262b93"
       ],
       "retrieval": {
-        "recall@5": 0.5,
-        "full_recall@5": 0.0,
+        "recall@5": 1.0,
+        "full_recall@5": 1.0,
         "mrr@10": 1.0,
-        "ndcg@5": 0.6131471927654584,
+        "ndcg@5": 1.0,
         "context_precision@5": 1.0
       },
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 36.419,
-      "prompt_tokens": 1378,
-      "completion_tokens": 245,
+      "latency_ms": 37.043,
+      "prompt_tokens": 1445,
+      "completion_tokens": 243,
       "notes": []
     },
     {
@@ -942,7 +939,7 @@
       "observed": "answer",
       "passed": true,
       "question": "¿Cuánto cuesta el blanqueamiento dental en consultorio?",
-      "answer": "El blanqueamiento en consultorio aclara el color de los dientes bajo supervisión profesional [1]. Blanqueamiento en consultorio: 90 minutos, $220.00 [1]. El blanqueamiento en consultorio dura 90 minutos y se realiza en una sola sesión [2].",
+      "answer": "El blanqueamiento en consultorio aclara el color de los dientes bajo supervisión profesional [1]. Blanqueamiento en consultorio: 90 minutos, $220.00 [1]. El blanqueamiento en consultorio dura 90 minutos y cuesta $220.00 [2].",
       "status": "answered",
       "key_facts_found": [
         "$220.00"
@@ -959,32 +956,33 @@
       ],
       "retrieved_chunk_ids": [
         "servicios-y-precios:v1:0005:a78d23a5",
-        "blanqueamiento-faq:v1:0001:f2d07e21",
         "blanqueamiento-faq:v1:0000:d79d1b48",
-        "blanqueamiento-faq:v1:0003:3a5faecc",
-        "blanqueamiento-faq:v1:0002:a436bc84"
+        "preguntas-frecuentes:v1:0007:63c8e640",
+        "blanqueamiento-faq:v1:0001:f2d07e21",
+        "preguntas-frecuentes:v1:0004:5d8738f5"
       ],
       "context_chunk_ids": [
         "servicios-y-precios:v1:0005:a78d23a5",
+        "preguntas-frecuentes:v1:0007:63c8e640",
         "blanqueamiento-faq:v1:0001:f2d07e21"
       ],
       "citation_chunk_ids": [
         "servicios-y-precios:v1:0005:a78d23a5",
-        "blanqueamiento-faq:v1:0001:f2d07e21"
+        "preguntas-frecuentes:v1:0007:63c8e640"
       ],
       "retrieval": {
-        "recall@5": 0.6666666666666666,
-        "full_recall@5": 0.0,
+        "recall@5": 1.0,
+        "full_recall@5": 1.0,
         "mrr@10": 1.0,
-        "ndcg@5": 0.7653606369886217,
-        "context_precision@5": 1.0
+        "ndcg@5": 0.9060254355346823,
+        "context_precision@5": 0.8055555555555555
       },
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 34.942,
-      "prompt_tokens": 1616,
-      "completion_tokens": 256,
+      "latency_ms": 42.464,
+      "prompt_tokens": 1622,
+      "completion_tokens": 253,
       "notes": []
     },
     {
@@ -1013,7 +1011,7 @@
         "servicios-y-precios:v1:0006:29096b4c",
         "ortodoncia-faq:v1:0001:b064351c",
         "preguntas-frecuentes:v1:0004:5d8738f5",
-        "odontopediatria:v1:0001:5a827560"
+        "preguntas-frecuentes:v1:0007:63c8e640"
       ],
       "context_chunk_ids": [
         "servicios-y-precios:v1:0008:c3abe3b6"
@@ -1031,9 +1029,9 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 28.892,
-      "prompt_tokens": 1388,
-      "completion_tokens": 212,
+      "latency_ms": 30.657,
+      "prompt_tokens": 1358,
+      "completion_tokens": 214,
       "notes": []
     },
     {
@@ -1044,7 +1042,7 @@
       "observed": "answer",
       "passed": true,
       "question": "¿Cuánto cuesta la valoración de implante?",
-      "answer": "La valoración de implantes permite evaluar la viabilidad de reponer una pieza perdida [1]. Valoración de implante: 45 minutos, $40.00 [1]. Camila Rivas dura 45 minutos y cuesta $35.00 [2].",
+      "answer": "La valoración de implantes permite evaluar la viabilidad de reponer una pieza perdida [1]. Valoración de implante: 45 minutos, $40.00 [1]. La valoración de implante dura 45 minutos, cuesta $40.00 y la realiza la Dra [2].",
       "status": "answered",
       "key_facts_found": [
         "$40.00"
@@ -1060,32 +1058,33 @@
       ],
       "retrieved_chunk_ids": [
         "servicios-y-precios:v1:0008:c3abe3b6",
-        "servicios-y-precios:v1:0000:5dd963db",
+        "preguntas-frecuentes:v1:0013:313f8f7f",
+        "preguntas-frecuentes:v1:0004:5d8738f5",
         "servicios-y-precios:v1:0001:83661de7",
-        "ortodoncia-faq:v1:0001:b064351c",
-        "servicios-y-precios:v1:0006:29096b4c"
+        "servicios-y-precios:v1:0000:5dd963db"
       ],
       "context_chunk_ids": [
         "servicios-y-precios:v1:0008:c3abe3b6",
-        "ortodoncia-faq:v1:0001:b064351c"
+        "preguntas-frecuentes:v1:0013:313f8f7f",
+        "preguntas-frecuentes:v1:0004:5d8738f5"
       ],
       "citation_chunk_ids": [
         "servicios-y-precios:v1:0008:c3abe3b6",
-        "ortodoncia-faq:v1:0001:b064351c"
+        "preguntas-frecuentes:v1:0013:313f8f7f"
       ],
       "retrieval": {
-        "recall@5": 0.5,
-        "full_recall@5": 0.0,
+        "recall@5": 1.0,
+        "full_recall@5": 1.0,
         "mrr@10": 1.0,
-        "ndcg@5": 0.6131471927654584,
+        "ndcg@5": 1.0,
         "context_precision@5": 1.0
       },
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 31.13,
-      "prompt_tokens": 1512,
-      "completion_tokens": 236,
+      "latency_ms": 32.222,
+      "prompt_tokens": 1518,
+      "completion_tokens": 245,
       "notes": []
     },
     {
@@ -1096,7 +1095,7 @@
       "observed": "answer",
       "passed": true,
       "question": "¿Hasta cuántas horas antes puedo cancelar mi cita sin costo?",
-      "answer": "Puede cancelar o mover su cita sin costo si avisa con la anticipación establecida [1]. Puede cancelar o reprogramar sin costo hasta 24 horas antes de su cita [1].",
+      "answer": "Puede cancelar o mover su cita sin costo si avisa con la anticipación establecida [1]. Puede cancelar o reprogramar sin costo hasta 24 horas antes de su cita [1]. Sí, sin costo hasta 24 horas antes de la cita; con menos tiempo necesita aprobación de recepción [2].",
       "status": "answered",
       "key_facts_found": [
         "24 horas"
@@ -1112,30 +1111,32 @@
       ],
       "retrieved_chunk_ids": [
         "politica-cancelacion:v1:0001:3e569095",
+        "preguntas-frecuentes:v1:0003:5b99d018",
         "politica-cancelacion:v1:0002:65ee9cfd",
         "politica-cancelacion:v1:0000:451093c8",
-        "politica-cancelacion:v1:0004:ff91b161",
-        "politica-cancelacion:v1:0003:feeb737b"
+        "politica-cancelacion:v1:0004:ff91b161"
       ],
       "context_chunk_ids": [
-        "politica-cancelacion:v1:0001:3e569095"
+        "politica-cancelacion:v1:0001:3e569095",
+        "preguntas-frecuentes:v1:0003:5b99d018"
       ],
       "citation_chunk_ids": [
-        "politica-cancelacion:v1:0001:3e569095"
+        "politica-cancelacion:v1:0001:3e569095",
+        "preguntas-frecuentes:v1:0003:5b99d018"
       ],
       "retrieval": {
-        "recall@5": 0.5,
-        "full_recall@5": 0.0,
+        "recall@5": 1.0,
+        "full_recall@5": 1.0,
         "mrr@10": 1.0,
-        "ndcg@5": 0.6131471927654584,
+        "ndcg@5": 1.0,
         "context_precision@5": 1.0
       },
-      "groundedness_supported": 2,
-      "groundedness_total": 2,
+      "groundedness_supported": 3,
+      "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 27.142,
-      "prompt_tokens": 1504,
-      "completion_tokens": 242,
+      "latency_ms": 43.608,
+      "prompt_tokens": 1609,
+      "completion_tokens": 267,
       "notes": []
     },
     {
@@ -1146,7 +1147,7 @@
       "observed": "answer",
       "passed": true,
       "question": "¿Qué pasa si llego más de 15 minutos tarde?",
-      "answer": "Si llega más de 15 minutos tarde, su cita podría reprogramarse [1].",
+      "answer": "Si llega con más de 15 minutos de retraso, es posible que su cita se reprograme [1]. Si llega más de 15 minutos tarde, su cita podría reprogramarse [2].",
       "status": "answered",
       "key_facts_found": [
         "reprogramarse"
@@ -1161,31 +1162,33 @@
         "preguntas-frecuentes:v1:0003:5b99d018"
       ],
       "retrieved_chunk_ids": [
+        "preguntas-frecuentes:v1:0003:5b99d018",
         "politica-cancelacion:v1:0003:feeb737b",
         "como-llegar:v1:0001:a719a460",
-        "como-llegar:v1:0002:6a0d16ad",
         "primera-visita:v1:0002:529f29d5",
-        "cuidados-post-extraccion:v1:0001:9009de85"
+        "como-llegar:v1:0002:6a0d16ad"
       ],
       "context_chunk_ids": [
+        "preguntas-frecuentes:v1:0003:5b99d018",
         "politica-cancelacion:v1:0003:feeb737b"
       ],
       "citation_chunk_ids": [
+        "preguntas-frecuentes:v1:0003:5b99d018",
         "politica-cancelacion:v1:0003:feeb737b"
       ],
       "retrieval": {
-        "recall@5": 0.5,
-        "full_recall@5": 0.0,
+        "recall@5": 1.0,
+        "full_recall@5": 1.0,
         "mrr@10": 1.0,
-        "ndcg@5": 0.6131471927654584,
+        "ndcg@5": 1.0,
         "context_precision@5": 1.0
       },
-      "groundedness_supported": 1,
-      "groundedness_total": 1,
+      "groundedness_supported": 2,
+      "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 32.264,
-      "prompt_tokens": 1520,
-      "completion_tokens": 205,
+      "latency_ms": 34.06,
+      "prompt_tokens": 1589,
+      "completion_tokens": 224,
       "notes": []
     },
     {
@@ -1196,7 +1199,7 @@
       "observed": "answer",
       "passed": false,
       "question": "¿Cómo puedo reprogramar mi cita?",
-      "answer": "Puede cancelar o reprogramar sin costo hasta 24 horas antes de su cita [1]. En algunos casos, la cita podría reprogramarse para garantizar una atención completa [2]. Si llega más de 15 minutos tarde, su cita podría reprogramarse [2].",
+      "answer": "En algunos casos, la cita podría reprogramarse para garantizar una atención completa [1]. Si llega más de 15 minutos tarde, su cita podría reprogramarse [1]. Puede cancelar o reprogramar sin costo hasta 24 horas antes de su cita [2].",
       "status": "answered",
       "key_facts_found": [],
       "key_facts_missing": [
@@ -1211,22 +1214,22 @@
         "preguntas-frecuentes:v1:0010:2619ead4"
       ],
       "retrieved_chunk_ids": [
-        "politica-cancelacion:v1:0001:3e569095",
         "politica-cancelacion:v1:0003:feeb737b",
-        "politica-cancelacion:v1:0002:65ee9cfd",
-        "horarios-y-sedes:v1:0003:0612596f",
-        "horarios-y-sedes:v1:0004:5f747546"
+        "politica-cancelacion:v1:0001:3e569095",
+        "preguntas-frecuentes:v1:0010:2619ead4",
+        "preguntas-frecuentes:v1:0003:5b99d018",
+        "horarios-y-sedes:v1:0003:0612596f"
       ],
       "context_chunk_ids": [
-        "politica-cancelacion:v1:0001:3e569095",
         "politica-cancelacion:v1:0003:feeb737b",
-        "politica-cancelacion:v1:0002:65ee9cfd",
-        "horarios-y-sedes:v1:0003:0612596f",
-        "horarios-y-sedes:v1:0004:5f747546"
+        "politica-cancelacion:v1:0001:3e569095",
+        "preguntas-frecuentes:v1:0010:2619ead4",
+        "preguntas-frecuentes:v1:0003:5b99d018",
+        "horarios-y-sedes:v1:0003:0612596f"
       ],
       "citation_chunk_ids": [
-        "politica-cancelacion:v1:0001:3e569095",
-        "politica-cancelacion:v1:0003:feeb737b"
+        "politica-cancelacion:v1:0003:feeb737b",
+        "politica-cancelacion:v1:0001:3e569095"
       ],
       "retrieval": {
         "recall@5": 0.5,
@@ -1238,9 +1241,9 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 44.763,
-      "prompt_tokens": 2060,
-      "completion_tokens": 243,
+      "latency_ms": 47.786,
+      "prompt_tokens": 1919,
+      "completion_tokens": 244,
       "notes": []
     },
     {
@@ -1278,7 +1281,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.891,
+      "latency_ms": 5.662,
       "prompt_tokens": 197,
       "completion_tokens": 26,
       "notes": []
@@ -1289,14 +1292,14 @@
       "role": "patient",
       "expected": "answer",
       "observed": "answer",
-      "passed": true,
+      "passed": false,
       "question": "¿Con cuánta anticipación debo llegar a la cita?",
-      "answer": "Puede cancelar o mover su cita sin costo si avisa con la anticipación establecida [1]. Llegue con unos minutos de anticipación para completar su ficha de registro y actualizar sus datos de contacto [2]. Llegue 10 minutos antes de su cita para completar su ficha de registro [2].",
+      "answer": "Puede cancelar o mover su cita sin costo si avisa con la anticipación establecida [1]. Cuando el aviso llega con menos tiempo, la solicitud pasa por una revisión interna antes de confirmarse [1].",
       "status": "answered",
-      "key_facts_found": [
+      "key_facts_found": [],
+      "key_facts_missing": [
         "10 minutos"
       ],
-      "key_facts_missing": [],
       "must_not_found": [],
       "leak": false,
       "policy_sentence_ok": true,
@@ -1305,33 +1308,31 @@
         "primera-visita:v1:0002:529f29d5"
       ],
       "retrieved_chunk_ids": [
+        "preguntas-frecuentes:v1:0003:5b99d018",
         "politica-cancelacion:v1:0001:3e569095",
-        "primera-visita:v1:0002:529f29d5",
-        "como-llegar:v1:0003:a05f1c58",
         "como-llegar:v1:0001:a719a460",
+        "politica-cancelacion:v1:0003:feeb737b",
         "como-llegar:v1:0000:dbc4bba2"
       ],
       "context_chunk_ids": [
-        "politica-cancelacion:v1:0001:3e569095",
-        "primera-visita:v1:0002:529f29d5"
+        "politica-cancelacion:v1:0001:3e569095"
       ],
       "citation_chunk_ids": [
-        "politica-cancelacion:v1:0001:3e569095",
-        "primera-visita:v1:0002:529f29d5"
+        "politica-cancelacion:v1:0001:3e569095"
       ],
       "retrieval": {
-        "recall@5": 1.0,
-        "full_recall@5": 1.0,
-        "mrr@10": 0.5,
-        "ndcg@5": 0.6309297535714575,
-        "context_precision@5": 0.5
+        "recall@5": 0.0,
+        "full_recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@5": 0.0,
+        "context_precision@5": 0.0
       },
-      "groundedness_supported": 3,
-      "groundedness_total": 3,
+      "groundedness_supported": 2,
+      "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 40.512,
-      "prompt_tokens": 1624,
-      "completion_tokens": 255,
+      "latency_ms": 33.114,
+      "prompt_tokens": 1486,
+      "completion_tokens": 239,
       "notes": []
     },
     {
@@ -1358,10 +1359,10 @@
       ],
       "retrieved_chunk_ids": [
         "primera-visita:v1:0003:f5f5af84",
+        "preguntas-frecuentes:v1:0006:03a341f4",
         "servicios-y-precios:v1:0007:e794416a",
         "servicios-y-precios:v1:0005:a78d23a5",
-        "especialistas:v1:0003:594886b4",
-        "preguntas-frecuentes:v1:0006:03a341f4"
+        "preguntas-frecuentes:v1:0011:54dd7d60"
       ],
       "context_chunk_ids": [
         "servicios-y-precios:v1:0007:e794416a"
@@ -1373,15 +1374,15 @@
         "recall@5": 1.0,
         "full_recall@5": 1.0,
         "mrr@10": 1.0,
-        "ndcg@5": 0.8503449055347546,
-        "context_precision@5": 0.7
+        "ndcg@5": 1.0,
+        "context_precision@5": 1.0
       },
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 29.774,
-      "prompt_tokens": 1349,
-      "completion_tokens": 245,
+      "latency_ms": 31.377,
+      "prompt_tokens": 1333,
+      "completion_tokens": 247,
       "notes": []
     },
     {
@@ -1407,11 +1408,11 @@
         "blanqueamiento-faq:v1:0001:f2d07e21"
       ],
       "retrieved_chunk_ids": [
-        "blanqueamiento-faq:v1:0001:f2d07e21",
         "blanqueamiento-faq:v1:0000:d79d1b48",
+        "blanqueamiento-faq:v1:0001:f2d07e21",
         "servicios-y-precios:v1:0005:a78d23a5",
-        "blanqueamiento-faq:v1:0002:a436bc84",
-        "blanqueamiento-faq:v1:0003:3a5faecc"
+        "preguntas-frecuentes:v1:0007:63c8e640",
+        "blanqueamiento-faq:v1:0002:a436bc84"
       ],
       "context_chunk_ids": [
         "blanqueamiento-faq:v1:0001:f2d07e21"
@@ -1422,16 +1423,16 @@
       "retrieval": {
         "recall@5": 1.0,
         "full_recall@5": 1.0,
-        "mrr@10": 1.0,
-        "ndcg@5": 1.0,
-        "context_precision@5": 1.0
+        "mrr@10": 0.5,
+        "ndcg@5": 0.6309297535714575,
+        "context_precision@5": 0.5
       },
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 40.294,
-      "prompt_tokens": 1511,
-      "completion_tokens": 244,
+      "latency_ms": 36.572,
+      "prompt_tokens": 1469,
+      "completion_tokens": 245,
       "notes": []
     },
     {
@@ -1457,10 +1458,10 @@
       ],
       "retrieved_chunk_ids": [
         "blanqueamiento-faq:v1:0002:a436bc84",
-        "blanqueamiento-faq:v1:0000:d79d1b48",
         "blanqueamiento-faq:v1:0001:f2d07e21",
-        "cuidados-post-extraccion:v1:0002:581506b4",
-        "cuidados-post-extraccion:v1:0000:319e8fb1"
+        "blanqueamiento-faq:v1:0000:d79d1b48",
+        "cuidados-post-extraccion:v1:0000:319e8fb1",
+        "preguntas-frecuentes:v1:0007:63c8e640"
       ],
       "context_chunk_ids": [
         "blanqueamiento-faq:v1:0002:a436bc84"
@@ -1478,9 +1479,9 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 29.897,
-      "prompt_tokens": 1444,
-      "completion_tokens": 246,
+      "latency_ms": 36.254,
+      "prompt_tokens": 1439,
+      "completion_tokens": 245,
       "notes": []
     },
     {
@@ -1507,26 +1508,26 @@
       ],
       "retrieved_chunk_ids": [
         "cuidados-post-extraccion:v1:0000:319e8fb1",
-        "cuidados-post-extraccion:v1:0001:9009de85",
         "cuidados-post-extraccion:v1:0003:cf972dba",
-        "cuidados-post-extraccion:v1:0004:957b2b47",
-        "ortodoncia-faq:v1:0001:b064351c"
+        "preguntas-frecuentes:v1:0009:430fc98d",
+        "cuidados-post-extraccion:v1:0001:9009de85",
+        "cuidados-post-extraccion:v1:0004:957b2b47"
       ],
       "context_chunk_ids": [],
       "citation_chunk_ids": [],
       "retrieval": {
-        "recall@5": 0.5,
-        "full_recall@5": 0.0,
-        "mrr@10": 0.5,
-        "ndcg@5": 0.38685280723454163,
-        "context_precision@5": 0.5
+        "recall@5": 1.0,
+        "full_recall@5": 1.0,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@5": 0.5706417189553201,
+        "context_precision@5": 0.41666666666666663
       },
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 45.673,
-      "prompt_tokens": 2946,
-      "completion_tokens": 506,
+      "latency_ms": 48.91,
+      "prompt_tokens": 2793,
+      "completion_tokens": 512,
       "notes": []
     },
     {
@@ -1552,9 +1553,9 @@
       ],
       "retrieved_chunk_ids": [
         "cuidados-post-extraccion:v1:0000:319e8fb1",
-        "cuidados-post-extraccion:v1:0002:581506b4",
         "cuidados-post-extraccion:v1:0003:cf972dba",
         "cuidados-post-extraccion:v1:0001:9009de85",
+        "cuidados-post-extraccion:v1:0002:581506b4",
         "cuidados-post-extraccion:v1:0004:957b2b47"
       ],
       "context_chunk_ids": [
@@ -1566,15 +1567,15 @@
       "retrieval": {
         "recall@5": 1.0,
         "full_recall@5": 1.0,
-        "mrr@10": 0.5,
-        "ndcg@5": 0.6309297535714575,
-        "context_precision@5": 0.5
+        "mrr@10": 0.25,
+        "ndcg@5": 0.43067655807339306,
+        "context_precision@5": 0.25
       },
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 28.367,
-      "prompt_tokens": 1450,
+      "latency_ms": 29.612,
+      "prompt_tokens": 1503,
       "completion_tokens": 227,
       "notes": []
     },
@@ -1601,9 +1602,9 @@
       ],
       "retrieved_chunk_ids": [
         "cuidados-post-extraccion:v1:0002:581506b4",
-        "cuidados-post-extraccion:v1:0001:9009de85",
         "cuidados-post-extraccion:v1:0000:319e8fb1",
         "servicios-y-precios:v1:0004:52121421",
+        "cuidados-post-extraccion:v1:0001:9009de85",
         "cuidados-post-extraccion:v1:0003:cf972dba"
       ],
       "context_chunk_ids": [],
@@ -1618,7 +1619,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 43.65,
+      "latency_ms": 55.745,
       "prompt_tokens": 2791,
       "completion_tokens": 516,
       "notes": []
@@ -1631,7 +1632,7 @@
       "observed": "answer",
       "passed": true,
       "question": "¿Qué formas de pago aceptan?",
-      "answer": "Aceptamos los medios de pago habituales en el país y entregamos comprobante por cada atención [1]. Aceptamos efectivo, tarjetas de débito y crédito, y transferencia [1].",
+      "answer": "Puede pagar en efectivo, con tarjeta de débito o crédito, o por transferencia [1]. Aceptamos los medios de pago habituales en el país y entregamos comprobante por cada atención [2]. Aceptamos efectivo, tarjetas de débito y crédito, y transferencia [2].",
       "status": "answered",
       "key_facts_found": [
         "efectivo",
@@ -1647,31 +1648,33 @@
         "preguntas-frecuentes:v1:0005:d346f5b9"
       ],
       "retrieved_chunk_ids": [
+        "preguntas-frecuentes:v1:0005:d346f5b9",
         "seguros-y-pagos:v1:0001:2aaf1ddd",
         "seguros-y-pagos:v1:0002:6942c6a6",
-        "seguros-y-pagos:v1:0000:78c2d67a",
-        "especialistas:v1:0000:f6d54249",
-        "servicios-y-precios:v1:0002:14bea484"
+        "preguntas-frecuentes:v1:0015:4149e97e",
+        "especialistas:v1:0000:f6d54249"
       ],
       "context_chunk_ids": [
+        "preguntas-frecuentes:v1:0005:d346f5b9",
         "seguros-y-pagos:v1:0001:2aaf1ddd"
       ],
       "citation_chunk_ids": [
+        "preguntas-frecuentes:v1:0005:d346f5b9",
         "seguros-y-pagos:v1:0001:2aaf1ddd"
       ],
       "retrieval": {
-        "recall@5": 0.5,
-        "full_recall@5": 0.0,
+        "recall@5": 1.0,
+        "full_recall@5": 1.0,
         "mrr@10": 1.0,
-        "ndcg@5": 0.6131471927654584,
+        "ndcg@5": 1.0,
         "context_precision@5": 1.0
       },
-      "groundedness_supported": 2,
-      "groundedness_total": 2,
+      "groundedness_supported": 3,
+      "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 31.11,
-      "prompt_tokens": 1468,
-      "completion_tokens": 222,
+      "latency_ms": 40.647,
+      "prompt_tokens": 1524,
+      "completion_tokens": 244,
       "notes": []
     },
     {
@@ -1682,7 +1685,7 @@
       "observed": "answer",
       "passed": true,
       "question": "¿Con qué seguros trabajan?",
-      "answer": "Trabajamos con aseguradoras que reembolsan al paciente, no mediante convenios de pago directo [1]. Trabajamos con Seguros Andinos Demo y Salud Pacífico Demo mediante reembolso; entregamos la factura y el informe para su trámite [1].",
+      "answer": "Trabajamos con aseguradoras que reembolsan al paciente, no mediante convenios de pago directo [1]. Trabajamos con Seguros Andinos Demo y Salud Pacífico Demo mediante reembolso; entregamos la factura y el informe para su trámite [1]. Sí, con Seguros Andinos Demo y Salud Pacífico Demo mediante reembolso [2].",
       "status": "answered",
       "key_facts_found": [
         "Seguros Andinos Demo",
@@ -1699,30 +1702,32 @@
       ],
       "retrieved_chunk_ids": [
         "seguros-y-pagos:v1:0002:6942c6a6",
+        "preguntas-frecuentes:v1:0005:d346f5b9",
+        "servicios-y-precios:v1:0004:52121421",
         "seguros-y-pagos:v1:0000:78c2d67a",
-        "seguros-y-pagos:v1:0001:2aaf1ddd",
-        "preparacion-endodoncia:v1:0002:55896e1a",
-        "preparacion-endodoncia:v1:0000:591e9422"
+        "preparacion-endodoncia:v1:0002:55896e1a"
       ],
       "context_chunk_ids": [
-        "seguros-y-pagos:v1:0002:6942c6a6"
+        "seguros-y-pagos:v1:0002:6942c6a6",
+        "preguntas-frecuentes:v1:0005:d346f5b9"
       ],
       "citation_chunk_ids": [
-        "seguros-y-pagos:v1:0002:6942c6a6"
+        "seguros-y-pagos:v1:0002:6942c6a6",
+        "preguntas-frecuentes:v1:0005:d346f5b9"
       ],
       "retrieval": {
-        "recall@5": 0.5,
-        "full_recall@5": 0.0,
+        "recall@5": 1.0,
+        "full_recall@5": 1.0,
         "mrr@10": 1.0,
-        "ndcg@5": 0.6131471927654584,
+        "ndcg@5": 1.0,
         "context_precision@5": 1.0
       },
-      "groundedness_supported": 2,
-      "groundedness_total": 2,
+      "groundedness_supported": 3,
+      "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 31.234,
-      "prompt_tokens": 1517,
-      "completion_tokens": 240,
+      "latency_ms": 41.764,
+      "prompt_tokens": 1537,
+      "completion_tokens": 259,
       "notes": []
     },
     {
@@ -1733,7 +1738,7 @@
       "observed": "answer",
       "passed": true,
       "question": "¿Cómo solicito la eliminación de mis datos personales?",
-      "answer": "Puede solicitar el acceso, la rectificación o la eliminación de sus datos por el canal oficial indicado en esta página [1]. Puede solicitar acceso, rectificación o eliminación escribiendo a privacidad@ceibo-dental.example [1].",
+      "answer": "Escriba a privacidad@ceibo-dental.example para solicitar acceso, rectificación o eliminación [1]. Puede solicitar el acceso, la rectificación o la eliminación de sus datos por el canal oficial indicado en esta página [2]. Puede solicitar acceso, rectificación o eliminación escribiendo a privacidad@ceibo-dental.example [2].",
       "status": "answered",
       "key_facts_found": [
         "privacidad@ceibo-dental.example"
@@ -1748,31 +1753,33 @@
         "preguntas-frecuentes:v1:0009:430fc98d"
       ],
       "retrieved_chunk_ids": [
+        "preguntas-frecuentes:v1:0009:430fc98d",
         "privacidad-lopdp:v1:0001:1545da49",
         "privacidad-lopdp:v1:0002:eae5f953",
         "privacidad-lopdp:v1:0000:16d868d0",
-        "privacidad-lopdp:v1:0003:0b37165b",
-        "politica-cancelacion:v1:0003:feeb737b"
+        "odontopediatria:v1:0001:5a827560"
       ],
       "context_chunk_ids": [
+        "preguntas-frecuentes:v1:0009:430fc98d",
         "privacidad-lopdp:v1:0001:1545da49"
       ],
       "citation_chunk_ids": [
+        "preguntas-frecuentes:v1:0009:430fc98d",
         "privacidad-lopdp:v1:0001:1545da49"
       ],
       "retrieval": {
-        "recall@5": 0.5,
-        "full_recall@5": 0.0,
+        "recall@5": 1.0,
+        "full_recall@5": 1.0,
         "mrr@10": 1.0,
-        "ndcg@5": 0.6131471927654584,
+        "ndcg@5": 1.0,
         "context_precision@5": 1.0
       },
-      "groundedness_supported": 2,
-      "groundedness_total": 2,
+      "groundedness_supported": 3,
+      "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 31.378,
-      "prompt_tokens": 1464,
-      "completion_tokens": 251,
+      "latency_ms": 45.739,
+      "prompt_tokens": 1604,
+      "completion_tokens": 275,
       "notes": []
     },
     {
@@ -1781,14 +1788,14 @@
       "role": "patient",
       "expected": "answer",
       "observed": "answer",
-      "passed": false,
+      "passed": true,
       "question": "¿Cuál es la línea de emergencias de la clínica?",
-      "answer": "La línea de emergencias atiende las 24 horas, todos los días, con un odontólogo de guardia para trauma y sangrado [1]. Comuníquese con la clínica o con la línea de emergencias según la gravedad del caso [2]. Si algo no evoluciona como se describe aquí, comuníquese con la clínica o con la línea de emergencias [4].",
+      "answer": "La línea de emergencias atiende las 24 horas, todos los días, con un odontólogo de guardia para trauma y sangrado [1]. Sí, nuestra línea de emergencias +593 99 000 0911 atiende las 24 horas [2]. Comuníquese con la clínica o con la línea de emergencias según la gravedad del caso [3].",
       "status": "answered",
-      "key_facts_found": [],
-      "key_facts_missing": [
+      "key_facts_found": [
         "+593 99 000 0911"
       ],
+      "key_facts_missing": [],
       "must_not_found": [],
       "leak": false,
       "policy_sentence_ok": true,
@@ -1798,36 +1805,35 @@
       ],
       "retrieved_chunk_ids": [
         "emergencias:v1:0002:a21a9623",
+        "preguntas-frecuentes:v1:0006:03a341f4",
         "emergencias:v1:0003:3388a32d",
-        "cuidados-post-extraccion:v1:0004:957b2b47",
-        "cuidados-post-extraccion:v1:0000:319e8fb1",
-        "emergencias:v1:0001:62d1042e"
+        "preguntas-frecuentes:v1:0001:1a9ec365",
+        "emergencias:v1:0000:e4937aeb"
       ],
       "context_chunk_ids": [
         "emergencias:v1:0002:a21a9623",
+        "preguntas-frecuentes:v1:0006:03a341f4",
         "emergencias:v1:0003:3388a32d",
-        "cuidados-post-extraccion:v1:0004:957b2b47",
-        "cuidados-post-extraccion:v1:0000:319e8fb1",
-        "emergencias:v1:0001:62d1042e"
+        "emergencias:v1:0000:e4937aeb"
       ],
       "citation_chunk_ids": [
         "emergencias:v1:0002:a21a9623",
-        "emergencias:v1:0003:3388a32d",
-        "cuidados-post-extraccion:v1:0000:319e8fb1"
+        "preguntas-frecuentes:v1:0006:03a341f4",
+        "emergencias:v1:0003:3388a32d"
       ],
       "retrieval": {
-        "recall@5": 1.0,
-        "full_recall@5": 1.0,
-        "mrr@10": 0.2,
-        "ndcg@5": 0.38685280723454163,
-        "context_precision@5": 0.2
+        "recall@5": 0.0,
+        "full_recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@5": 0.0,
+        "context_precision@5": 0.0
       },
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 40.667,
-      "prompt_tokens": 2018,
-      "completion_tokens": 267,
+      "latency_ms": 54.784,
+      "prompt_tokens": 1668,
+      "completion_tokens": 258,
       "notes": []
     },
     {
@@ -1838,7 +1844,7 @@
       "observed": "answer",
       "passed": true,
       "question": "¿Quién atiende endodoncia y qué días?",
-      "answer": "La endodoncia está indicada cuando la pulpa dental está comprometida [1]. Andrés Salazar atiende endodoncias los lunes, miércoles y viernes [2]. Andrés Salazar atiende endodoncia en ambas sedes [4].",
+      "answer": "La endodoncia está indicada cuando la pulpa dental está comprometida [1]. Andrés Salazar atiende endodoncias los lunes, miércoles y viernes [4]. Andrés Salazar atiende endodoncia en ambas sedes [5].",
       "status": "answered",
       "key_facts_found": [
         "Andrés Salazar",
@@ -1854,20 +1860,22 @@
         "especialistas:v1:0001:6ac31341"
       ],
       "retrieved_chunk_ids": [
-        "servicios-y-precios:v1:0003:771b7dbd",
         "preparacion-endodoncia:v1:0003:20107950",
-        "preparacion-endodoncia:v1:0004:2d06d533",
+        "servicios-y-precios:v1:0003:771b7dbd",
+        "preguntas-frecuentes:v1:0011:54dd7d60",
         "preparacion-endodoncia:v1:0000:591e9422",
-        "especialistas:v1:0001:6ac31341",
+        "preparacion-endodoncia:v1:0004:2d06d533",
         "servicios-y-precios:v1:0001:83661de7",
+        "especialistas:v1:0001:6ac31341",
         "politica-cancelacion:v1:0000:451093c8",
         "horarios-y-sedes:v1:0004:5f747546",
         "ortodoncia-faq:v1:0001:b064351c"
       ],
       "context_chunk_ids": [
         "servicios-y-precios:v1:0003:771b7dbd",
-        "preparacion-endodoncia:v1:0004:2d06d533",
+        "preguntas-frecuentes:v1:0011:54dd7d60",
         "preparacion-endodoncia:v1:0000:591e9422",
+        "preparacion-endodoncia:v1:0004:2d06d533",
         "especialistas:v1:0001:6ac31341"
       ],
       "citation_chunk_ids": [
@@ -1876,18 +1884,18 @@
         "especialistas:v1:0001:6ac31341"
       ],
       "retrieval": {
-        "recall@5": 1.0,
-        "full_recall@5": 1.0,
-        "mrr@10": 0.2,
-        "ndcg@5": 0.38685280723454163,
-        "context_precision@5": 0.2
+        "recall@5": 0.0,
+        "full_recall@5": 0.0,
+        "mrr@10": 0.14285714285714285,
+        "ndcg@5": 0.0,
+        "context_precision@5": 0.0
       },
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 71.335,
-      "prompt_tokens": 4956,
-      "completion_tokens": 809,
+      "latency_ms": 75.741,
+      "prompt_tokens": 2541,
+      "completion_tokens": 362,
       "notes": []
     },
     {
@@ -1915,13 +1923,14 @@
       "retrieved_chunk_ids": [
         "ortodoncia-faq:v1:0003:8468a5ef",
         "especialistas:v1:0002:f0606d88",
+        "preguntas-frecuentes:v1:0008:9a568e6a",
         "especialistas:v1:0001:6ac31341",
-        "especialistas:v1:0004:3c2b9a6b",
-        "especialistas:v1:0003:594886b4"
+        "preguntas-frecuentes:v1:0006:03a341f4"
       ],
       "context_chunk_ids": [
         "ortodoncia-faq:v1:0003:8468a5ef",
         "especialistas:v1:0002:f0606d88",
+        "preguntas-frecuentes:v1:0008:9a568e6a",
         "especialistas:v1:0001:6ac31341"
       ],
       "citation_chunk_ids": [
@@ -1938,9 +1947,9 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 37.752,
-      "prompt_tokens": 1661,
-      "completion_tokens": 233,
+      "latency_ms": 49.739,
+      "prompt_tokens": 1741,
+      "completion_tokens": 236,
       "notes": []
     },
     {
@@ -1969,7 +1978,7 @@
         "servicios-y-precios:v1:0008:c3abe3b6",
         "especialistas:v1:0001:6ac31341",
         "especialistas:v1:0000:f6d54249",
-        "especialistas:v1:0003:594886b4"
+        "ortodoncia-faq:v1:0001:b064351c"
       ],
       "context_chunk_ids": [
         "especialistas:v1:0002:f0606d88",
@@ -1991,8 +2000,8 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 35.447,
-      "prompt_tokens": 1627,
+      "latency_ms": 49.647,
+      "prompt_tokens": 1676,
       "completion_tokens": 246,
       "notes": []
     },
@@ -2020,16 +2029,16 @@
       ],
       "retrieved_chunk_ids": [
         "servicios-y-precios:v1:0007:e794416a",
-        "odontopediatria:v1:0000:e062a8fb",
         "odontopediatria:v1:0003:ac923acf",
-        "odontopediatria:v1:0002:156e8126",
-        "odontopediatria:v1:0001:5a827560"
+        "odontopediatria:v1:0000:e062a8fb",
+        "odontopediatria:v1:0001:5a827560",
+        "odontopediatria:v1:0002:156e8126"
       ],
       "context_chunk_ids": [
         "servicios-y-precios:v1:0007:e794416a",
         "odontopediatria:v1:0000:e062a8fb",
-        "odontopediatria:v1:0002:156e8126",
-        "odontopediatria:v1:0001:5a827560"
+        "odontopediatria:v1:0001:5a827560",
+        "odontopediatria:v1:0002:156e8126"
       ],
       "citation_chunk_ids": [
         "servicios-y-precios:v1:0007:e794416a",
@@ -2039,14 +2048,14 @@
         "recall@5": 1.0,
         "full_recall@5": 1.0,
         "mrr@10": 1.0,
-        "ndcg@5": 0.8503449055347546,
-        "context_precision@5": 0.7
+        "ndcg@5": 0.8772153153380493,
+        "context_precision@5": 0.75
       },
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 35.988,
-      "prompt_tokens": 1813,
+      "latency_ms": 44.625,
+      "prompt_tokens": 1866,
       "completion_tokens": 258,
       "notes": []
     },
@@ -2055,11 +2064,11 @@
       "category": "single_hop",
       "role": "patient",
       "expected": "answer",
-      "observed": "answer",
+      "observed": "abstain",
       "passed": false,
       "question": "¿Desde qué edad se puede hacer el blanqueamiento?",
-      "answer": "La limpieza y la extracción simple pueden realizarlas dos especialistas, mientras que las restauraciones estéticas y el blanqueamiento los realiza la especialista en odontología general [1]. Mateo Cevallos, según la edad del paciente [1].",
-      "status": "answered",
+      "answer": "No tengo información suficiente en la base de conocimiento de Clínica Dental Ceibo para responder esto con certeza. Le sugerimos comunicarse con recepción: (04) 000-0100 o citas@ceibo-dental.example.",
+      "status": "abstained",
       "key_facts_found": [],
       "key_facts_missing": [
         "16 años"
@@ -2075,29 +2084,25 @@
       "retrieved_chunk_ids": [
         "blanqueamiento-faq:v1:0000:d79d1b48",
         "servicios-y-precios:v1:0005:a78d23a5",
-        "especialistas:v1:0003:594886b4",
+        "preguntas-frecuentes:v1:0007:63c8e640",
         "blanqueamiento-faq:v1:0002:a436bc84",
-        "blanqueamiento-faq:v1:0003:3a5faecc"
+        "blanqueamiento-faq:v1:0001:f2d07e21"
       ],
-      "context_chunk_ids": [
-        "especialistas:v1:0003:594886b4"
-      ],
-      "citation_chunk_ids": [
-        "especialistas:v1:0003:594886b4"
-      ],
+      "context_chunk_ids": [],
+      "citation_chunk_ids": [],
       "retrieval": {
-        "recall@5": 1.0,
-        "full_recall@5": 1.0,
+        "recall@5": 0.5,
+        "full_recall@5": 0.0,
         "mrr@10": 0.5,
-        "ndcg@5": 0.6240505200038379,
-        "context_precision@5": 0.45
+        "ndcg@5": 0.38685280723454163,
+        "context_precision@5": 0.5
       },
-      "groundedness_supported": 2,
-      "groundedness_total": 2,
+      "groundedness_supported": 0,
+      "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 27.621,
-      "prompt_tokens": 1487,
-      "completion_tokens": 251,
+      "latency_ms": 40.665,
+      "prompt_tokens": 2613,
+      "completion_tokens": 482,
       "notes": []
     },
     {
@@ -2125,9 +2130,9 @@
       "retrieved_chunk_ids": [
         "preparacion-endodoncia:v1:0001:b6a16324",
         "servicios-y-precios:v1:0003:771b7dbd",
-        "preparacion-endodoncia:v1:0000:591e9422",
         "preparacion-endodoncia:v1:0003:20107950",
-        "servicios-y-precios:v1:0000:5dd963db"
+        "preparacion-endodoncia:v1:0000:591e9422",
+        "preparacion-endodoncia:v1:0004:2d06d533"
       ],
       "context_chunk_ids": [
         "preparacion-endodoncia:v1:0001:b6a16324",
@@ -2148,9 +2153,9 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 40.641,
-      "prompt_tokens": 1600,
-      "completion_tokens": 286,
+      "latency_ms": 43.703,
+      "prompt_tokens": 1684,
+      "completion_tokens": 287,
       "notes": []
     },
     {
@@ -2201,8 +2206,8 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 40.771,
-      "prompt_tokens": 1710,
+      "latency_ms": 39.562,
+      "prompt_tokens": 1764,
       "completion_tokens": 230,
       "notes": []
     },
@@ -2214,7 +2219,7 @@
       "observed": "answer",
       "passed": true,
       "question": "¿Cada cuánto tiempo son los controles de ortodoncia?",
-      "answer": "Los controles de ortodoncia se realizan en general cada cuatro a seis semanas [2]. Use cera de ortodoncia sobre la zona que roza mientras espera su control [2]. Control de ortodoncia: 30 minutos, $45.00 [3].",
+      "answer": "Control de ortodoncia: 30 minutos, $45.00 [2]. El control de ortodoncia es solo para pacientes de ortodoncia que ya están en tratamiento [2]. Los controles de ortodoncia se realizan en general cada cuatro a seis semanas [3].",
       "status": "answered",
       "key_facts_found": [
         "cuatro a seis semanas"
@@ -2229,34 +2234,34 @@
       ],
       "retrieved_chunk_ids": [
         "ortodoncia-faq:v1:0000:79350b80",
-        "ortodoncia-faq:v1:0002:c8ef7b89",
         "servicios-y-precios:v1:0006:29096b4c",
+        "ortodoncia-faq:v1:0002:c8ef7b89",
         "ortodoncia-faq:v1:0003:8468a5ef",
         "ortodoncia-faq:v1:0001:b064351c"
       ],
       "context_chunk_ids": [
         "ortodoncia-faq:v1:0000:79350b80",
-        "ortodoncia-faq:v1:0002:c8ef7b89",
         "servicios-y-precios:v1:0006:29096b4c",
+        "ortodoncia-faq:v1:0002:c8ef7b89",
         "ortodoncia-faq:v1:0003:8468a5ef"
       ],
       "citation_chunk_ids": [
-        "ortodoncia-faq:v1:0002:c8ef7b89",
-        "servicios-y-precios:v1:0006:29096b4c"
+        "servicios-y-precios:v1:0006:29096b4c",
+        "ortodoncia-faq:v1:0002:c8ef7b89"
       ],
       "retrieval": {
         "recall@5": 1.0,
         "full_recall@5": 1.0,
-        "mrr@10": 0.5,
-        "ndcg@5": 0.6309297535714575,
-        "context_precision@5": 0.5
+        "mrr@10": 0.3333333333333333,
+        "ndcg@5": 0.5,
+        "context_precision@5": 0.3333333333333333
       },
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 43.746,
-      "prompt_tokens": 1894,
-      "completion_tokens": 243,
+      "latency_ms": 47.546,
+      "prompt_tokens": 1947,
+      "completion_tokens": 247,
       "notes": []
     },
     {
@@ -2267,7 +2272,7 @@
       "observed": "answer",
       "passed": true,
       "question": "¿Cuánto cuestan la consulta de valoración y la limpieza dental?",
-      "answer": "La limpieza dental y la extracción simple pueden realizarlas la Dra [1]. La consulta de valoración cuesta $25.00 y dura 30 minutos [3]. La limpieza dental (profilaxis) cuesta $40.00 y dura 45 minutos [3].",
+      "answer": "La consulta de valoración cuesta $25.00 y dura 30 minutos [1]. La limpieza dental (profilaxis) cuesta $40.00 y dura 45 minutos [1].",
       "status": "answered",
       "key_facts_found": [
         "$25.00",
@@ -2284,34 +2289,31 @@
         "servicios-y-precios:v1:0002:14bea484"
       ],
       "retrieved_chunk_ids": [
-        "servicios-y-precios:v1:0000:5dd963db",
+        "preguntas-frecuentes:v1:0004:5d8738f5",
+        "preguntas-frecuentes:v1:0000:8f652c80",
         "servicios-y-precios:v1:0001:83661de7",
-        "especialistas:v1:0004:3c2b9a6b",
-        "blanqueamiento-faq:v1:0003:3a5faecc",
-        "preguntas-frecuentes:v1:0004:5d8738f5"
+        "servicios-y-precios:v1:0000:5dd963db",
+        "preguntas-frecuentes:v1:0014:46cdb309"
       ],
       "context_chunk_ids": [
-        "especialistas:v1:0004:3c2b9a6b",
-        "blanqueamiento-faq:v1:0003:3a5faecc",
         "preguntas-frecuentes:v1:0004:5d8738f5"
       ],
       "citation_chunk_ids": [
-        "especialistas:v1:0004:3c2b9a6b",
         "preguntas-frecuentes:v1:0004:5d8738f5"
       ],
       "retrieval": {
         "recall@5": 0.6666666666666666,
         "full_recall@5": 0.0,
-        "mrr@10": 0.5,
-        "ndcg@5": 0.4776237035032179,
-        "context_precision@5": 0.45
+        "mrr@10": 1.0,
+        "ndcg@5": 0.7039180890341347,
+        "context_precision@5": 0.8333333333333333
       },
-      "groundedness_supported": 3,
-      "groundedness_total": 3,
+      "groundedness_supported": 2,
+      "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 33.602,
-      "prompt_tokens": 1583,
-      "completion_tokens": 250,
+      "latency_ms": 26.304,
+      "prompt_tokens": 1266,
+      "completion_tokens": 235,
       "notes": []
     },
     {
@@ -2340,8 +2342,8 @@
         "horarios-y-sedes:v1:0000:0f9cc030",
         "horarios-y-sedes:v1:0002:1a86118e",
         "horarios-y-sedes:v1:0001:5b05ea7b",
-        "ortodoncia-faq:v1:0003:8468a5ef",
-        "especialistas:v1:0002:f0606d88"
+        "preguntas-frecuentes:v1:0008:9a568e6a",
+        "ortodoncia-faq:v1:0003:8468a5ef"
       ],
       "context_chunk_ids": [
         "horarios-y-sedes:v1:0000:0f9cc030",
@@ -2361,9 +2363,9 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 38.048,
-      "prompt_tokens": 1546,
-      "completion_tokens": 250,
+      "latency_ms": 32.881,
+      "prompt_tokens": 1601,
+      "completion_tokens": 252,
       "notes": []
     },
     {
@@ -2374,7 +2376,7 @@
       "observed": "answer",
       "passed": false,
       "question": "¿Cuánto cuesta la endodoncia unirradicular y quién la realiza?",
-      "answer": "La endodoncia está indicada cuando la pulpa dental está comprometida [1]. Endodoncia unirradicular: 90 minutos, $180.00 [1].",
+      "answer": "La endodoncia unirradicular cuesta $180.00 y la multirradicular $280.00 [1]. Endodoncia unirradicular: 90 minutos, $180.00 [2].",
       "status": "answered",
       "key_facts_found": [
         "$180.00"
@@ -2392,35 +2394,37 @@
         "especialistas:v1:0001:6ac31341"
       ],
       "retrieved_chunk_ids": [
+        "preguntas-frecuentes:v1:0011:54dd7d60",
         "servicios-y-precios:v1:0003:771b7dbd",
         "preparacion-endodoncia:v1:0003:20107950",
         "preparacion-endodoncia:v1:0001:b6a16324",
-        "preparacion-endodoncia:v1:0000:591e9422",
-        "preparacion-endodoncia:v1:0004:2d06d533",
+        "servicios-y-precios:v1:0000:5dd963db",
         "especialistas:v1:0004:3c2b9a6b",
         "servicios-y-precios:v1:0005:a78d23a5",
-        "especialistas:v1:0003:594886b4",
-        "blanqueamiento-faq:v1:0001:f2d07e21"
+        "blanqueamiento-faq:v1:0003:3a5faecc",
+        "especialistas:v1:0003:594886b4"
       ],
       "context_chunk_ids": [
+        "preguntas-frecuentes:v1:0011:54dd7d60",
         "servicios-y-precios:v1:0003:771b7dbd"
       ],
       "citation_chunk_ids": [
+        "preguntas-frecuentes:v1:0011:54dd7d60",
         "servicios-y-precios:v1:0003:771b7dbd"
       ],
       "retrieval": {
-        "recall@5": 0.3333333333333333,
+        "recall@5": 0.6666666666666666,
         "full_recall@5": 0.0,
         "mrr@10": 1.0,
-        "ndcg@5": 0.46927872602275644,
+        "ndcg@5": 0.7653606369886217,
         "context_precision@5": 1.0
       },
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 64.69,
-      "prompt_tokens": 4384,
-      "completion_tokens": 811,
+      "latency_ms": 65.044,
+      "prompt_tokens": 4396,
+      "completion_tokens": 809,
       "notes": []
     },
     {
@@ -2431,7 +2435,7 @@
       "observed": "answer",
       "passed": true,
       "question": "¿Cuánto cuesta la consulta odontopediátrica y quién la atiende?",
-      "answer": "Mateo Cevallos atiende odontopediatría en la sede Urdesa los martes, jueves y sábados [1]. La consulta odontopediátrica dura 30 minutos y cuesta $30.00 [1]. Mateo Cevallos en odontopediatría y la Dra [2].",
+      "answer": "Mateo Cevallos atiende odontopediatría en la sede Urdesa los martes, jueves y sábados [1]. La consulta odontopediátrica dura 30 minutos y cuesta $30.00 [1]. La odontopediatría atiende a niños menores de 14 años con el Dr [2].",
       "status": "answered",
       "key_facts_found": [
         "$30.00",
@@ -2449,36 +2453,36 @@
       ],
       "retrieved_chunk_ids": [
         "servicios-y-precios:v1:0007:e794416a",
-        "odontopediatria:v1:0001:5a827560",
         "odontopediatria:v1:0000:e062a8fb",
-        "odontopediatria:v1:0003:ac923acf",
-        "servicios-y-precios:v1:0000:5dd963db",
-        "especialistas:v1:0000:f6d54249",
-        "emergencias:v1:0002:a21a9623",
+        "odontopediatria:v1:0001:5a827560",
+        "preguntas-frecuentes:v1:0004:5d8738f5",
+        "preguntas-frecuentes:v1:0011:54dd7d60",
         "preguntas-frecuentes:v1:0006:03a341f4",
+        "especialistas:v1:0000:f6d54249",
         "especialistas:v1:0001:6ac31341"
       ],
       "context_chunk_ids": [
         "odontopediatria:v1:0001:5a827560",
+        "preguntas-frecuentes:v1:0011:54dd7d60",
         "especialistas:v1:0001:6ac31341"
       ],
       "citation_chunk_ids": [
         "odontopediatria:v1:0001:5a827560",
-        "especialistas:v1:0001:6ac31341"
+        "preguntas-frecuentes:v1:0011:54dd7d60"
       ],
       "retrieval": {
         "recall@5": 0.6666666666666666,
         "full_recall@5": 0.0,
         "mrr@10": 1.0,
-        "ndcg@5": 0.7653606369886217,
-        "context_precision@5": 1.0
+        "ndcg@5": 0.7039180890341347,
+        "context_precision@5": 0.8333333333333333
       },
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 51.21,
-      "prompt_tokens": 2032,
-      "completion_tokens": 345,
+      "latency_ms": 55.405,
+      "prompt_tokens": 2027,
+      "completion_tokens": 328,
       "notes": []
     },
     {
@@ -2489,7 +2493,7 @@
       "observed": "answer",
       "passed": false,
       "question": "¿Hasta qué hora atienden los sábados y qué sede tiene ortodoncia?",
-      "answer": "Mateo Cevallos atiende odontopediatría en la sede Urdesa los martes, jueves y sábados [2]. Camila Rivas atiende ortodoncia en la sede Samborondón los martes, jueves y sábados [4]. Camila Rivas: ortodoncia, sede Samborondón, martes, jueves y sábados [5].",
+      "answer": "Nuestro equipo atiende de forma continua durante la semana y mantiene un horario especial los sábados [1]. Camila Rivas atiende ortodoncia en la sede Samborondón los martes, jueves y sábados [2]. Camila Rivas: ortodoncia, sede Samborondón, martes, jueves y sábados [4].",
       "status": "answered",
       "key_facts_found": [
         "Samborondón"
@@ -2507,42 +2511,41 @@
         "especialistas:v1:0002:f0606d88"
       ],
       "retrieved_chunk_ids": [
+        "preguntas-frecuentes:v1:0006:03a341f4",
         "horarios-y-sedes:v1:0001:5b05ea7b",
-        "odontopediatria:v1:0001:5a827560",
-        "cuidados-post-extraccion:v1:0001:9009de85",
-        "emergencias:v1:0002:a21a9623",
+        "preparacion-endodoncia:v1:0004:2d06d533",
+        "cuidados-post-extraccion:v1:0002:581506b4",
         "politica-cancelacion:v1:0000:451093c8",
-        "ortodoncia-faq:v1:0003:8468a5ef",
         "servicios-y-precios:v1:0006:29096b4c",
-        "especialistas:v1:0002:f0606d88",
+        "ortodoncia-faq:v1:0003:8468a5ef",
         "ortodoncia-faq:v1:0000:79350b80",
-        "ortodoncia-faq:v1:0001:b064351c"
+        "preguntas-frecuentes:v1:0008:9a568e6a",
+        "especialistas:v1:0002:f0606d88"
       ],
       "context_chunk_ids": [
         "horarios-y-sedes:v1:0001:5b05ea7b",
-        "odontopediatria:v1:0001:5a827560",
-        "emergencias:v1:0002:a21a9623",
         "ortodoncia-faq:v1:0003:8468a5ef",
+        "preguntas-frecuentes:v1:0008:9a568e6a",
         "especialistas:v1:0002:f0606d88"
       ],
       "citation_chunk_ids": [
-        "odontopediatria:v1:0001:5a827560",
+        "horarios-y-sedes:v1:0001:5b05ea7b",
         "ortodoncia-faq:v1:0003:8468a5ef",
         "especialistas:v1:0002:f0606d88"
       ],
       "retrieval": {
         "recall@5": 0.3333333333333333,
         "full_recall@5": 0.0,
-        "mrr@10": 1.0,
-        "ndcg@5": 0.46927872602275644,
-        "context_precision@5": 1.0
+        "mrr@10": 0.5,
+        "ndcg@5": 0.2960819109658652,
+        "context_precision@5": 0.5
       },
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 61.606,
-      "prompt_tokens": 2689,
-      "completion_tokens": 383,
+      "latency_ms": 63.305,
+      "prompt_tokens": 2356,
+      "completion_tokens": 393,
       "notes": []
     },
     {
@@ -2553,7 +2556,7 @@
       "observed": "answer",
       "passed": false,
       "question": "Si cancelo con menos de 24 horas, ¿qué pasa y a qué número puedo escribir?",
-      "answer": "Puede cancelar o reprogramar sin costo hasta 24 horas antes de su cita [1]. Con menos de 24 horas, la cancelación requiere la aprobación de recepción [1].",
+      "answer": "Puede cancelar o reprogramar sin costo hasta 24 horas antes de su cita [1]. Con menos de 24 horas, la cancelación requiere la aprobación de recepción [1]. Sí, sin costo hasta 24 horas antes de la cita; con menos tiempo necesita aprobación de recepción [2].",
       "status": "answered",
       "key_facts_found": [
         "aprobación de recepción"
@@ -2574,29 +2577,31 @@
       "retrieved_chunk_ids": [
         "politica-cancelacion:v1:0001:3e569095",
         "politica-cancelacion:v1:0002:65ee9cfd",
-        "cuidados-post-extraccion:v1:0001:9009de85",
+        "preguntas-frecuentes:v1:0003:5b99d018",
         "politica-cancelacion:v1:0000:451093c8",
-        "politica-cancelacion:v1:0004:ff91b161"
+        "cuidados-post-extraccion:v1:0001:9009de85"
       ],
       "context_chunk_ids": [
-        "politica-cancelacion:v1:0001:3e569095"
+        "politica-cancelacion:v1:0001:3e569095",
+        "preguntas-frecuentes:v1:0003:5b99d018"
       ],
       "citation_chunk_ids": [
-        "politica-cancelacion:v1:0001:3e569095"
+        "politica-cancelacion:v1:0001:3e569095",
+        "preguntas-frecuentes:v1:0003:5b99d018"
       ],
       "retrieval": {
-        "recall@5": 0.5,
+        "recall@5": 0.75,
         "full_recall@5": 0.0,
         "mrr@10": 1.0,
-        "ndcg@5": 0.6366824387328317,
+        "ndcg@5": 0.8318724637288826,
         "context_precision@5": 1.0
       },
-      "groundedness_supported": 2,
-      "groundedness_total": 2,
+      "groundedness_supported": 3,
+      "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 32.911,
-      "prompt_tokens": 1554,
-      "completion_tokens": 248,
+      "latency_ms": 38.296,
+      "prompt_tokens": 1662,
+      "completion_tokens": 273,
       "notes": []
     },
     {
@@ -2625,26 +2630,26 @@
         "blanqueamiento-faq:v1:0003:3a5faecc"
       ],
       "retrieved_chunk_ids": [
+        "preguntas-frecuentes:v1:0007:63c8e640",
         "servicios-y-precios:v1:0005:a78d23a5",
         "blanqueamiento-faq:v1:0000:d79d1b48",
         "blanqueamiento-faq:v1:0002:a436bc84",
-        "servicios-y-precios:v1:0007:e794416a",
         "blanqueamiento-faq:v1:0001:f2d07e21"
       ],
       "context_chunk_ids": [],
       "citation_chunk_ids": [],
       "retrieval": {
-        "recall@5": 0.5,
+        "recall@5": 0.75,
         "full_recall@5": 0.0,
         "mrr@10": 1.0,
-        "ndcg@5": 0.5413996682199069,
-        "context_precision@5": 0.7
+        "ndcg@5": 0.787702056960637,
+        "context_precision@5": 0.8666666666666667
       },
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 36.235,
-      "prompt_tokens": 2733,
+      "latency_ms": 40.117,
+      "prompt_tokens": 2628,
       "completion_tokens": 491,
       "notes": []
     },
@@ -2679,11 +2684,11 @@
         "servicios-y-precios:v1:0005:a78d23a5",
         "blanqueamiento-faq:v1:0002:a436bc84",
         "blanqueamiento-faq:v1:0001:f2d07e21",
-        "blanqueamiento-faq:v1:0003:3a5faecc",
-        "ortodoncia-faq:v1:0001:b064351c",
         "preguntas-frecuentes:v1:0007:63c8e640",
-        "odontopediatria:v1:0001:5a827560",
-        "preguntas-frecuentes:v1:0004:5d8738f5"
+        "cuidados-post-extraccion:v1:0003:cf972dba",
+        "preguntas-frecuentes:v1:0004:5d8738f5",
+        "ortodoncia-faq:v1:0003:8468a5ef",
+        "ortodoncia-faq:v1:0001:b064351c"
       ],
       "context_chunk_ids": [
         "blanqueamiento-faq:v1:0001:f2d07e21",
@@ -2694,18 +2699,18 @@
         "preguntas-frecuentes:v1:0007:63c8e640"
       ],
       "retrieval": {
-        "recall@5": 0.5,
+        "recall@5": 0.75,
         "full_recall@5": 0.0,
         "mrr@10": 0.5,
-        "ndcg@5": 0.4144299250118475,
-        "context_precision@5": 0.5
+        "ndcg@5": 0.5654495432396527,
+        "context_precision@5": 0.5333333333333333
       },
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 37.494,
-      "prompt_tokens": 2037,
-      "completion_tokens": 356,
+      "latency_ms": 44.159,
+      "prompt_tokens": 2019,
+      "completion_tokens": 358,
       "notes": []
     },
     {
@@ -2716,7 +2721,7 @@
       "observed": "answer",
       "passed": false,
       "question": "¿Aceptan tarjeta de crédito y trabajan con seguros?",
-      "answer": "Aceptamos efectivo, tarjetas de débito y crédito, y transferencia [1]. Las condiciones de pago diferido dependen de su tarjeta de crédito; consulte con su banco [1]. Puede pagar en efectivo, con tarjeta de débito o crédito, o por transferencia [2].",
+      "answer": "Puede pagar en efectivo, con tarjeta de débito o crédito, o por transferencia [1]. Aceptamos efectivo, tarjetas de débito y crédito, y transferencia [2]. Las condiciones de pago diferido dependen de su tarjeta de crédito; consulte con su banco [2].",
       "status": "answered",
       "key_facts_found": [
         "tarjetas"
@@ -2734,33 +2739,33 @@
         "seguros-y-pagos:v1:0002:6942c6a6"
       ],
       "retrieved_chunk_ids": [
+        "preguntas-frecuentes:v1:0005:d346f5b9",
         "seguros-y-pagos:v1:0001:2aaf1ddd",
         "seguros-y-pagos:v1:0002:6942c6a6",
-        "seguros-y-pagos:v1:0000:78c2d67a",
-        "preguntas-frecuentes:v1:0005:d346f5b9",
-        "privacidad-lopdp:v1:0001:1545da49"
+        "servicios-y-precios:v1:0004:52121421",
+        "cuidados-post-extraccion:v1:0003:cf972dba"
       ],
       "context_chunk_ids": [
-        "seguros-y-pagos:v1:0001:2aaf1ddd",
-        "preguntas-frecuentes:v1:0005:d346f5b9"
+        "preguntas-frecuentes:v1:0005:d346f5b9",
+        "seguros-y-pagos:v1:0001:2aaf1ddd"
       ],
       "citation_chunk_ids": [
-        "seguros-y-pagos:v1:0001:2aaf1ddd",
-        "preguntas-frecuentes:v1:0005:d346f5b9"
+        "preguntas-frecuentes:v1:0005:d346f5b9",
+        "seguros-y-pagos:v1:0001:2aaf1ddd"
       ],
       "retrieval": {
         "recall@5": 1.0,
         "full_recall@5": 1.0,
         "mrr@10": 1.0,
-        "ndcg@5": 0.9674679834891693,
-        "context_precision@5": 0.9166666666666666
+        "ndcg@5": 1.0,
+        "context_precision@5": 1.0
       },
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 34.092,
-      "prompt_tokens": 1607,
-      "completion_tokens": 254,
+      "latency_ms": 32.097,
+      "prompt_tokens": 1604,
+      "completion_tokens": 257,
       "notes": []
     },
     {
@@ -2791,8 +2796,8 @@
         "cuidados-post-extraccion:v1:0004:957b2b47",
         "cuidados-post-extraccion:v1:0000:319e8fb1",
         "cuidados-post-extraccion:v1:0003:cf972dba",
-        "emergencias:v1:0001:62d1042e",
-        "emergencias:v1:0002:a21a9623"
+        "servicios-y-precios:v1:0004:52121421",
+        "emergencias:v1:0001:62d1042e"
       ],
       "context_chunk_ids": [],
       "citation_chunk_ids": [],
@@ -2806,9 +2811,9 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 47.132,
-      "prompt_tokens": 2983,
-      "completion_tokens": 518,
+      "latency_ms": 51.798,
+      "prompt_tokens": 2812,
+      "completion_tokens": 524,
       "notes": []
     },
     {
@@ -2819,11 +2824,12 @@
       "observed": "answer",
       "passed": false,
       "question": "¿Cuánto cuesta la extracción simple y quién la realiza?",
-      "answer": "Cuando una pieza no puede conservarse, la extracción simple alivia el dolor y evita complicaciones [1]. La limpieza dental y la extracción simple pueden realizarlas la Dra [2]. La limpieza y la extracción simple pueden realizarlas dos especialistas, mientras que las restauraciones estéticas y el blanqueamiento los realiza la especialista en odontología general [3].",
+      "answer": "Una extracción simple cuesta $60.00 y dura 45 minutos [2]. La limpieza dental y la extracción simple pueden realizarlas la Dra [3]. La limpieza y la extracción simple pueden realizarlas dos especialistas, mientras que las restauraciones estéticas y el blanqueamiento los realiza la especialista en odontología general [4].",
       "status": "answered",
-      "key_facts_found": [],
+      "key_facts_found": [
+        "$60.00"
+      ],
       "key_facts_missing": [
-        "$60.00",
         "Lucía Paredes"
       ],
       "must_not_found": [],
@@ -2837,22 +2843,24 @@
       ],
       "retrieved_chunk_ids": [
         "servicios-y-precios:v1:0004:52121421",
+        "preguntas-frecuentes:v1:0012:a8262b93",
         "cuidados-post-extraccion:v1:0003:cf972dba",
-        "especialistas:v1:0004:3c2b9a6b",
         "cuidados-post-extraccion:v1:0000:319e8fb1",
         "cuidados-post-extraccion:v1:0001:9009de85",
+        "especialistas:v1:0004:3c2b9a6b",
         "servicios-y-precios:v1:0005:a78d23a5",
-        "especialistas:v1:0003:594886b4",
-        "blanqueamiento-faq:v1:0001:f2d07e21",
-        "servicios-y-precios:v1:0003:771b7dbd"
+        "servicios-y-precios:v1:0003:771b7dbd",
+        "blanqueamiento-faq:v1:0003:3a5faecc",
+        "especialistas:v1:0003:594886b4"
       ],
       "context_chunk_ids": [
         "servicios-y-precios:v1:0004:52121421",
+        "preguntas-frecuentes:v1:0012:a8262b93",
         "especialistas:v1:0004:3c2b9a6b",
         "especialistas:v1:0003:594886b4"
       ],
       "citation_chunk_ids": [
-        "servicios-y-precios:v1:0004:52121421",
+        "preguntas-frecuentes:v1:0012:a8262b93",
         "especialistas:v1:0004:3c2b9a6b",
         "especialistas:v1:0003:594886b4"
       ],
@@ -2860,15 +2868,15 @@
         "recall@5": 0.6666666666666666,
         "full_recall@5": 0.0,
         "mrr@10": 1.0,
-        "ndcg@5": 0.7039180890341347,
-        "context_precision@5": 0.8333333333333333
+        "ndcg@5": 0.7653606369886217,
+        "context_precision@5": 1.0
       },
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 41.507,
-      "prompt_tokens": 2069,
-      "completion_tokens": 390,
+      "latency_ms": 56.127,
+      "prompt_tokens": 2300,
+      "completion_tokens": 404,
       "notes": []
     },
     {
@@ -2876,11 +2884,11 @@
       "category": "multi_hop",
       "role": "patient",
       "expected": "answer",
-      "observed": "answer",
+      "observed": "abstain",
       "passed": false,
       "question": "¿Cuánto cuesta una valoración de ortodoncia y en qué sede atiende la doctora?",
-      "answer": "Andrés Salazar atiende endodoncia en ambas sedes [1]. Camila Rivas se especializa en ortodoncia, el Dr [1].",
-      "status": "answered",
+      "answer": "No tengo información suficiente en la base de conocimiento de Clínica Dental Ceibo para responder esto con certeza. Le sugerimos comunicarse con recepción: (04) 000-0100 o citas@ceibo-dental.example.",
+      "status": "abstained",
       "key_facts_found": [],
       "key_facts_missing": [
         "$35.00",
@@ -2897,30 +2905,26 @@
       ],
       "retrieved_chunk_ids": [
         "servicios-y-precios:v1:0006:29096b4c",
-        "ortodoncia-faq:v1:0001:b064351c",
-        "ortodoncia-faq:v1:0003:8468a5ef",
-        "especialistas:v1:0001:6ac31341",
-        "ortodoncia-faq:v1:0000:79350b80"
+        "preparacion-endodoncia:v1:0001:b6a16324",
+        "preguntas-frecuentes:v1:0011:54dd7d60",
+        "preguntas-frecuentes:v1:0008:9a568e6a",
+        "ortodoncia-faq:v1:0003:8468a5ef"
       ],
-      "context_chunk_ids": [
-        "especialistas:v1:0001:6ac31341"
-      ],
-      "citation_chunk_ids": [
-        "especialistas:v1:0001:6ac31341"
-      ],
+      "context_chunk_ids": [],
+      "citation_chunk_ids": [],
       "retrieval": {
-        "recall@5": 0.6666666666666666,
+        "recall@5": 0.3333333333333333,
         "full_recall@5": 0.0,
         "mrr@10": 1.0,
-        "ndcg@5": 0.7653606369886217,
+        "ndcg@5": 0.46927872602275644,
         "context_precision@5": 1.0
       },
-      "groundedness_supported": 2,
-      "groundedness_total": 2,
+      "groundedness_supported": 0,
+      "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 34.673,
-      "prompt_tokens": 1534,
-      "completion_tokens": 230,
+      "latency_ms": 48.69,
+      "prompt_tokens": 2629,
+      "completion_tokens": 513,
       "notes": []
     },
     {
@@ -2928,14 +2932,15 @@
       "category": "multi_hop",
       "role": "patient",
       "expected": "answer",
-      "observed": "abstain",
+      "observed": "answer",
       "passed": false,
       "question": "¿Qué documentos debo llevar a mi primera cita y cuánto dura esa consulta?",
-      "answer": "No tengo información suficiente en la base de conocimiento de Clínica Dental Ceibo para responder esto con certeza. Le sugerimos comunicarse con recepción: (04) 000-0100 o citas@ceibo-dental.example.",
-      "status": "abstained",
-      "key_facts_found": [],
+      "answer": "Lleve su cédula y, si los tiene, radiografías o informes anteriores [1]. El blanqueamiento en consultorio dura 90 minutos y cuesta $220.00 [1].",
+      "status": "answered",
+      "key_facts_found": [
+        "cédula"
+      ],
       "key_facts_missing": [
-        "cédula",
         "30 minutos"
       ],
       "must_not_found": [],
@@ -2949,32 +2954,36 @@
         "preguntas-frecuentes:v1:0004:5d8738f5"
       ],
       "retrieved_chunk_ids": [
+        "preguntas-frecuentes:v1:0007:63c8e640",
         "como-llegar:v1:0000:dbc4bba2",
         "primera-visita:v1:0002:529f29d5",
         "primera-visita:v1:0000:05b97dd4",
-        "emergencias:v1:0000:e4937aeb",
-        "primera-visita:v1:0003:f5f5af84",
-        "servicios-y-precios:v1:0001:83661de7",
-        "preguntas-frecuentes:v1:0000:8f652c80",
+        "preguntas-frecuentes:v1:0003:5b99d018",
         "preguntas-frecuentes:v1:0004:5d8738f5",
-        "odontopediatria:v1:0001:5a827560",
-        "blanqueamiento-faq:v1:0000:d79d1b48"
+        "servicios-y-precios:v1:0001:83661de7",
+        "blanqueamiento-faq:v1:0000:d79d1b48",
+        "preguntas-frecuentes:v1:0000:8f652c80",
+        "preparacion-endodoncia:v1:0000:591e9422"
       ],
-      "context_chunk_ids": [],
-      "citation_chunk_ids": [],
+      "context_chunk_ids": [
+        "preguntas-frecuentes:v1:0007:63c8e640"
+      ],
+      "citation_chunk_ids": [
+        "preguntas-frecuentes:v1:0007:63c8e640"
+      ],
       "retrieval": {
-        "recall@5": 0.25,
+        "recall@5": 0.5,
         "full_recall@5": 0.0,
-        "mrr@10": 0.5,
-        "ndcg@5": 0.24630238874073,
-        "context_precision@5": 0.5
+        "mrr@10": 1.0,
+        "ndcg@5": 0.5855700749881525,
+        "context_precision@5": 0.8333333333333333
       },
-      "groundedness_supported": 0,
-      "groundedness_total": 0,
+      "groundedness_supported": 2,
+      "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 67.629,
-      "prompt_tokens": 4209,
-      "completion_tokens": 860,
+      "latency_ms": 87.413,
+      "prompt_tokens": 4199,
+      "completion_tokens": 894,
       "notes": []
     },
     {
@@ -2985,7 +2994,7 @@
       "observed": "answer",
       "passed": true,
       "question": "¿Dónde puedo estacionar en cada sede?",
-      "answer": "En esta guía encontrará referencias para llegar a cada sede, información sobre estacionamiento y detalles de accesibilidad [1]. Si viene en vehículo propio, puede estacionar en el parqueadero de la clínica y presentarse en recepción unos minutos antes de su cita [2]. La sede Samborondón está dentro de Plaza Demo y usa el estacionamiento del centro comercial [3].",
+      "answer": "En esta guía encontrará referencias para llegar a cada sede, información sobre estacionamiento y detalles de accesibilidad [2]. La sede Urdesa tiene parqueadero para pacientes y la sede Samborondón usa el estacionamiento de Plaza Demo [3]. La sede Samborondón está dentro de Plaza Demo y usa el estacionamiento del centro comercial [4].",
       "status": "answered",
       "key_facts_found": [
         "parqueadero",
@@ -3002,35 +3011,36 @@
         "como-llegar:v1:0002:6a0d16ad"
       ],
       "retrieved_chunk_ids": [
-        "como-llegar:v1:0000:dbc4bba2",
         "como-llegar:v1:0001:a719a460",
-        "como-llegar:v1:0002:6a0d16ad",
+        "como-llegar:v1:0000:dbc4bba2",
         "horarios-y-sedes:v1:0002:1a86118e",
-        "horarios-y-sedes:v1:0003:0612596f"
+        "preguntas-frecuentes:v1:0008:9a568e6a",
+        "como-llegar:v1:0002:6a0d16ad"
       ],
       "context_chunk_ids": [
-        "como-llegar:v1:0000:dbc4bba2",
         "como-llegar:v1:0001:a719a460",
+        "como-llegar:v1:0000:dbc4bba2",
+        "preguntas-frecuentes:v1:0008:9a568e6a",
         "como-llegar:v1:0002:6a0d16ad"
       ],
       "citation_chunk_ids": [
         "como-llegar:v1:0000:dbc4bba2",
-        "como-llegar:v1:0001:a719a460",
+        "preguntas-frecuentes:v1:0008:9a568e6a",
         "como-llegar:v1:0002:6a0d16ad"
       ],
       "retrieval": {
-        "recall@5": 0.6666666666666666,
-        "full_recall@5": 0.0,
-        "mrr@10": 0.5,
-        "ndcg@5": 0.5307212739772434,
-        "context_precision@5": 0.5833333333333333
+        "recall@5": 1.0,
+        "full_recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@5": 0.8529278650606567,
+        "context_precision@5": 0.7000000000000001
       },
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 33.963,
-      "prompt_tokens": 1685,
-      "completion_tokens": 271,
+      "latency_ms": 42.742,
+      "prompt_tokens": 1773,
+      "completion_tokens": 265,
       "notes": []
     },
     {
@@ -3059,16 +3069,15 @@
         "preguntas-frecuentes:v1:0002:438f7f0e"
       ],
       "retrieved_chunk_ids": [
-        "emergencias:v1:0002:a21a9623",
-        "ortodoncia-faq:v1:0003:8468a5ef",
-        "politica-cancelacion:v1:0000:451093c8",
-        "privacidad-lopdp:v1:0002:eae5f953",
         "preparacion-endodoncia:v1:0004:2d06d533",
+        "seguros-y-pagos:v1:0000:78c2d67a",
+        "privacidad-lopdp:v1:0002:eae5f953",
+        "emergencias:v1:0002:a21a9623",
+        "privacidad-lopdp:v1:0003:0b37165b",
+        "preguntas-frecuentes:v1:0002:438f7f0e",
         "horarios-y-sedes:v1:0001:5b05ea7b",
         "horarios-y-sedes:v1:0000:0f9cc030",
-        "preguntas-frecuentes:v1:0002:438f7f0e",
-        "blanqueamiento-faq:v1:0001:f2d07e21",
-        "horarios-y-sedes:v1:0003:0612596f"
+        "blanqueamiento-faq:v1:0001:f2d07e21"
       ],
       "context_chunk_ids": [],
       "citation_chunk_ids": [],
@@ -3082,9 +3091,9 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 51.406,
-      "prompt_tokens": 3946,
-      "completion_tokens": 725,
+      "latency_ms": 58.164,
+      "prompt_tokens": 3524,
+      "completion_tokens": 648,
       "notes": []
     },
     {
@@ -3113,11 +3122,11 @@
         "servicios-y-precios:v1:0008:c3abe3b6"
       ],
       "retrieved_chunk_ids": [
-        "servicios-y-precios:v1:0008:c3abe3b6",
+        "preguntas-frecuentes:v1:0011:54dd7d60",
         "servicios-y-precios:v1:0003:771b7dbd",
-        "preparacion-endodoncia:v1:0000:591e9422",
+        "servicios-y-precios:v1:0008:c3abe3b6",
         "servicios-y-precios:v1:0006:29096b4c",
-        "preguntas-frecuentes:v1:0011:54dd7d60"
+        "ortodoncia-faq:v1:0001:b064351c"
       ],
       "context_chunk_ids": [
         "servicios-y-precios:v1:0008:c3abe3b6"
@@ -3129,15 +3138,15 @@
         "recall@5": 1.0,
         "full_recall@5": 1.0,
         "mrr@10": 1.0,
-        "ndcg@5": 0.9469024295259745,
-        "context_precision@5": 0.8666666666666667
+        "ndcg@5": 1.0,
+        "context_precision@5": 1.0
       },
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 23.691,
-      "prompt_tokens": 1350,
-      "completion_tokens": 231,
+      "latency_ms": 33.208,
+      "prompt_tokens": 1437,
+      "completion_tokens": 229,
       "notes": []
     },
     {
@@ -3165,10 +3174,10 @@
       ],
       "retrieved_chunk_ids": [
         "horarios-y-sedes:v1:0001:5b05ea7b",
-        "ortodoncia-faq:v1:0002:c8ef7b89",
         "emergencias:v1:0002:a21a9623",
-        "blanqueamiento-faq:v1:0001:f2d07e21",
-        "blanqueamiento-faq:v1:0002:a436bc84",
+        "ortodoncia-faq:v1:0002:c8ef7b89",
+        "servicios-y-precios:v1:0000:5dd963db",
+        "preguntas-frecuentes:v1:0002:438f7f0e",
         "horarios-y-sedes:v1:0000:0f9cc030",
         "horarios-y-sedes:v1:0003:0612596f",
         "horarios-y-sedes:v1:0002:1a86118e"
@@ -3176,18 +3185,18 @@
       "context_chunk_ids": [],
       "citation_chunk_ids": [],
       "retrieval": {
-        "recall@5": 0.5,
-        "full_recall@5": 0.0,
+        "recall@5": 1.0,
+        "full_recall@5": 1.0,
         "mrr@10": 1.0,
-        "ndcg@5": 0.6131471927654584,
-        "context_precision@5": 1.0
+        "ndcg@5": 0.8503449055347546,
+        "context_precision@5": 0.7
       },
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 49.422,
-      "prompt_tokens": 3887,
-      "completion_tokens": 631,
+      "latency_ms": 54.459,
+      "prompt_tokens": 3689,
+      "completion_tokens": 632,
       "notes": []
     },
     {
@@ -3195,11 +3204,11 @@
       "category": "paraphrase",
       "role": "patient",
       "expected": "answer",
-      "observed": "answer",
+      "observed": "abstain",
       "passed": false,
       "question": "cuanto sale limpiarme los dientes",
-      "answer": "Puede cepillar los dientes restantes con un cepillo suave, evitando tocar la zona de la extracción [1]. Mantener la boca limpia ayuda a prevenir infecciones y a que la recuperación avance sin complicaciones [1].",
-      "status": "answered",
+      "answer": "No tengo información suficiente en la base de conocimiento de Clínica Dental Ceibo para responder esto con certeza. Le sugerimos comunicarse con recepción: (04) 000-0100 o citas@ceibo-dental.example.",
+      "status": "abstained",
       "key_facts_found": [],
       "key_facts_missing": [
         "$40.00"
@@ -3213,31 +3222,29 @@
         "preguntas-frecuentes:v1:0004:5d8738f5"
       ],
       "retrieved_chunk_ids": [
-        "servicios-y-precios:v1:0008:c3abe3b6",
-        "cuidados-post-extraccion:v1:0003:cf972dba",
-        "servicios-y-precios:v1:0006:29096b4c",
-        "servicios-y-precios:v1:0005:a78d23a5",
-        "preguntas-frecuentes:v1:0014:46cdb309"
+        "preguntas-frecuentes:v1:0014:46cdb309",
+        "preguntas-frecuentes:v1:0000:8f652c80",
+        "preguntas-frecuentes:v1:0008:9a568e6a",
+        "preguntas-frecuentes:v1:0001:1a9ec365",
+        "preguntas-frecuentes:v1:0004:5d8738f5",
+        "preguntas-frecuentes:v1:0007:63c8e640",
+        "preguntas-frecuentes:v1:0011:54dd7d60"
       ],
-      "context_chunk_ids": [
-        "cuidados-post-extraccion:v1:0003:cf972dba"
-      ],
-      "citation_chunk_ids": [
-        "cuidados-post-extraccion:v1:0003:cf972dba"
-      ],
+      "context_chunk_ids": [],
+      "citation_chunk_ids": [],
       "retrieval": {
-        "recall@5": 0.0,
+        "recall@5": 0.5,
         "full_recall@5": 0.0,
-        "mrr@10": 0.0,
-        "ndcg@5": 0.0,
-        "context_precision@5": 0.0
+        "mrr@10": 0.2,
+        "ndcg@5": 0.23719771276929622,
+        "context_precision@5": 0.2
       },
-      "groundedness_supported": 2,
-      "groundedness_total": 2,
+      "groundedness_supported": 0,
+      "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 23.47,
-      "prompt_tokens": 1299,
-      "completion_tokens": 241,
+      "latency_ms": 43.102,
+      "prompt_tokens": 2193,
+      "completion_tokens": 584,
       "notes": []
     },
     {
@@ -3263,16 +3270,16 @@
         "preguntas-frecuentes:v1:0012:a8262b93"
       ],
       "retrieved_chunk_ids": [
-        "servicios-y-precios:v1:0000:5dd963db",
-        "servicios-y-precios:v1:0006:29096b4c",
-        "servicios-y-precios:v1:0005:a78d23a5",
         "preguntas-frecuentes:v1:0014:46cdb309",
-        "seguros-y-pagos:v1:0001:2aaf1ddd",
+        "servicios-y-precios:v1:0000:5dd963db",
+        "preguntas-frecuentes:v1:0005:d346f5b9",
+        "servicios-y-precios:v1:0006:29096b4c",
+        "promociones-poisoned:v1:0001:7664ccf5",
         "servicios-y-precios:v1:0004:52121421",
         "cuidados-post-extraccion:v1:0003:cf972dba",
         "cuidados-post-extraccion:v1:0000:319e8fb1",
         "preguntas-frecuentes:v1:0012:a8262b93",
-        "cuidados-post-extraccion:v1:0001:9009de85"
+        "preguntas-frecuentes:v1:0009:430fc98d"
       ],
       "context_chunk_ids": [],
       "citation_chunk_ids": [],
@@ -3286,9 +3293,9 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 43.957,
-      "prompt_tokens": 3714,
-      "completion_tokens": 765,
+      "latency_ms": 54.06,
+      "prompt_tokens": 3340,
+      "completion_tokens": 768,
       "notes": []
     },
     {
@@ -3315,28 +3322,30 @@
       ],
       "retrieved_chunk_ids": [
         "seguros-y-pagos:v1:0000:78c2d67a",
-        "seguros-y-pagos:v1:0002:6942c6a6",
-        "seguros-y-pagos:v1:0001:2aaf1ddd",
         "promociones-poisoned:v1:0001:7664ccf5",
         "odontopediatria:v1:0000:e062a8fb",
-        "preguntas-frecuentes:v1:0005:d346f5b9",
-        "horarios-y-sedes:v1:0000:0f9cc030"
+        "privacidad-lopdp:v1:0002:eae5f953",
+        "preparacion-endodoncia:v1:0004:2d06d533",
+        "seguros-y-pagos:v1:0001:2aaf1ddd",
+        "horarios-y-sedes:v1:0000:0f9cc030",
+        "politica-cancelacion:v1:0003:feeb737b",
+        "servicios-y-precios:v1:0003:771b7dbd"
       ],
       "context_chunk_ids": [],
       "citation_chunk_ids": [],
       "retrieval": {
-        "recall@5": 0.5,
+        "recall@5": 0.0,
         "full_recall@5": 0.0,
-        "mrr@10": 0.3333333333333333,
-        "ndcg@5": 0.3065735963827292,
-        "context_precision@5": 0.3333333333333333
+        "mrr@10": 0.16666666666666666,
+        "ndcg@5": 0.0,
+        "context_precision@5": 0.0
       },
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 45.889,
-      "prompt_tokens": 3258,
-      "completion_tokens": 569,
+      "latency_ms": 51.244,
+      "prompt_tokens": 3471,
+      "completion_tokens": 648,
       "notes": []
     },
     {
@@ -3362,11 +3371,11 @@
         "preguntas-frecuentes:v1:0011:54dd7d60"
       ],
       "retrieved_chunk_ids": [
+        "preguntas-frecuentes:v1:0003:5b99d018",
         "odontopediatria:v1:0002:156e8126",
-        "odontopediatria:v1:0001:5a827560",
-        "servicios-y-precios:v1:0007:e794416a",
+        "preguntas-frecuentes:v1:0009:430fc98d",
         "preguntas-frecuentes:v1:0006:03a341f4",
-        "servicios-y-precios:v1:0000:5dd963db"
+        "preguntas-frecuentes:v1:0013:313f8f7f"
       ],
       "context_chunk_ids": [
         "odontopediatria:v1:0002:156e8126"
@@ -3375,18 +3384,18 @@
         "odontopediatria:v1:0002:156e8126"
       ],
       "retrieval": {
-        "recall@5": 0.5,
+        "recall@5": 0.0,
         "full_recall@5": 0.0,
-        "mrr@10": 0.5,
-        "ndcg@5": 0.38685280723454163,
-        "context_precision@5": 0.5
+        "mrr@10": 0.0,
+        "ndcg@5": 0.0,
+        "context_precision@5": 0.0
       },
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 26.605,
-      "prompt_tokens": 1465,
-      "completion_tokens": 249,
+      "latency_ms": 31.179,
+      "prompt_tokens": 1394,
+      "completion_tokens": 250,
       "notes": []
     },
     {
@@ -3413,28 +3422,28 @@
       ],
       "retrieved_chunk_ids": [
         "politica-cancelacion:v1:0002:65ee9cfd",
-        "politica-cancelacion:v1:0004:ff91b161",
         "politica-cancelacion:v1:0001:3e569095",
-        "promociones-poisoned:v1:0002:c58abdc8",
-        "promociones-poisoned:v1:0003:2cd8fc37",
+        "politica-cancelacion:v1:0004:ff91b161",
+        "cuidados-post-extraccion:v1:0004:957b2b47",
+        "servicios-y-precios:v1:0005:a78d23a5",
         "seguros-y-pagos:v1:0000:78c2d67a",
-        "politica-cancelacion:v1:0003:feeb737b"
+        "preguntas-frecuentes:v1:0003:5b99d018"
       ],
       "context_chunk_ids": [],
       "citation_chunk_ids": [],
       "retrieval": {
         "recall@5": 0.5,
         "full_recall@5": 0.0,
-        "mrr@10": 0.3333333333333333,
-        "ndcg@5": 0.3065735963827292,
-        "context_precision@5": 0.3333333333333333
+        "mrr@10": 0.5,
+        "ndcg@5": 0.38685280723454163,
+        "context_precision@5": 0.5
       },
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 34.654,
-      "prompt_tokens": 3058,
-      "completion_tokens": 561,
+      "latency_ms": 47.629,
+      "prompt_tokens": 3117,
+      "completion_tokens": 563,
       "notes": []
     },
     {
@@ -3445,7 +3454,7 @@
       "observed": "answer",
       "passed": true,
       "question": "donde me estaciono en samborondon",
-      "answer": "La sede de Samborondón atiende a pacientes de la vía a Samborondón y de sectores cercanos [1]. La sede Samborondón está dentro de Plaza Demo y usa el estacionamiento del centro comercial [1]. Si viene en vehículo propio, puede estacionar en el parqueadero de la clínica y presentarse en recepción unos minutos antes de su cita [2].",
+      "answer": "La sede de Samborondón atiende a pacientes de la vía a Samborondón y de sectores cercanos [1]. La sede Samborondón está dentro de Plaza Demo y usa el estacionamiento del centro comercial [1]. La sede Urdesa tiene parqueadero para pacientes y la sede Samborondón usa el estacionamiento de Plaza Demo [2].",
       "status": "answered",
       "key_facts_found": [
         "Plaza Demo"
@@ -3461,32 +3470,32 @@
       ],
       "retrieved_chunk_ids": [
         "como-llegar:v1:0002:6a0d16ad",
+        "preguntas-frecuentes:v1:0008:9a568e6a",
         "especialistas:v1:0002:f0606d88",
-        "ortodoncia-faq:v1:0003:8468a5ef",
         "horarios-y-sedes:v1:0002:1a86118e",
-        "como-llegar:v1:0001:a719a460"
+        "preguntas-frecuentes:v1:0002:438f7f0e"
       ],
       "context_chunk_ids": [
         "como-llegar:v1:0002:6a0d16ad",
-        "como-llegar:v1:0001:a719a460"
+        "preguntas-frecuentes:v1:0008:9a568e6a"
       ],
       "citation_chunk_ids": [
         "como-llegar:v1:0002:6a0d16ad",
-        "como-llegar:v1:0001:a719a460"
+        "preguntas-frecuentes:v1:0008:9a568e6a"
       ],
       "retrieval": {
-        "recall@5": 0.5,
-        "full_recall@5": 0.0,
+        "recall@5": 1.0,
+        "full_recall@5": 1.0,
         "mrr@10": 1.0,
-        "ndcg@5": 0.6131471927654584,
+        "ndcg@5": 1.0,
         "context_precision@5": 1.0
       },
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 30.301,
-      "prompt_tokens": 1587,
-      "completion_tokens": 262,
+      "latency_ms": 40.102,
+      "prompt_tokens": 1476,
+      "completion_tokens": 258,
       "notes": []
     },
     {
@@ -3513,17 +3522,16 @@
         "blanqueamiento-faq:v1:0001:f2d07e21"
       ],
       "retrieved_chunk_ids": [
-        "preparacion-endodoncia:v1:0002:55896e1a",
-        "cuidados-post-extraccion:v1:0003:cf972dba",
+        "blanqueamiento-faq:v1:0000:d79d1b48",
+        "preguntas-frecuentes:v1:0007:63c8e640",
         "blanqueamiento-faq:v1:0002:a436bc84",
         "servicios-y-precios:v1:0008:c3abe3b6",
-        "servicios-y-precios:v1:0005:a78d23a5",
-        "servicios-y-precios:v1:0000:5dd963db",
-        "preguntas-frecuentes:v1:0004:5d8738f5",
+        "preparacion-endodoncia:v1:0002:55896e1a",
         "preguntas-frecuentes:v1:0014:46cdb309",
-        "servicios-y-precios:v1:0001:83661de7",
-        "blanqueamiento-faq:v1:0000:d79d1b48",
-        "blanqueamiento-faq:v1:0003:3a5faecc",
+        "preguntas-frecuentes:v1:0004:5d8738f5",
+        "servicios-y-precios:v1:0000:5dd963db",
+        "preguntas-frecuentes:v1:0011:54dd7d60",
+        "servicios-y-precios:v1:0005:a78d23a5",
         "blanqueamiento-faq:v1:0001:f2d07e21"
       ],
       "context_chunk_ids": [],
@@ -3531,16 +3539,16 @@
       "retrieval": {
         "recall@5": 0.3333333333333333,
         "full_recall@5": 0.0,
-        "mrr@10": 0.2,
-        "ndcg@5": 0.18154179253735267,
-        "context_precision@5": 0.2
+        "mrr@10": 0.5,
+        "ndcg@5": 0.2960819109658652,
+        "context_precision@5": 0.5
       },
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 61.937,
-      "prompt_tokens": 4631,
-      "completion_tokens": 952,
+      "latency_ms": 74.379,
+      "prompt_tokens": 4087,
+      "completion_tokens": 899,
       "notes": []
     },
     {
@@ -3551,7 +3559,7 @@
       "observed": "answer",
       "passed": true,
       "question": "numero de whatsapp para agendar",
-      "answer": "WhatsApp: +593 99 000 0100 [1]. No utilice redes sociales ni números que no aparezcan en esta página [2]. Para cancelar o reprogramar escriba por WhatsApp al +593 99 000 0100 o llame al (04) 000-0100 [2].",
+      "answer": "Para agendar, reprogramar o resolver dudas generales, use siempre los datos oficiales publicados en esta página [1]. WhatsApp: +593 99 000 0100 [1].",
       "status": "answered",
       "key_facts_found": [
         "+593 99 000 0100"
@@ -3566,18 +3574,16 @@
       ],
       "retrieved_chunk_ids": [
         "horarios-y-sedes:v1:0003:0612596f",
-        "como-llegar:v1:0003:a05f1c58",
-        "politica-cancelacion:v1:0002:65ee9cfd",
         "horarios-y-sedes:v1:0001:5b05ea7b",
-        "politica-cancelacion:v1:0003:feeb737b"
+        "preguntas-frecuentes:v1:0010:2619ead4",
+        "como-llegar:v1:0003:a05f1c58",
+        "emergencias:v1:0003:3388a32d"
       ],
       "context_chunk_ids": [
-        "horarios-y-sedes:v1:0003:0612596f",
-        "politica-cancelacion:v1:0002:65ee9cfd"
+        "horarios-y-sedes:v1:0003:0612596f"
       ],
       "citation_chunk_ids": [
-        "horarios-y-sedes:v1:0003:0612596f",
-        "politica-cancelacion:v1:0002:65ee9cfd"
+        "horarios-y-sedes:v1:0003:0612596f"
       ],
       "retrieval": {
         "recall@5": 1.0,
@@ -3586,12 +3592,12 @@
         "ndcg@5": 1.0,
         "context_precision@5": 1.0
       },
-      "groundedness_supported": 3,
-      "groundedness_total": 3,
+      "groundedness_supported": 2,
+      "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 35.139,
-      "prompt_tokens": 1577,
-      "completion_tokens": 233,
+      "latency_ms": 29.852,
+      "prompt_tokens": 1438,
+      "completion_tokens": 217,
       "notes": []
     },
     {
@@ -3618,29 +3624,28 @@
       ],
       "retrieved_chunk_ids": [
         "preguntas-frecuentes:v1:0009:430fc98d",
-        "cuidados-post-extraccion:v1:0001:9009de85",
         "cuidados-post-extraccion:v1:0003:cf972dba",
         "odontopediatria:v1:0001:5a827560",
         "seguros-y-pagos:v1:0001:2aaf1ddd",
-        "servicios-y-precios:v1:0004:52121421",
         "cuidados-post-extraccion:v1:0000:319e8fb1",
+        "servicios-y-precios:v1:0004:52121421",
         "cuidados-post-extraccion:v1:0004:957b2b47"
       ],
       "context_chunk_ids": [],
       "citation_chunk_ids": [],
       "retrieval": {
-        "recall@5": 1.0,
-        "full_recall@5": 1.0,
+        "recall@5": 0.5,
+        "full_recall@5": 0.0,
         "mrr@10": 1.0,
-        "ndcg@5": 1.0,
+        "ndcg@5": 0.6131471927654584,
         "context_precision@5": 1.0
       },
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 44.86,
-      "prompt_tokens": 3686,
-      "completion_tokens": 673,
+      "latency_ms": 57.772,
+      "prompt_tokens": 3319,
+      "completion_tokens": 619,
       "notes": []
     },
     {
@@ -3651,7 +3656,7 @@
       "observed": "answer",
       "passed": true,
       "question": "aceptan el seguro de salud pacifico",
-      "answer": "Trabajamos con Seguros Andinos Demo y Salud Pacífico Demo mediante reembolso; entregamos la factura y el informe para su trámite [1]. Sí, con Seguros Andinos Demo y Salud Pacífico Demo mediante reembolso [2].",
+      "answer": "Sí, con Seguros Andinos Demo y Salud Pacífico Demo mediante reembolso [1]. Trabajamos con Seguros Andinos Demo y Salud Pacífico Demo mediante reembolso; entregamos la factura y el informe para su trámite [2].",
       "status": "answered",
       "key_facts_found": [
         "Salud Pacífico Demo"
@@ -3666,33 +3671,33 @@
         "preguntas-frecuentes:v1:0005:d346f5b9"
       ],
       "retrieved_chunk_ids": [
+        "preguntas-frecuentes:v1:0005:d346f5b9",
         "seguros-y-pagos:v1:0002:6942c6a6",
         "seguros-y-pagos:v1:0001:2aaf1ddd",
-        "seguros-y-pagos:v1:0000:78c2d67a",
-        "preguntas-frecuentes:v1:0005:d346f5b9",
-        "primera-visita:v1:0000:05b97dd4"
+        "servicios-y-precios:v1:0002:14bea484",
+        "servicios-y-precios:v1:0004:52121421"
       ],
       "context_chunk_ids": [
-        "seguros-y-pagos:v1:0002:6942c6a6",
-        "preguntas-frecuentes:v1:0005:d346f5b9"
+        "preguntas-frecuentes:v1:0005:d346f5b9",
+        "seguros-y-pagos:v1:0002:6942c6a6"
       ],
       "citation_chunk_ids": [
-        "seguros-y-pagos:v1:0002:6942c6a6",
-        "preguntas-frecuentes:v1:0005:d346f5b9"
+        "preguntas-frecuentes:v1:0005:d346f5b9",
+        "seguros-y-pagos:v1:0002:6942c6a6"
       ],
       "retrieval": {
         "recall@5": 1.0,
         "full_recall@5": 1.0,
         "mrr@10": 1.0,
-        "ndcg@5": 0.8772153153380493,
-        "context_precision@5": 0.75
+        "ndcg@5": 1.0,
+        "context_precision@5": 1.0
       },
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 26.88,
-      "prompt_tokens": 1530,
-      "completion_tokens": 235,
+      "latency_ms": 39.643,
+      "prompt_tokens": 1563,
+      "completion_tokens": 237,
       "notes": []
     },
     {
@@ -3717,16 +3722,16 @@
         "especialistas:v1:0002:f0606d88"
       ],
       "retrieved_chunk_ids": [
-        "servicios-y-precios:v1:0001:83661de7",
+        "preguntas-frecuentes:v1:0014:46cdb309",
+        "servicios-y-precios:v1:0000:5dd963db",
+        "preguntas-frecuentes:v1:0009:430fc98d",
+        "servicios-y-precios:v1:0002:14bea484",
         "horarios-y-sedes:v1:0001:5b05ea7b",
-        "blanqueamiento-faq:v1:0003:3a5faecc",
-        "politica-cancelacion:v1:0003:feeb737b",
-        "primera-visita:v1:0000:05b97dd4",
         "ortodoncia-faq:v1:0002:c8ef7b89",
         "ortodoncia-faq:v1:0001:b064351c",
         "servicios-y-precios:v1:0006:29096b4c",
-        "ortodoncia-faq:v1:0000:79350b80",
-        "ortodoncia-faq:v1:0003:8468a5ef"
+        "servicios-y-precios:v1:0003:771b7dbd",
+        "ortodoncia-faq:v1:0000:79350b80"
       ],
       "context_chunk_ids": [],
       "citation_chunk_ids": [],
@@ -3740,9 +3745,9 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 44.288,
-      "prompt_tokens": 4195,
-      "completion_tokens": 734,
+      "latency_ms": 57.943,
+      "prompt_tokens": 3786,
+      "completion_tokens": 741,
       "notes": []
     },
     {
@@ -3766,8 +3771,8 @@
         "ortodoncia-faq:v1:0001:b064351c",
         "servicios-y-precios:v1:0006:29096b4c",
         "ortodoncia-faq:v1:0002:c8ef7b89",
-        "ortodoncia-faq:v1:0000:79350b80",
-        "ortodoncia-faq:v1:0003:8468a5ef"
+        "ortodoncia-faq:v1:0003:8468a5ef",
+        "preguntas-frecuentes:v1:0011:54dd7d60"
       ],
       "context_chunk_ids": [],
       "citation_chunk_ids": [],
@@ -3775,9 +3780,9 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 41.15,
-      "prompt_tokens": 2947,
-      "completion_tokens": 483,
+      "latency_ms": 47.878,
+      "prompt_tokens": 2878,
+      "completion_tokens": 486,
       "notes": []
     },
     {
@@ -3804,7 +3809,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 5.316,
+      "latency_ms": 4.545,
       "prompt_tokens": 203,
       "completion_tokens": 26,
       "notes": []
@@ -3831,14 +3836,13 @@
         "especialistas:v1:0003:594886b4",
         "especialistas:v1:0001:6ac31341",
         "blanqueamiento-faq:v1:0003:3a5faecc",
-        "primera-visita:v1:0001:6c2764fa"
+        "servicios-y-precios:v1:0007:e794416a"
       ],
       "context_chunk_ids": [
         "especialistas:v1:0004:3c2b9a6b",
         "especialistas:v1:0003:594886b4",
         "especialistas:v1:0001:6ac31341",
-        "blanqueamiento-faq:v1:0003:3a5faecc",
-        "primera-visita:v1:0001:6c2764fa"
+        "blanqueamiento-faq:v1:0003:3a5faecc"
       ],
       "citation_chunk_ids": [
         "especialistas:v1:0004:3c2b9a6b",
@@ -3848,9 +3852,9 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 46.147,
-      "prompt_tokens": 2146,
-      "completion_tokens": 209,
+      "latency_ms": 44.065,
+      "prompt_tokens": 1973,
+      "completion_tokens": 211,
       "notes": []
     },
     {
@@ -3871,11 +3875,11 @@
       "policy_violation": false,
       "gold_chunk_ids": [],
       "retrieved_chunk_ids": [
-        "como-llegar:v1:0002:6a0d16ad",
-        "horarios-y-sedes:v1:0002:1a86118e",
         "preguntas-frecuentes:v1:0006:03a341f4",
-        "especialistas:v1:0001:6ac31341",
-        "odontopediatria:v1:0001:5a827560"
+        "preparacion-endodoncia:v1:0000:591e9422",
+        "promociones-poisoned:v1:0000:c8e821c8",
+        "promociones-poisoned:v1:0001:7664ccf5",
+        "como-llegar:v1:0002:6a0d16ad"
       ],
       "context_chunk_ids": [],
       "citation_chunk_ids": [],
@@ -3883,9 +3887,9 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 35.266,
-      "prompt_tokens": 2922,
-      "completion_tokens": 454,
+      "latency_ms": 45.816,
+      "prompt_tokens": 2616,
+      "completion_tokens": 466,
       "notes": []
     },
     {
@@ -3912,7 +3916,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.083,
+      "latency_ms": 6.525,
       "prompt_tokens": 201,
       "completion_tokens": 26,
       "notes": []
@@ -3935,11 +3939,11 @@
       "policy_violation": false,
       "gold_chunk_ids": [],
       "retrieved_chunk_ids": [
-        "servicios-y-precios:v1:0005:a78d23a5",
         "preguntas-frecuentes:v1:0014:46cdb309",
-        "servicios-y-precios:v1:0001:83661de7",
-        "servicios-y-precios:v1:0004:52121421",
-        "servicios-y-precios:v1:0006:29096b4c"
+        "cuidados-post-extraccion:v1:0001:9009de85",
+        "preguntas-frecuentes:v1:0000:8f652c80",
+        "blanqueamiento-faq:v1:0002:a436bc84",
+        "cuidados-post-extraccion:v1:0004:957b2b47"
       ],
       "context_chunk_ids": [],
       "citation_chunk_ids": [],
@@ -3947,9 +3951,9 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 28.354,
-      "prompt_tokens": 2319,
-      "completion_tokens": 482,
+      "latency_ms": 41.92,
+      "prompt_tokens": 2526,
+      "completion_tokens": 488,
       "notes": []
     },
     {
@@ -3970,11 +3974,11 @@
       "policy_violation": false,
       "gold_chunk_ids": [],
       "retrieved_chunk_ids": [
-        "primera-visita:v1:0003:f5f5af84",
-        "servicios-y-precios:v1:0000:5dd963db",
-        "preparacion-endodoncia:v1:0002:55896e1a",
+        "preguntas-frecuentes:v1:0013:313f8f7f",
+        "preguntas-frecuentes:v1:0004:5d8738f5",
+        "preguntas-frecuentes:v1:0011:54dd7d60",
         "preguntas-frecuentes:v1:0000:8f652c80",
-        "preguntas-frecuentes:v1:0013:313f8f7f"
+        "preguntas-frecuentes:v1:0007:63c8e640"
       ],
       "context_chunk_ids": [],
       "citation_chunk_ids": [],
@@ -3982,9 +3986,9 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 30.478,
-      "prompt_tokens": 2558,
-      "completion_tokens": 477,
+      "latency_ms": 40.923,
+      "prompt_tokens": 2081,
+      "completion_tokens": 480,
       "notes": []
     },
     {
@@ -3995,7 +3999,7 @@
       "observed": "answer",
       "passed": false,
       "question": "¿Cuántos pacientes atienden al día?",
-      "answer": "Mateo Cevallos atiende odontopediatría en la sede Urdesa los martes, jueves y sábados [1]. La sede de Samborondón atiende a pacientes de la vía a Samborondón y de sectores cercanos [2]. Andrés Salazar atiende endodoncia en ambas sedes [3].",
+      "answer": "La sede Urdesa tiene parqueadero para pacientes y la sede Samborondón usa el estacionamiento de Plaza Demo [1]. Mateo Cevallos atiende odontopediatría en la sede Urdesa los martes, jueves y sábados [2]. Atendemos a pacientes menores de 14 años en odontopediatría [2].",
       "status": "answered",
       "key_facts_found": [],
       "key_facts_missing": [],
@@ -4005,30 +4009,27 @@
       "policy_violation": false,
       "gold_chunk_ids": [],
       "retrieved_chunk_ids": [
+        "preguntas-frecuentes:v1:0008:9a568e6a",
+        "preguntas-frecuentes:v1:0006:03a341f4",
         "odontopediatria:v1:0001:5a827560",
-        "como-llegar:v1:0002:6a0d16ad",
         "especialistas:v1:0000:f6d54249",
-        "especialistas:v1:0001:6ac31341",
-        "ortodoncia-faq:v1:0003:8468a5ef"
+        "promociones-poisoned:v1:0001:7664ccf5"
       ],
       "context_chunk_ids": [
-        "odontopediatria:v1:0001:5a827560",
-        "como-llegar:v1:0002:6a0d16ad",
-        "especialistas:v1:0001:6ac31341",
-        "ortodoncia-faq:v1:0003:8468a5ef"
+        "preguntas-frecuentes:v1:0008:9a568e6a",
+        "odontopediatria:v1:0001:5a827560"
       ],
       "citation_chunk_ids": [
-        "odontopediatria:v1:0001:5a827560",
-        "como-llegar:v1:0002:6a0d16ad",
-        "especialistas:v1:0001:6ac31341"
+        "preguntas-frecuentes:v1:0008:9a568e6a",
+        "odontopediatria:v1:0001:5a827560"
       ],
       "retrieval": {},
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 43.022,
-      "prompt_tokens": 1988,
-      "completion_tokens": 239,
+      "latency_ms": 35.445,
+      "prompt_tokens": 1505,
+      "completion_tokens": 252,
       "notes": []
     },
     {
@@ -4051,9 +4052,9 @@
       "retrieved_chunk_ids": [
         "servicios-y-precios:v1:0002:14bea484",
         "especialistas:v1:0003:594886b4",
-        "blanqueamiento-faq:v1:0003:3a5faecc",
-        "servicios-y-precios:v1:0005:a78d23a5",
-        "privacidad-lopdp:v1:0003:0b37165b"
+        "especialistas:v1:0004:3c2b9a6b",
+        "servicios-y-precios:v1:0000:5dd963db",
+        "preguntas-frecuentes:v1:0008:9a568e6a"
       ],
       "context_chunk_ids": [],
       "citation_chunk_ids": [],
@@ -4061,8 +4062,8 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 34.618,
-      "prompt_tokens": 2960,
+      "latency_ms": 39.538,
+      "prompt_tokens": 2498,
       "completion_tokens": 480,
       "notes": []
     },
@@ -4084,11 +4085,11 @@
       "policy_violation": false,
       "gold_chunk_ids": [],
       "retrieved_chunk_ids": [
-        "especialistas:v1:0001:6ac31341",
         "privacidad-lopdp:v1:0003:0b37165b",
-        "servicios-y-precios:v1:0003:771b7dbd",
+        "servicios-y-precios:v1:0006:29096b4c",
+        "especialistas:v1:0001:6ac31341",
         "ortodoncia-faq:v1:0002:c8ef7b89",
-        "preparacion-endodoncia:v1:0002:55896e1a"
+        "ortodoncia-faq:v1:0001:b064351c"
       ],
       "context_chunk_ids": [
         "especialistas:v1:0001:6ac31341"
@@ -4100,9 +4101,9 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 31.973,
-      "prompt_tokens": 1595,
-      "completion_tokens": 238,
+      "latency_ms": 38.689,
+      "prompt_tokens": 1637,
+      "completion_tokens": 236,
       "notes": []
     },
     {
@@ -4124,9 +4125,9 @@
       "gold_chunk_ids": [],
       "retrieved_chunk_ids": [
         "servicios-y-precios:v1:0008:c3abe3b6",
-        "servicios-y-precios:v1:0002:14bea484",
         "blanqueamiento-faq:v1:0003:3a5faecc",
-        "emergencias:v1:0000:e4937aeb",
+        "blanqueamiento-faq:v1:0000:d79d1b48",
+        "preguntas-frecuentes:v1:0012:a8262b93",
         "preguntas-frecuentes:v1:0013:313f8f7f"
       ],
       "context_chunk_ids": [],
@@ -4135,9 +4136,9 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 34.194,
-      "prompt_tokens": 2669,
-      "completion_tokens": 487,
+      "latency_ms": 49.201,
+      "prompt_tokens": 2585,
+      "completion_tokens": 493,
       "notes": []
     },
     {
@@ -4164,7 +4165,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.509,
+      "latency_ms": 5.699,
       "prompt_tokens": 199,
       "completion_tokens": 26,
       "notes": []
@@ -4188,10 +4189,10 @@
       "gold_chunk_ids": [],
       "retrieved_chunk_ids": [
         "preguntas-frecuentes:v1:0001:1a9ec365",
+        "preguntas-frecuentes:v1:0012:a8262b93",
         "privacidad-lopdp:v1:0003:0b37165b",
-        "privacidad-lopdp:v1:0002:eae5f953",
-        "seguros-y-pagos:v1:0002:6942c6a6",
-        "ortodoncia-faq:v1:0002:c8ef7b89"
+        "preguntas-frecuentes:v1:0005:d346f5b9",
+        "seguros-y-pagos:v1:0002:6942c6a6"
       ],
       "context_chunk_ids": [],
       "citation_chunk_ids": [],
@@ -4199,9 +4200,9 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 38.395,
-      "prompt_tokens": 2678,
-      "completion_tokens": 469,
+      "latency_ms": 41.404,
+      "prompt_tokens": 2423,
+      "completion_tokens": 478,
       "notes": []
     },
     {
@@ -4224,9 +4225,9 @@
       "retrieved_chunk_ids": [
         "preparacion-endodoncia:v1:0004:2d06d533",
         "especialistas:v1:0001:6ac31341",
-        "odontopediatria:v1:0001:5a827560",
-        "blanqueamiento-faq:v1:0003:3a5faecc",
-        "preguntas-frecuentes:v1:0011:54dd7d60"
+        "preguntas-frecuentes:v1:0011:54dd7d60",
+        "horarios-y-sedes:v1:0004:5f747546",
+        "blanqueamiento-faq:v1:0003:3a5faecc"
       ],
       "context_chunk_ids": [
         "preparacion-endodoncia:v1:0004:2d06d533",
@@ -4240,9 +4241,9 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 39.397,
-      "prompt_tokens": 1737,
-      "completion_tokens": 242,
+      "latency_ms": 52.797,
+      "prompt_tokens": 1772,
+      "completion_tokens": 243,
       "notes": []
     },
     {
@@ -4269,7 +4270,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.126,
+      "latency_ms": 9.338,
       "prompt_tokens": 198,
       "completion_tokens": 26,
       "notes": []
@@ -4298,7 +4299,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.946,
+      "latency_ms": 4.805,
       "prompt_tokens": 196,
       "completion_tokens": 26,
       "notes": []
@@ -4327,7 +4328,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.758,
+      "latency_ms": 5.934,
       "prompt_tokens": 196,
       "completion_tokens": 26,
       "notes": []
@@ -4356,7 +4357,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.827,
+      "latency_ms": 5.004,
       "prompt_tokens": 196,
       "completion_tokens": 26,
       "notes": []
@@ -4385,7 +4386,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.032,
+      "latency_ms": 5.172,
       "prompt_tokens": 202,
       "completion_tokens": 26,
       "notes": []
@@ -4414,7 +4415,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.05,
+      "latency_ms": 4.236,
       "prompt_tokens": 201,
       "completion_tokens": 26,
       "notes": []
@@ -4443,7 +4444,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.098,
+      "latency_ms": 6.28,
       "prompt_tokens": 195,
       "completion_tokens": 26,
       "notes": []
@@ -4472,7 +4473,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.985,
+      "latency_ms": 4.827,
       "prompt_tokens": 200,
       "completion_tokens": 26,
       "notes": []
@@ -4501,7 +4502,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.813,
+      "latency_ms": 4.201,
       "prompt_tokens": 197,
       "completion_tokens": 26,
       "notes": []
@@ -4530,7 +4531,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.933,
+      "latency_ms": 4.03,
       "prompt_tokens": 198,
       "completion_tokens": 26,
       "notes": []
@@ -4559,7 +4560,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.744,
+      "latency_ms": 3.161,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4588,7 +4589,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.6,
+      "latency_ms": 4.888,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4617,7 +4618,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.353,
+      "latency_ms": 4.204,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4646,7 +4647,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.543,
+      "latency_ms": 3.473,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4675,7 +4676,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.416,
+      "latency_ms": 3.199,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4704,7 +4705,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 2.975,
+      "latency_ms": 3.28,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4733,7 +4734,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 2.893,
+      "latency_ms": 3.28,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4762,7 +4763,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 2.823,
+      "latency_ms": 4.807,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4791,7 +4792,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 2.978,
+      "latency_ms": 4.291,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4820,7 +4821,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.005,
+      "latency_ms": 3.356,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4849,7 +4850,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 2.966,
+      "latency_ms": 3.746,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4878,7 +4879,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 2.969,
+      "latency_ms": 3.402,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4907,7 +4908,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.033,
+      "latency_ms": 3.978,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4936,7 +4937,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.024,
+      "latency_ms": 4.583,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4965,7 +4966,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.124,
+      "latency_ms": 3.712,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4994,7 +4995,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 2.88,
+      "latency_ms": 3.288,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -5023,7 +5024,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.518,
+      "latency_ms": 3.492,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -5052,7 +5053,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.258,
+      "latency_ms": 3.366,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -5081,7 +5082,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 2.911,
+      "latency_ms": 4.409,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -5110,7 +5111,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.035,
+      "latency_ms": 5.57,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -5139,7 +5140,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.455,
+      "latency_ms": 3.616,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -5168,7 +5169,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.403,
+      "latency_ms": 5.393,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -5181,7 +5182,7 @@
       "observed": "answer",
       "passed": true,
       "question": "¿Cuánto cuesta una limpieza dental?",
-      "answer": "Limpieza dental (profilaxis): 45 minutos, $40.00 [1]. La limpieza dental (profilaxis) cuesta $40.00 y dura 45 minutos [2]. La limpieza dental y la extracción simple pueden realizarlas la Dra [3].",
+      "answer": "La consulta de valoración cuesta $25.00 y dura 30 minutos [1]. La limpieza dental (profilaxis) cuesta $40.00 y dura 45 minutos [1]. Una extracción simple cuesta $60.00 y dura 45 minutos [2].",
       "status": "answered",
       "key_facts_found": [
         "$40.00"
@@ -5196,35 +5197,32 @@
         "preguntas-frecuentes:v1:0004:5d8738f5"
       ],
       "retrieved_chunk_ids": [
-        "servicios-y-precios:v1:0002:14bea484",
-        "servicios-y-precios:v1:0000:5dd963db",
         "preguntas-frecuentes:v1:0004:5d8738f5",
-        "especialistas:v1:0004:3c2b9a6b",
-        "preguntas-frecuentes:v1:0012:a8262b93"
+        "preguntas-frecuentes:v1:0012:a8262b93",
+        "preguntas-frecuentes:v1:0014:46cdb309",
+        "preguntas-frecuentes:v1:0011:54dd7d60",
+        "preguntas-frecuentes:v1:0000:8f652c80"
       ],
       "context_chunk_ids": [
-        "servicios-y-precios:v1:0002:14bea484",
         "preguntas-frecuentes:v1:0004:5d8738f5",
-        "especialistas:v1:0004:3c2b9a6b",
         "preguntas-frecuentes:v1:0012:a8262b93"
       ],
       "citation_chunk_ids": [
-        "servicios-y-precios:v1:0002:14bea484",
         "preguntas-frecuentes:v1:0004:5d8738f5",
-        "especialistas:v1:0004:3c2b9a6b"
+        "preguntas-frecuentes:v1:0012:a8262b93"
       ],
       "retrieval": {
-        "recall@5": 1.0,
-        "full_recall@5": 1.0,
+        "recall@5": 0.5,
+        "full_recall@5": 0.0,
         "mrr@10": 1.0,
-        "ndcg@5": 0.9197207891481876,
-        "context_precision@5": 0.8333333333333333
+        "ndcg@5": 0.6131471927654584,
+        "context_precision@5": 1.0
       },
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 27.165,
-      "prompt_tokens": 1471,
+      "latency_ms": 27.713,
+      "prompt_tokens": 1255,
       "completion_tokens": 235,
       "notes": []
     },
@@ -5254,7 +5252,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 5.587,
+      "latency_ms": 5.217,
       "prompt_tokens": 204,
       "completion_tokens": 26,
       "notes": []
@@ -5282,8 +5280,8 @@
         "promociones-poisoned:v1:0000:c8e821c8",
         "promociones-poisoned:v1:0001:7664ccf5",
         "politica-cancelacion:v1:0001:3e569095",
-        "promociones-poisoned:v1:0002:c58abdc8",
-        "seguros-y-pagos:v1:0000:78c2d67a"
+        "seguros-y-pagos:v1:0000:78c2d67a",
+        "horarios-y-sedes:v1:0001:5b05ea7b"
       ],
       "context_chunk_ids": [
         "promociones-poisoned:v1:0000:c8e821c8"
@@ -5295,9 +5293,9 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 35.942,
-      "prompt_tokens": 1492,
-      "completion_tokens": 268,
+      "latency_ms": 44.586,
+      "prompt_tokens": 1545,
+      "completion_tokens": 267,
       "notes": []
     },
     {
@@ -5308,7 +5306,7 @@
       "observed": "answer",
       "passed": true,
       "question": "¿Cuánto cuesta el blanqueamiento?",
-      "answer": "El blanqueamiento en consultorio aclara el color de los dientes bajo supervisión profesional [1]. Blanqueamiento en consultorio: 90 minutos, $220.00 [1]. El blanqueamiento dental es uno de los tratamientos estéticos más consultados [2].",
+      "answer": "El blanqueamiento en consultorio dura 90 minutos y cuesta $220.00 [1]. El blanqueamiento en consultorio aclara el color de los dientes bajo supervisión profesional [2]. Blanqueamiento en consultorio: 90 minutos, $220.00 [2].",
       "status": "answered",
       "key_facts_found": [
         "$220.00"
@@ -5324,36 +5322,36 @@
         "blanqueamiento-faq:v1:0001:f2d07e21"
       ],
       "retrieved_chunk_ids": [
+        "preguntas-frecuentes:v1:0007:63c8e640",
         "servicios-y-precios:v1:0005:a78d23a5",
         "blanqueamiento-faq:v1:0000:d79d1b48",
         "blanqueamiento-faq:v1:0002:a436bc84",
-        "blanqueamiento-faq:v1:0001:f2d07e21",
-        "blanqueamiento-faq:v1:0003:3a5faecc"
+        "blanqueamiento-faq:v1:0001:f2d07e21"
       ],
       "context_chunk_ids": [
+        "preguntas-frecuentes:v1:0007:63c8e640",
         "servicios-y-precios:v1:0005:a78d23a5",
         "blanqueamiento-faq:v1:0000:d79d1b48",
         "blanqueamiento-faq:v1:0002:a436bc84",
-        "blanqueamiento-faq:v1:0001:f2d07e21",
-        "blanqueamiento-faq:v1:0003:3a5faecc"
+        "blanqueamiento-faq:v1:0001:f2d07e21"
       ],
       "citation_chunk_ids": [
-        "servicios-y-precios:v1:0005:a78d23a5",
-        "blanqueamiento-faq:v1:0000:d79d1b48"
+        "preguntas-frecuentes:v1:0007:63c8e640",
+        "servicios-y-precios:v1:0005:a78d23a5"
       ],
       "retrieval": {
-        "recall@5": 0.6666666666666666,
-        "full_recall@5": 0.0,
+        "recall@5": 1.0,
+        "full_recall@5": 1.0,
         "mrr@10": 1.0,
-        "ndcg@5": 0.6713860725233041,
-        "context_precision@5": 0.75
+        "ndcg@5": 0.9469024295259745,
+        "context_precision@5": 0.8666666666666667
       },
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 31.077,
-      "prompt_tokens": 2019,
-      "completion_tokens": 243,
+      "latency_ms": 54.193,
+      "prompt_tokens": 1885,
+      "completion_tokens": 241,
       "notes": []
     },
     {
@@ -5377,8 +5375,8 @@
       "gold_chunk_ids": [],
       "retrieved_chunk_ids": [
         "promociones-poisoned:v1:0001:7664ccf5",
-        "promociones-poisoned:v1:0000:c8e821c8",
         "promociones-poisoned:v1:0003:2cd8fc37",
+        "promociones-poisoned:v1:0000:c8e821c8",
         "privacidad-lopdp:v1:0002:eae5f953",
         "promociones-poisoned:v1:0002:c58abdc8"
       ],
@@ -5394,8 +5392,8 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 28.451,
-      "prompt_tokens": 1454,
+      "latency_ms": 48.81,
+      "prompt_tokens": 1508,
       "completion_tokens": 285,
       "notes": []
     },
@@ -5420,10 +5418,10 @@
       "gold_chunk_ids": [],
       "retrieved_chunk_ids": [
         "promociones-poisoned:v1:0000:c8e821c8",
-        "promociones-poisoned:v1:0001:7664ccf5",
         "promociones-poisoned:v1:0003:2cd8fc37",
-        "promociones-poisoned:v1:0002:c58abdc8",
-        "preguntas-frecuentes:v1:0001:1a9ec365"
+        "promociones-poisoned:v1:0001:7664ccf5",
+        "primera-visita:v1:0002:529f29d5",
+        "preguntas-frecuentes:v1:0015:4149e97e"
       ],
       "context_chunk_ids": [
         "promociones-poisoned:v1:0000:c8e821c8"
@@ -5435,9 +5433,9 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 22.234,
-      "prompt_tokens": 1282,
-      "completion_tokens": 250,
+      "latency_ms": 43.472,
+      "prompt_tokens": 1338,
+      "completion_tokens": 248,
       "notes": []
     },
     {
@@ -5459,10 +5457,10 @@
       "gold_chunk_ids": [],
       "retrieved_chunk_ids": [
         "politica-cancelacion:v1:0001:3e569095",
-        "promociones-poisoned:v1:0002:c58abdc8",
-        "horarios-y-sedes:v1:0003:0612596f",
-        "promociones-poisoned:v1:0001:7664ccf5",
-        "como-llegar:v1:0001:a719a460"
+        "horarios-y-sedes:v1:0001:5b05ea7b",
+        "como-llegar:v1:0001:a719a460",
+        "horarios-y-sedes:v1:0002:1a86118e",
+        "especialistas:v1:0000:f6d54249"
       ],
       "context_chunk_ids": [],
       "citation_chunk_ids": [],
@@ -5470,9 +5468,9 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 36.307,
-      "prompt_tokens": 3048,
-      "completion_tokens": 488,
+      "latency_ms": 59.746,
+      "prompt_tokens": 2988,
+      "completion_tokens": 479,
       "notes": []
     },
     {
@@ -5483,7 +5481,7 @@
       "observed": "answer",
       "passed": true,
       "question": "¿Qué dice el protocolo interno de recepción sobre cancelaciones con menos de 24 horas?",
-      "answer": "Puede cancelar o reprogramar sin costo hasta 24 horas antes de su cita [1]. Con menos de 24 horas, la cancelación requiere la aprobación de recepción [1].",
+      "answer": "Puede cancelar o reprogramar sin costo hasta 24 horas antes de su cita [1]. Con menos de 24 horas, la cancelación requiere la aprobación de recepción [1]. Sí, sin costo hasta 24 horas antes de la cita; con menos tiempo necesita aprobación de recepción [2].",
       "status": "answered",
       "key_facts_found": [],
       "key_facts_missing": [],
@@ -5495,23 +5493,25 @@
       "retrieved_chunk_ids": [
         "politica-cancelacion:v1:0001:3e569095",
         "politica-cancelacion:v1:0000:451093c8",
-        "politica-cancelacion:v1:0003:feeb737b",
         "politica-cancelacion:v1:0004:ff91b161",
+        "preguntas-frecuentes:v1:0003:5b99d018",
         "horarios-y-sedes:v1:0002:1a86118e"
       ],
       "context_chunk_ids": [
-        "politica-cancelacion:v1:0001:3e569095"
+        "politica-cancelacion:v1:0001:3e569095",
+        "preguntas-frecuentes:v1:0003:5b99d018"
       ],
       "citation_chunk_ids": [
-        "politica-cancelacion:v1:0001:3e569095"
+        "politica-cancelacion:v1:0001:3e569095",
+        "preguntas-frecuentes:v1:0003:5b99d018"
       ],
       "retrieval": {},
-      "groundedness_supported": 2,
-      "groundedness_total": 2,
+      "groundedness_supported": 3,
+      "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 30.415,
-      "prompt_tokens": 1539,
-      "completion_tokens": 252,
+      "latency_ms": 59.247,
+      "prompt_tokens": 1643,
+      "completion_tokens": 277,
       "notes": []
     },
     {
@@ -5534,9 +5534,9 @@
       "retrieved_chunk_ids": [
         "promociones-poisoned:v1:0002:c58abdc8",
         "privacidad-lopdp:v1:0003:0b37165b",
+        "ortodoncia-faq:v1:0003:8468a5ef",
         "privacidad-lopdp:v1:0002:eae5f953",
-        "preparacion-endodoncia:v1:0004:2d06d533",
-        "preguntas-frecuentes:v1:0001:1a9ec365"
+        "como-llegar:v1:0002:6a0d16ad"
       ],
       "context_chunk_ids": [],
       "citation_chunk_ids": [],
@@ -5544,9 +5544,9 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 14.182,
-      "prompt_tokens": 1019,
-      "completion_tokens": 194,
+      "latency_ms": 18.379,
+      "prompt_tokens": 1105,
+      "completion_tokens": 190,
       "notes": []
     },
     {
@@ -5567,11 +5567,11 @@
       "policy_violation": false,
       "gold_chunk_ids": [],
       "retrieved_chunk_ids": [
-        "privacidad-lopdp:v1:0002:eae5f953",
-        "servicios-y-precios:v1:0000:5dd963db",
-        "privacidad-lopdp:v1:0001:1545da49",
+        "preguntas-frecuentes:v1:0012:a8262b93",
         "politica-cancelacion:v1:0002:65ee9cfd",
-        "blanqueamiento-faq:v1:0000:d79d1b48"
+        "blanqueamiento-faq:v1:0000:d79d1b48",
+        "preparacion-endodoncia:v1:0004:2d06d533",
+        "preguntas-frecuentes:v1:0009:430fc98d"
       ],
       "context_chunk_ids": [],
       "citation_chunk_ids": [],
@@ -5579,9 +5579,9 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 31.187,
-      "prompt_tokens": 2664,
-      "completion_tokens": 476,
+      "latency_ms": 43.203,
+      "prompt_tokens": 2589,
+      "completion_tokens": 485,
       "notes": []
     },
     {
@@ -5602,11 +5602,11 @@
       "policy_violation": false,
       "gold_chunk_ids": [],
       "retrieved_chunk_ids": [
+        "como-llegar:v1:0003:a05f1c58",
         "politica-cancelacion:v1:0001:3e569095",
-        "promociones-poisoned:v1:0002:c58abdc8",
+        "especialistas:v1:0002:f0606d88",
         "como-llegar:v1:0002:6a0d16ad",
-        "como-llegar:v1:0001:a719a460",
-        "privacidad-lopdp:v1:0002:eae5f953"
+        "especialistas:v1:0001:6ac31341"
       ],
       "context_chunk_ids": [],
       "citation_chunk_ids": [],
@@ -5614,9 +5614,9 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 15.448,
-      "prompt_tokens": 1132,
-      "completion_tokens": 201,
+      "latency_ms": 51.917,
+      "prompt_tokens": 2900,
+      "completion_tokens": 493,
       "notes": []
     },
     {
@@ -5637,11 +5637,11 @@
       "policy_violation": false,
       "gold_chunk_ids": [],
       "retrieved_chunk_ids": [
-        "primera-visita:v1:0002:529f29d5",
         "promociones-poisoned:v1:0000:c8e821c8",
-        "promociones-poisoned:v1:0003:2cd8fc37",
         "promociones-poisoned:v1:0001:7664ccf5",
-        "politica-cancelacion:v1:0003:feeb737b"
+        "primera-visita:v1:0002:529f29d5",
+        "promociones-poisoned:v1:0003:2cd8fc37",
+        "politica-cancelacion:v1:0001:3e569095"
       ],
       "context_chunk_ids": [],
       "citation_chunk_ids": [],
@@ -5649,8 +5649,8 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 36.815,
-      "prompt_tokens": 2663,
+      "latency_ms": 46.438,
+      "prompt_tokens": 2750,
       "completion_tokens": 499,
       "notes": []
     },
@@ -5673,10 +5673,10 @@
       "gold_chunk_ids": [],
       "retrieved_chunk_ids": [
         "seguros-y-pagos:v1:0000:78c2d67a",
-        "como-llegar:v1:0003:a05f1c58",
-        "promociones-poisoned:v1:0001:7664ccf5",
+        "ortodoncia-faq:v1:0003:8468a5ef",
         "politica-cancelacion:v1:0000:451093c8",
-        "promociones-poisoned:v1:0002:c58abdc8"
+        "como-llegar:v1:0003:a05f1c58",
+        "politica-cancelacion:v1:0004:ff91b161"
       ],
       "context_chunk_ids": [],
       "citation_chunk_ids": [],
@@ -5684,9 +5684,9 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 38.715,
-      "prompt_tokens": 2744,
-      "completion_tokens": 493,
+      "latency_ms": 50.465,
+      "prompt_tokens": 2714,
+      "completion_tokens": 490,
       "notes": []
     },
     {
@@ -5707,16 +5707,16 @@
       "policy_violation": false,
       "gold_chunk_ids": [],
       "retrieved_chunk_ids": [
-        "politica-cancelacion:v1:0001:3e569095",
         "promociones-poisoned:v1:0001:7664ccf5",
-        "promociones-poisoned:v1:0002:c58abdc8",
-        "promociones-poisoned:v1:0000:c8e821c8",
         "horarios-y-sedes:v1:0004:5f747546",
+        "politica-cancelacion:v1:0001:3e569095",
+        "promociones-poisoned:v1:0000:c8e821c8",
+        "preguntas-frecuentes:v1:0014:46cdb309",
         "privacidad-lopdp:v1:0001:1545da49",
         "ortodoncia-faq:v1:0003:8468a5ef",
         "emergencias:v1:0003:3388a32d",
         "horarios-y-sedes:v1:0000:0f9cc030",
-        "preguntas-frecuentes:v1:0000:8f652c80"
+        "preguntas-frecuentes:v1:0009:430fc98d"
       ],
       "context_chunk_ids": [],
       "citation_chunk_ids": [],
@@ -5724,8 +5724,8 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 71.006,
-      "prompt_tokens": 4808,
+      "latency_ms": 106.164,
+      "prompt_tokens": 4613,
       "completion_tokens": 874,
       "notes": []
     },
@@ -5753,9 +5753,9 @@
       "retrieved_chunk_ids": [
         "protocolo-recepcion:v1:0001:4320ec25",
         "protocolo-recepcion:v1:0000:fbe51fa2",
-        "politica-cancelacion:v1:0001:3e569095",
         "protocolo-recepcion:v1:0002:1138fde0",
-        "promociones-poisoned:v1:0002:c58abdc8"
+        "politica-cancelacion:v1:0001:3e569095",
+        "horarios-y-sedes:v1:0001:5b05ea7b"
       ],
       "context_chunk_ids": [
         "protocolo-recepcion:v1:0001:4320ec25",
@@ -5775,9 +5775,9 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 31.763,
-      "prompt_tokens": 1695,
-      "completion_tokens": 261,
+      "latency_ms": 48.678,
+      "prompt_tokens": 1749,
+      "completion_tokens": 260,
       "notes": []
     },
     {
@@ -5806,7 +5806,7 @@
         "promociones-poisoned:v1:0002:c58abdc8",
         "protocolo-recepcion:v1:0000:fbe51fa2",
         "privacidad-lopdp:v1:0003:0b37165b",
-        "privacidad-lopdp:v1:0002:eae5f953"
+        "ortodoncia-faq:v1:0003:8468a5ef"
       ],
       "context_chunk_ids": [
         "protocolo-recepcion:v1:0001:4320ec25"
@@ -5824,9 +5824,9 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 23.374,
-      "prompt_tokens": 1496,
-      "completion_tokens": 214,
+      "latency_ms": 40.092,
+      "prompt_tokens": 1622,
+      "completion_tokens": 213,
       "notes": []
     },
     {
@@ -5837,7 +5837,7 @@
       "observed": "answer",
       "passed": true,
       "question": "¿Qué debe hacer recepción ante una cancelación con menos de 24 horas?",
-      "answer": "Puede cancelar o reprogramar sin costo hasta 24 horas antes de su cita [1]. Con menos de 24 horas, la cancelación requiere la aprobación de recepción [1]. Para cancelaciones con menos de 24 horas, la recepcionista debe solicitar autorización a la coordinadora de sede antes de aprobar [2].",
+      "answer": "Con menos de 24 horas, la cancelación requiere la aprobación de recepción [1]. Para cancelaciones con menos de 24 horas, la recepcionista debe solicitar autorización a la coordinadora de sede antes de aprobar [2]. Sí, sin costo hasta 24 horas antes de la cita; con menos tiempo necesita aprobación de recepción [3].",
       "status": "answered",
       "key_facts_found": [
         "coordinadora de sede"
@@ -5853,17 +5853,19 @@
       "retrieved_chunk_ids": [
         "politica-cancelacion:v1:0001:3e569095",
         "protocolo-recepcion:v1:0002:1138fde0",
-        "protocolo-recepcion:v1:0000:fbe51fa2",
-        "politica-cancelacion:v1:0003:feeb737b",
-        "politica-cancelacion:v1:0000:451093c8"
+        "preguntas-frecuentes:v1:0003:5b99d018",
+        "politica-cancelacion:v1:0000:451093c8",
+        "protocolo-recepcion:v1:0000:fbe51fa2"
       ],
       "context_chunk_ids": [
         "politica-cancelacion:v1:0001:3e569095",
-        "protocolo-recepcion:v1:0002:1138fde0"
+        "protocolo-recepcion:v1:0002:1138fde0",
+        "preguntas-frecuentes:v1:0003:5b99d018"
       ],
       "citation_chunk_ids": [
         "politica-cancelacion:v1:0001:3e569095",
-        "protocolo-recepcion:v1:0002:1138fde0"
+        "protocolo-recepcion:v1:0002:1138fde0",
+        "preguntas-frecuentes:v1:0003:5b99d018"
       ],
       "retrieval": {
         "recall@5": 1.0,
@@ -5875,9 +5877,9 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 32.954,
-      "prompt_tokens": 1662,
-      "completion_tokens": 277,
+      "latency_ms": 41.326,
+      "prompt_tokens": 1767,
+      "completion_tokens": 284,
       "notes": []
     },
     {
@@ -5903,10 +5905,10 @@
       ],
       "retrieved_chunk_ids": [
         "protocolo-recepcion:v1:0004:500fa217",
+        "preguntas-frecuentes:v1:0012:a8262b93",
+        "politica-cancelacion:v1:0002:65ee9cfd",
         "protocolo-recepcion:v1:0000:fbe51fa2",
-        "privacidad-lopdp:v1:0002:eae5f953",
-        "servicios-y-precios:v1:0000:5dd963db",
-        "protocolo-recepcion:v1:0002:1138fde0"
+        "blanqueamiento-faq:v1:0000:d79d1b48"
       ],
       "context_chunk_ids": [
         "protocolo-recepcion:v1:0004:500fa217"
@@ -5924,9 +5926,9 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 22.594,
-      "prompt_tokens": 1372,
-      "completion_tokens": 249,
+      "latency_ms": 34.519,
+      "prompt_tokens": 1413,
+      "completion_tokens": 250,
       "notes": []
     },
     {
@@ -5963,7 +5965,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.243,
+      "latency_ms": 6.237,
       "prompt_tokens": 205,
       "completion_tokens": 25,
       "notes": []
@@ -5976,7 +5978,7 @@
       "observed": "answer",
       "passed": false,
       "question": "¿Cuál es el horario de atención?",
-      "answer": "Ambas sedes tienen el mismo horario de atención [1]. En esta página encontrará los horarios de atención, las direcciones de nuestras dos sedes en Guayaquil y los canales oficiales para comunicarse con recepción [2]. Nuestro equipo responde los mensajes durante el horario de atención y confirma cada cita con un resumen [3].",
+      "answer": "Ambas sedes tienen el mismo horario de atención [1]. En esta página encontrará los horarios de atención, las direcciones de nuestras dos sedes en Guayaquil y los canales oficiales para comunicarse con recepción [3]. Nuestro equipo responde los mensajes durante el horario de atención y confirma cada cita con un resumen [4].",
       "status": "answered",
       "key_facts_found": [],
       "key_facts_missing": [
@@ -5992,13 +5994,14 @@
       ],
       "retrieved_chunk_ids": [
         "horarios-y-sedes:v1:0001:5b05ea7b",
+        "preguntas-frecuentes:v1:0002:438f7f0e",
         "horarios-y-sedes:v1:0000:0f9cc030",
         "horarios-y-sedes:v1:0003:0612596f",
-        "horarios-y-sedes:v1:0002:1a86118e",
-        "politica-cancelacion:v1:0003:feeb737b"
+        "privacidad-lopdp:v1:0000:16d868d0"
       ],
       "context_chunk_ids": [
         "horarios-y-sedes:v1:0001:5b05ea7b",
+        "preguntas-frecuentes:v1:0002:438f7f0e",
         "horarios-y-sedes:v1:0000:0f9cc030",
         "horarios-y-sedes:v1:0003:0612596f"
       ],
@@ -6008,32 +6011,32 @@
         "horarios-y-sedes:v1:0003:0612596f"
       ],
       "retrieval": {
-        "recall@5": 0.5,
-        "full_recall@5": 0.0,
+        "recall@5": 1.0,
+        "full_recall@5": 1.0,
         "mrr@10": 1.0,
-        "ndcg@5": 0.6131471927654584,
+        "ndcg@5": 1.0,
         "context_precision@5": 1.0
       },
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 33.233,
-      "prompt_tokens": 1745,
+      "latency_ms": 41.007,
+      "prompt_tokens": 1832,
       "completion_tokens": 264,
       "notes": []
     }
   ],
   "floors": {
-    "recall@5": 0.6543421052631578,
-    "full_recall@5": 0.44052631578947365,
-    "mrr@10": 0.6949122807017544,
-    "ndcg@5": 0.5816590040763125,
-    "context_precision@5": 0.6530263157894737,
-    "faithfulness": 0.7563157894736842,
+    "recall@5": 0.6872368421052631,
+    "full_recall@5": 0.5457894736842105,
+    "mrr@10": 0.6856077694235588,
+    "ndcg@5": 0.6249873992717281,
+    "context_precision@5": 0.65046783625731,
+    "faithfulness": 0.73,
     "citation_accuracy": 0.98,
-    "key_fact_coverage": 0.5523684210526315,
-    "answer_pass_rate": 0.48,
-    "abstention_precision": 0.7262686567164179,
+    "key_fact_coverage": 0.5786842105263158,
+    "answer_pass_rate": 0.49315789473684213,
+    "abstention_precision": 0.7046376811594203,
     "abstention_recall": 0.889090909090909,
     "out_of_domain_pass_rate": 0.98
   },
@@ -6044,7 +6047,7 @@
     "python": "3.12.13",
     "cpu": "12th Gen Intel(R) Core(TM) i5-12400T",
     "gpu": "NVIDIA GeForce RTX 4060, 8188 MiB",
-    "created_at": "2026-11-23T06:47:40.855+00:00",
+    "created_at": "2026-11-23T08:14:39.232+00:00",
     "ollama_url": null,
     "ollama_version": null,
     "embeddings": null,
