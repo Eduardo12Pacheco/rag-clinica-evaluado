@@ -79,6 +79,7 @@ def list_eval_runs(services: Services, principal: OperatorDep) -> dict[str, Any]
             "profile": row._mapping["profile"],
             "status": row._mapping["status"],
             "progress": row._mapping["progress"],
+            "metrics": (row._mapping["summary"] or {}).get("metrics", {}),
         }
         for row in rows
     ]

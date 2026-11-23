@@ -2,13 +2,22 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { api, setCsrfToken } from "./client";
 import type {
+  AuditFilters,
   CurrentUser,
   DocumentListFilters,
   DocumentSummary,
+  EvalReport,
+  EvalRunListItem,
+  ExperimentListItem,
+  ExperimentResult,
   IngestOutcome,
+  JobStatus,
   LoginResponse,
   ModelStatus,
+  Paginated,
   ReadyResponse,
+  TraceListResponse,
+  TraceRecord,
 } from "./types";
 
 export const queryKeys = {
@@ -21,9 +30,13 @@ export const queryKeys = {
   chunks: (id: string, version?: number) => ["chunks", id, version ?? "current"] as const,
   experiments: ["experiments"] as const,
   experiment: (id: string) => ["experiment", id] as const,
+  experimentPresets: ["experiment-presets"] as const,
   evalRuns: ["eval-runs"] as const,
+  evalRun: (id: string) => ["eval-run", id] as const,
   audit: (filters?: Record<string, unknown>) => ["audit", filters ?? {}] as const,
   traces: ["traces"] as const,
+  trace: (id: string) => ["trace", id] as const,
+  job: (id: string) => ["job", id] as const,
   settings: ["settings"] as const,
 };
 
@@ -163,5 +176,121 @@ export function useDeleteDocument(id: string) {
 export function useIndexEmbed() {
   return useMutation<{ job_id: string }, Error, void>({
     mutationFn: () => api.indexEmbed(),
+  });
+}
+
+
+function anyRunning(items: { status: string }[] | undefined): boolean {
+  return (items ?? []).some((item) => item.status === "running");
+}
+
+export function useExperiments() {
+  return useQuery<Paginated<ExperimentListItem>>({
+    queryKey: queryKeys.experiments,
+    queryFn: () => api.listExperiments(),
+    refetchInterval: (query) =>
+      anyRunning(query.state.data?.items) ? 1_500 : false,
+  });
+}
+
+export function useExperimentPresets() {
+  return useQuery<string[]>({
+    queryKey: queryKeys.experimentPresets,
+    queryFn: async () => (await api.experimentPresets()).items,
+    staleTime: 60_000,
+  });
+}
+
+export function useExperiment(id: string, enabled = true) {
+  return useQuery<ExperimentResult>({
+    queryKey: queryKeys.experiment(id),
+    queryFn: () => api.getExperiment(id),
+    enabled: enabled && id !== "",
+    retry: false,
+    refetchInterval: (query) => (query.state.error ? 1_500 : false),
+  });
+}
+
+export function useStartExperiment() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { preset?: string; spec_yaml?: string; fake: boolean }) =>
+      api.startExperiment(body),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: queryKeys.experiments });
+    },
+  });
+}
+
+export function useEvalRuns() {
+  return useQuery<Paginated<EvalRunListItem>>({
+    queryKey: queryKeys.evalRuns,
+    queryFn: () => api.listEvalRuns(),
+    refetchInterval: (query) => (anyRunning(query.state.data?.items) ? 1_500 : false),
+  });
+}
+
+export function useEvalRun(id: string, enabled = true) {
+  return useQuery<EvalReport>({
+    queryKey: queryKeys.evalRun(id),
+    queryFn: () => api.getEvalRun(id),
+    enabled: enabled && id !== "",
+    retry: false,
+  });
+}
+
+export function useStartEvalRun() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (body: {
+      kind: "quick" | "full";
+      fake: boolean;
+      judge: "deterministic" | "llm";
+      categories: string[];
+    }) => api.startEvalRun(body),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: queryKeys.evalRuns });
+    },
+  });
+}
+
+export function useJob(id: string | null) {
+  return useQuery<JobStatus>({
+    queryKey: queryKeys.job(id ?? ""),
+    queryFn: () => api.getJob(id as string),
+    enabled: id != null,
+    refetchInterval: (query) => (query.state.data?.status === "running" ? 1_000 : false),
+  });
+}
+
+export function useAudit(filters: AuditFilters = {}) {
+  return useQuery({
+    queryKey: queryKeys.audit(filters as Record<string, unknown>),
+    queryFn: () => api.listAudit(filters),
+  });
+}
+
+export function useVerifyAudit() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () => api.verifyAudit(),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["audit"] });
+    },
+  });
+}
+
+export function useTraces() {
+  return useQuery<TraceListResponse>({
+    queryKey: queryKeys.traces,
+    queryFn: () => api.listTraces(),
+  });
+}
+
+export function useTrace(id: string) {
+  return useQuery<TraceRecord>({
+    queryKey: queryKeys.trace(id),
+    queryFn: () => api.getTrace(id),
+    enabled: id !== "",
   });
 }

@@ -8,6 +8,9 @@ interface StatusStyle {
 
 const STATUS_STYLES: Record<string, StatusStyle> = {
   active: { tone: "success", labelKey: "badge.status.active" },
+  running: { tone: "warning", labelKey: "badge.status.running" },
+  done: { tone: "success", labelKey: "badge.status.done" },
+  failed: { tone: "danger", labelKey: "badge.status.failed" },
   quarantined: { tone: "warning", labelKey: "badge.status.quarantined" },
   deleted: { tone: "neutral", labelKey: "badge.status.deleted" },
   scheduled: { tone: "info", labelKey: "badge.status.scheduled" },

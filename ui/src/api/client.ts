@@ -1,13 +1,22 @@
 import type {
   Answer,
   ApiErrorBody,
+  AuditFilters,
+  AuditListResponse,
+  ChainStatus,
   ChunkView,
   CurrentUser,
   DocumentDetail,
   DocumentListFilters,
   DocumentSummary,
+  EvalReport,
+  EvalRunListItem,
+  ExperimentListItem,
+  ExperimentPresetList,
+  ExperimentResult,
   HealthResponse,
   IngestOutcome,
+  JobStatus,
   LoginResponse,
   ModelStatus,
   Paginated,
@@ -15,6 +24,8 @@ import type {
   ReadyResponse,
   SearchRequest,
   SearchResponse,
+  TraceListResponse,
+  TraceRecord,
   VersionRow,
 } from "./types";
 import { API_BASE } from "./types";
@@ -193,6 +204,40 @@ export function createApiClient(options: ApiClientOptions = {}) {
       request<void>(`/documents/${encodeURIComponent(id)}`, { method: "DELETE" }),
     indexEmbed: () =>
       request<{ job_id: string }>("/index/embed", { method: "POST" }),
+    listExperiments: () =>
+      request<Paginated<ExperimentListItem>>("/experiments"),
+    experimentPresets: () => request<ExperimentPresetList>("/experiments/presets"),
+    getExperiment: (id: string) =>
+      request<ExperimentResult>(`/experiments/${encodeURIComponent(id)}`),
+    startExperiment: (body: { preset?: string; spec_yaml?: string; fake: boolean }) =>
+      request<{ job_id: string; experiment_id: string }>("/experiments", {
+        method: "POST",
+        body,
+      }),
+    listEvalRuns: () => request<Paginated<EvalRunListItem>>("/eval/runs"),
+    getEvalRun: (id: string) =>
+      request<EvalReport>(`/eval/runs/${encodeURIComponent(id)}`),
+    startEvalRun: (body: {
+      kind: "quick" | "full";
+      fake: boolean;
+      judge: "deterministic" | "llm";
+      categories: string[];
+    }) => request<{ job_id: string; run_id: string }>("/eval/runs", { method: "POST", body }),
+    listAudit: (filters: AuditFilters = {}) =>
+      request<AuditListResponse>(
+        `/audit${buildQueryString({
+          actor: filters.actor,
+          event: filters.event,
+          since: filters.since,
+          until: filters.until,
+          limit: filters.limit,
+          offset: filters.offset,
+        })}`,
+      ),
+    verifyAudit: () => request<ChainStatus>("/audit/verify"),
+    listTraces: () => request<TraceListResponse>("/traces"),
+    getTrace: (id: string) => request<TraceRecord>(`/traces/${encodeURIComponent(id)}`),
+    getJob: (id: string) => request<JobStatus>(`/jobs/${encodeURIComponent(id)}`),
   };
 }
 

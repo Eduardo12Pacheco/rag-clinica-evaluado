@@ -284,3 +284,229 @@ export interface ModelStatus {
   embeddings: { provider: string; model: string; dim: number };
   reranker: { provider: string; downloaded: boolean; bytes: number; variant: string };
 }
+
+export interface MetricSummary {
+  mean: number;
+  ci_low: number;
+  ci_high: number;
+  n: number;
+}
+
+export interface ExperimentBest {
+  reference_k: number;
+  run_id: string;
+  metric: string;
+  value: number;
+}
+
+export interface ExperimentListItem {
+  id: string;
+  ts: string;
+  name: string;
+  status: string;
+  progress: number;
+  summary: { best: ExperimentBest; runs: number } | null;
+}
+
+export interface ExperimentRunCell {
+  id: string;
+  chunking: string;
+  analyzer: string;
+  retrieval: string;
+  rerank: boolean;
+  k: number;
+  questions: number;
+  metrics: Record<string, MetricSummary>;
+  per_category: Record<string, Record<string, MetricSummary>>;
+  latency_ms: LatencySummary;
+}
+
+export interface LatencySummary {
+  p50: number;
+  p95: number;
+}
+
+export interface IndexVariant {
+  chunking: string;
+  analyzer: string;
+  embedder: string;
+  profile: string;
+  n_documents: number;
+  n_chunks: number;
+}
+
+export interface ExperimentResult {
+  schema_version: string;
+  run_id: string;
+  ts: string;
+  profile: "fake" | "real";
+  spec: {
+    name: string;
+    reference_k: number;
+    selection_metric: string;
+    categories: string[];
+    corpus: string[];
+    models: { embeddings: string; reranker: string };
+    grid: {
+      chunking: string[];
+      analyzer: string[];
+      retrieval: string[];
+      rerank: boolean[];
+      k: number[];
+    };
+  };
+  environment: {
+    profile: string;
+    python: string;
+    platform: string;
+    created_at: string;
+    embeddings: string;
+    reranker: string;
+    vector_backend: string;
+  };
+  dataset: { name: string; version: number; sha256: string; n: number };
+  index_variants: IndexVariant[];
+  runs: ExperimentRunCell[];
+  best: ExperimentBest;
+  factor_effects: Record<string, Record<string, number>>;
+}
+
+export interface ExperimentPresetList {
+  items: string[];
+}
+
+export interface EvalRunListItem {
+  id: string;
+  ts: string;
+  kind: "quick" | "full";
+  profile: string;
+  status: string;
+  progress: number;
+  metrics?: Record<string, MetricSummary>;
+}
+
+export interface EvalQuestionResult {
+  id: string;
+  category: string;
+  role: string;
+  expected: string;
+  observed: string;
+  passed: boolean;
+  question: string;
+  answer: string;
+  status: string;
+  key_facts_found: string[];
+  key_facts_missing: string[];
+  must_not_found: string[];
+  leak: boolean;
+  policy_sentence_ok: boolean;
+  policy_violation: boolean;
+  gold_chunk_ids: string[];
+  retrieved_chunk_ids: string[];
+  context_chunk_ids: string[];
+  citation_chunk_ids: string[];
+  retrieval: Record<string, number>;
+  groundedness_supported: number;
+  groundedness_total: number;
+  citation_accuracy: number;
+  latency_ms: number;
+  prompt_tokens: number;
+  completion_tokens: number;
+  notes: string[];
+}
+
+export interface EvalReport {
+  schema_version: string;
+  kind: "quick" | "full";
+  profile: "fake" | "real";
+  run_id: string;
+  ts: string;
+  dataset: { name: string; version: number; sha256: string; n: number };
+  models: Record<string, string>;
+  metrics: Record<string, MetricSummary>;
+  per_category: Record<string, { n: number; passed: number; pass_rate: number }>;
+  confusion: Record<string, Record<string, number>>;
+  latency_ms: LatencySummary;
+  tokens: { prompt: number; completion: number };
+  questions: EvalQuestionResult[];
+  floors: Record<string, number>;
+}
+
+export interface ChainStatus {
+  ok: boolean;
+  events: number;
+  first_bad_seq: number | null;
+}
+
+export interface AuditEvent {
+  seq: number;
+  ts: string;
+  actor: string;
+  event: string;
+  subject: string | null;
+  data: Record<string, unknown>;
+  prev_hash: string;
+  hash: string;
+}
+
+export interface AuditListResponse {
+  items: AuditEvent[];
+  total: number;
+  chain: ChainStatus;
+}
+
+export interface AuditFilters {
+  actor?: string;
+  event?: string;
+  since?: string;
+  until?: string;
+  limit?: number;
+  offset?: number;
+}
+
+export interface TraceNode {
+  node: string;
+  start_ms: number;
+  duration_ms: number;
+  summary: Record<string, unknown>;
+}
+
+export interface TraceRecord {
+  id: string;
+  ts: string;
+  run_id: string;
+  role: Role;
+  channel: string;
+  question_redacted: string;
+  status: string;
+  duration_ms: number;
+  prompt_tokens: number;
+  completion_tokens: number;
+  data: {
+    nodes?: TraceNode[];
+    llm_calls?: {
+      task: string;
+      model: string;
+      prompt_tokens: number;
+      completion_tokens: number;
+      latency_ms: number;
+    }[];
+    retrieval?: { calls?: Record<string, unknown>[] };
+    guard?: GuardOutcome;
+    prompt_version?: string;
+  };
+}
+
+export interface TraceListResponse {
+  items: TraceRecord[];
+  total: number;
+}
+
+export interface JobStatus {
+  id: string;
+  kind: string;
+  status: "running" | "done" | "failed";
+  progress: number;
+  result: Record<string, unknown> | null;
+  error: string | null;
+}

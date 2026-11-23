@@ -7,7 +7,7 @@ import { cn } from "./utils";
 
 export interface Column<T> {
   key: string;
-  header: string;
+  header: ReactNode;
   render: (row: T) => ReactNode;
   align?: "left" | "right";
   className?: string;
@@ -23,6 +23,7 @@ interface TableProps<T> {
   onRetry?: () => void;
   emptyMessage?: string;
   onRowClick?: (row: T) => void;
+  rowClassName?: (row: T) => string | undefined;
   pageSize?: number;
 }
 
@@ -37,6 +38,7 @@ export function Table<T>({
   onRetry,
   emptyMessage,
   onRowClick,
+  rowClassName,
   pageSize = 50,
 }: TableProps<T>) {
   const [page, setPage] = useState(0);
@@ -89,9 +91,11 @@ export function Table<T>({
               : visible.map((row) => (
                   <tr
                     key={getRowKey(row)}
+                    data-state={rowClassName?.(row)}
                     className={cn(
                       "h-11 border-b border-border last:border-b-0",
                       onRowClick && "cursor-pointer hover:bg-surface-2",
+                      rowClassName?.(row),
                     )}
                     onClick={onRowClick ? () => onRowClick(row) : undefined}
                   >
