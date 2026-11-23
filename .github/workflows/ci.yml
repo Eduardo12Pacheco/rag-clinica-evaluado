@@ -63,7 +63,7 @@ jobs:
         run: uv sync --frozen --all-extras --group dev
       - name: Run tests with coverage
         if: matrix.os == 'ubuntu-24.04' && matrix.python == '3.12'
-        run: uv run pytest -m "not e2e and not docker and not model" -q --cov --cov-report=term --cov-fail-under=0
+        run: uv run pytest -m "not e2e and not docker and not model" -q --cov --cov-report=term --cov-fail-under=85
       - name: Run tests
         if: matrix.os != 'ubuntu-24.04' || matrix.python != '3.12'
         run: uv run pytest -m "not e2e and not docker and not model" -q
