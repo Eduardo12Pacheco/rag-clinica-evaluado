@@ -377,7 +377,11 @@ def test_conversation_history_is_redacted_and_reused(tmp_path: Path) -> None:
     turns = harness.conversations.history("conv_1", 5)
     assert len(turns) == 2
     assert "0923456789" not in turns[0].question_redacted
-    assert [request.task for request in chat.requests].count(LlmTask.CLASSIFY) == 2
+    classify_requests = [request for request in chat.requests if request.task is LlmTask.CLASSIFY]
+    assert len(classify_requests) == 2
+    history = classify_requests[1].user_json["history"]
+    assert len(history) == 1
+    assert "0923456789" not in history[0]["question_redacted"]
     assert first.status is AnswerStatus.ANSWERED
 
 
