@@ -53,6 +53,13 @@ class ExperimentEnvironment(DomainModel):
     embeddings: str
     reranker: str
     vector_backend: str
+    os: str | None = None
+    cpu: str | None = None
+    gpu: str | None = None
+    ollama_url: str | None = None
+    ollama_version: str | None = None
+    judge: str | None = None
+    model_digests: dict[str, str] = Field(default_factory=dict)
 
 
 class ExperimentRun(DomainModel):
@@ -67,6 +74,7 @@ class ExperimentRun(DomainModel):
     questions: int
     metrics: dict[str, MetricSummary]
     per_category: dict[str, dict[str, MetricSummary]] = Field(default_factory=dict)
+    split_metrics: dict[str, dict[str, MetricSummary]] = Field(default_factory=dict)
     latency_ms: LatencyResult
 
     def metric(self, name: str) -> MetricSummary:
@@ -133,10 +141,20 @@ def select_best(
     *,
     reference_k: int,
     metric: str = "ndcg",
+    split: str | None = None,
 ) -> BestRun:
     """Return the best reference-k run (nDCG, then MRR, then lower p50)."""
     key = f"{metric}@{reference_k}"
-    candidates = [run for run in runs if run.k == reference_k and key in run.metrics]
+    if split is not None:
+        candidates = [
+            run for run in runs if run.k == reference_k and key in run.split_metrics.get(split, {})
+        ]
+        if not candidates:
+            split = None
+    else:
+        candidates = []
+    if split is None:
+        candidates = [run for run in runs if run.k == reference_k and key in run.metrics]
     if not candidates:
         raise ValueError(f"no run at reference_k={reference_k}")
     winner = min(
@@ -197,11 +215,18 @@ def render_experiment_markdown(
     *,
     section: str = "fake",
     assets_prefix: str = "assets/experiments",
+    real: ExperimentResult | None = None,
+    real_assets_prefix: str = "assets/experiments-real",
 ) -> str:
     """Render the Spanish ``docs/EXPERIMENTS.md`` content (drift-checked)."""
     label = "CI (modelos fake)" if section == "fake" else "Modelos reales"
     best = result.best_run()
-    best_summary = best.metrics[result.best.metric]
+    selection_split = "dev" if section == "real" and "dev" in best.split_metrics else None
+    best_summary = (
+        best.split_metrics["dev"][result.best.metric]
+        if selection_split is not None
+        else best.metrics[result.best.metric]
+    )
     lines = [
         "# Experimentos",
         "",
@@ -217,7 +242,8 @@ def render_experiment_markdown(
         f"n = {result.dataset.n}, sha256 `{result.dataset.sha256}`.",
         f"- Configuración recomendada: **{best.id}**.",
         f"- {result.best.metric} = {result.best.value:.4f} "
-        f"[{best_summary.ci_low:.4f}, {best_summary.ci_high:.4f}].",
+        f"[{best_summary.ci_low:.4f}, {best_summary.ci_high:.4f}]"
+        f"{' (selección en dev)' if selection_split is not None else ''}.",
         f"- Perfil de modelos: **{label}**; recuperación evaluada sin generación.",
         "",
         "## Parámetros",
@@ -289,14 +315,23 @@ def render_experiment_markdown(
             lines.append(f"| {factor} | {level} | {value:.4f} |")
     lines.extend(["", "## Hallazgos", ""])
     lines.extend(f"- {finding}" for finding in findings(result))
+    lines.extend(["", "## Limitaciones", ""])
+    if section == "fake":
+        lines.extend(
+            [
+                "- Solo se evalúa recuperación; la calidad de generación se mide en "
+                "`docs/EVAL.md`.",
+                "- Los modelos fake son heurísticos y están ajustados sobre el mismo "
+                "conjunto: estas cifras miden regresiones del pipeline, no calidad del "
+                "producto.",
+            ]
+        )
+    else:
+        lines.append(
+            "- Solo se evalúa recuperación; la calidad de generación se mide en `docs/EVAL.md`."
+        )
     lines.extend(
         [
-            "",
-            "## Limitaciones",
-            "",
-            "- Solo se evalúa recuperación; la calidad de generación se mide en `docs/EVAL.md`.",
-            "- Los modelos fake son heurísticos y están ajustados sobre el mismo conjunto: "
-            "estas cifras miden regresiones del pipeline, no calidad del producto.",
             f"- El conjunto sintético tiene n = {result.dataset.n} preguntas "
             f"({result.runs[0].questions if result.runs else 0} con evidencia en las "
             "categorías seleccionadas); los intervalos son anchos.",
@@ -307,7 +342,73 @@ def render_experiment_markdown(
             "",
         ]
     )
+    if real is not None:
+        lines.extend(_embedded_real_section(real, real_assets_prefix))
     return "\n".join(lines)
+
+
+def _embedded_real_section(result: ExperimentResult, assets_prefix: str) -> list[str]:
+    """Append the real-model grid measurement below the CI section."""
+    rendered = render_experiment_markdown(result, section="real", assets_prefix=assets_prefix)
+    if "## Resumen" not in rendered:  # pragma: no cover - renderer invariant
+        return []
+    body = ("## Resumen" + rendered.split("## Resumen", 1)[1]).splitlines()
+    while body and (not body[-1].strip() or body[-1].startswith(">")):
+        body.pop()
+    demoted = [f"### {line[3:]}" if line.startswith("## ") else line for line in body]
+    split_lines = _split_selection_table(result)
+    return [
+        "",
+        "## Medición con modelos reales",
+        "",
+        "> Cifras medidas con Ollama (`bge-m3` + `qwen2.5:7b-instruct`) y el reranker ONNX.",
+        "",
+        *demoted,
+        *split_lines,
+        "",
+        "### Limitaciones de la medición real",
+        "",
+        "- La base de conocimiento y el conjunto dorado fueron escritos por el mismo "
+        "agente: el solapamiento léxico es optimista.",
+        "- n = 134 preguntas sintéticas y una sola máquina: los intervalos son amplios.",
+        "- Evaluación solo de recuperación: la generación real se mide en `docs/EVAL.md`.",
+        "",
+        "> Clínica ficticia con datos sintéticos — demostración de portafolio.",
+        "",
+    ]
+
+
+def _split_selection_table(result: ExperimentResult) -> list[str]:
+    """Return the dev-selection / test-confirmation table of a real run."""
+    reference = result.spec.reference_k
+    metric = f"ndcg@{reference}"
+    candidates = [
+        run
+        for run in result.runs
+        if run.k == reference and "dev" in run.split_metrics and metric in run.split_metrics["dev"]
+    ]
+    if not candidates:
+        return []
+    ordered = sorted(
+        candidates, key=lambda run: run.split_metrics["dev"][metric].mean, reverse=True
+    )[:5]
+    lines = [
+        "",
+        "### Selección sobre dev y confirmación en test",
+        "",
+        "La mejor configuración se elige por nDCG en las preguntas impares de "
+        "`single_hop`, `multi_hop` y `paraphrase` (dev) y se confirma en el resto "
+        "(test).",
+        "",
+        "| Configuración | nDCG dev | nDCG test |",
+        "|---|---:|---:|",
+    ]
+    for run in ordered:
+        dev = run.split_metrics["dev"][metric]
+        test = run.split_metrics.get("test", {}).get(metric)
+        test_value = f"{test.mean:.4f} (n={test.n})" if test is not None else "—"
+        lines.append(f"| {run.id} | {dev.mean:.4f} (n={dev.n}) | {test_value} |")
+    return lines
 
 
 def findings(result: ExperimentResult) -> list[str]:

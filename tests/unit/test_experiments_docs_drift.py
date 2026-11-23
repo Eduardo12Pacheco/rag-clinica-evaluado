@@ -18,6 +18,8 @@ ROOT = Path(__file__).resolve().parents[2]
 BASELINE = ROOT / "evals" / "results" / "experiments.fake.json"
 DOCS = ROOT / "docs" / "EXPERIMENTS.md"
 ASSETS = ROOT / "docs" / "assets" / "experiments"
+REAL = ROOT / "evals" / "results" / "experiments.real.json"
+REAL_ASSETS = ROOT / "docs" / "assets" / "experiments-real"
 
 
 def _result() -> ExperimentResult:
@@ -37,10 +39,18 @@ def test_committed_baseline_validates_and_has_72_runs() -> None:
             assert metric.ci_low <= metric.mean <= metric.ci_high
 
 
+def _real() -> ExperimentResult | None:
+    if not REAL.exists():
+        return None
+    return ExperimentResult.model_validate(json.loads(REAL.read_text(encoding="utf-8")))
+
+
 def test_markdown_is_generated_from_the_committed_json() -> None:
     result = _result()
-    expected = render_experiment_markdown(result, section="fake")
+    expected = render_experiment_markdown(result, section="fake", real=_real())
     assert DOCS.read_text(encoding="utf-8") == expected
+    if REAL.exists():
+        assert "## Medición con modelos reales" in expected
 
 
 def test_svg_charts_match_the_committed_assets() -> None:
@@ -50,10 +60,20 @@ def test_svg_charts_match_the_committed_assets() -> None:
     assert "ndcg-by-chunking.svg" in assets
     for name, content in assets.items():
         assert (ASSETS / name).read_text(encoding="utf-8") == content
+    real = _real()
+    if real is not None:
+        for name, content in render_experiment_assets(real).items():
+            assert (REAL_ASSETS / name).read_text(encoding="utf-8") == content
 
 
 def test_writer_check_mode_reports_no_drift() -> None:
     changed, _ = write_experiment_docs(
-        _result(), DOCS, section="fake", assets_dir=ASSETS, check=True
+        _result(),
+        DOCS,
+        section="fake",
+        assets_dir=ASSETS,
+        check=True,
+        real=_real(),
+        real_assets_dir=REAL_ASSETS,
     )
     assert changed is False

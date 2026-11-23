@@ -15,6 +15,7 @@ from rich.table import Table
 import clinic_rag
 from clinic_rag.adapters.cli.commands._shared import current_settings
 from clinic_rag.adapters.evaldata.yaml_repository import YamlDatasetRepository
+from clinic_rag.adapters.observability.environment import collect_environment
 from clinic_rag.adapters.observability.ids import UlidLikeIds
 from clinic_rag.adapters.reporting.experiment import (
     render_experiment_assets,
@@ -39,6 +40,8 @@ SAMPLE_DATA = Path(clinic_rag.__file__).parent / "sample_data"
 DEFAULT_BASELINE = Path("evals/results/experiments.fake.json")
 DEFAULT_DOCS = Path("docs/EXPERIMENTS.md")
 DEFAULT_ASSETS = Path("docs/assets/experiments")
+DEFAULT_REAL = Path("evals/results/experiments.real.json")
+DEFAULT_REAL_ASSETS = Path("docs/assets/experiments-real")
 DEFAULT_PRESET = "default"
 TOP_ROWS = 10
 
@@ -115,6 +118,27 @@ def experiment_run(  # noqa: PLR0913, PLR0917 - CLI surface
             profile="fake" if effective.fake else "real",
             progress_cb=None if json_output else _progress_printer(),
         )
+        info = collect_environment(
+            effective,
+            profile="fake" if effective.fake else "real",
+            judge=effective.judge,
+            reranker=spec.models.reranker,
+        )
+        result = result.model_copy(
+            update={
+                "environment": result.environment.model_copy(
+                    update={
+                        "os": info.os,
+                        "cpu": info.cpu,
+                        "gpu": info.gpu,
+                        "ollama_url": info.ollama_url,
+                        "ollama_version": info.ollama_version,
+                        "judge": info.judge,
+                        "model_digests": info.model_digests,
+                    }
+                )
+            }
+        )
     except ClinicRagError as exc:
         typer.echo(f"error: {exc}", err=True)
         raise typer.Exit(1) from exc
@@ -171,11 +195,24 @@ def experiment_report(  # noqa: PLR0913, PLR0917 - CLI surface
         Path,
         typer.Option("--assets-dir", help="Directory for the SVG charts."),
     ] = DEFAULT_ASSETS,
+    real: Annotated[
+        Path,
+        typer.Option("--real", help="Committed real-model result to embed."),
+    ] = DEFAULT_REAL,
+    real_assets_dir: Annotated[
+        Path,
+        typer.Option("--real-assets-dir", help="Directory for the real-model SVG charts."),
+    ] = DEFAULT_REAL_ASSETS,
 ) -> None:
     """Render or drift-check docs/EXPERIMENTS.md from a committed result."""
     store = FileReportStore()
     try:
         result = ExperimentResult.model_validate(store.read(path))
+        real_result = (
+            ExperimentResult.model_validate(store.read(real))
+            if result.profile == "fake" and real.exists()
+            else None
+        )
     except (ClinicRagError, ValueError) as exc:
         typer.echo(f"error: {exc}", err=True)
         raise typer.Exit(1) from exc
@@ -185,7 +222,13 @@ def experiment_report(  # noqa: PLR0913, PLR0917 - CLI surface
         raise typer.Exit(2)
     if check:
         changed, _ = write_experiment_docs(
-            result, docs, section=label, assets_dir=assets_dir, check=True
+            result,
+            docs,
+            section=label,
+            assets_dir=assets_dir,
+            check=True,
+            real=real_result,
+            real_assets_dir=real_assets_dir,
         )
         if changed:
             typer.echo(
@@ -198,7 +241,14 @@ def experiment_report(  # noqa: PLR0913, PLR0917 - CLI surface
     if write is None:
         typer.echo("error: pass --write PATH or --check", err=True)
         raise typer.Exit(2)
-    write_experiment_docs(result, write, section=label, assets_dir=assets_dir)
+    write_experiment_docs(
+        result,
+        write,
+        section=label,
+        assets_dir=assets_dir,
+        real=real_result,
+        real_assets_dir=real_assets_dir,
+    )
     typer.echo(f"wrote {write} and {len(render_experiment_assets(result))} charts")
     raise typer.Exit(0)
 

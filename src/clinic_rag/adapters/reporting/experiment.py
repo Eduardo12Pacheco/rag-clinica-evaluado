@@ -79,33 +79,50 @@ def _grouped_values(
     return labels, series
 
 
-def write_experiment_docs(
+def write_experiment_docs(  # noqa: PLR0913 - explicit report inputs
     result: ExperimentResult,
     path: Path,
     *,
     section: str = "fake",
     assets_dir: Path | None = None,
     check: bool = False,
+    real: ExperimentResult | None = None,
+    real_assets_dir: Path | None = None,
 ) -> tuple[bool, str]:
     """Write or verify the Markdown report and its SVG charts."""
-    markdown = render_experiment_markdown(result, section=section)
-    assets = render_experiment_assets(result)
+    markdown = render_experiment_markdown(result, section=section, real=real)
+    fake_assets = render_experiment_assets(result)
+    real_assets = render_experiment_assets(real) if real is not None else {}
     if check:
         current = path.read_text(encoding="utf-8") if path.exists() else ""
         changed = current != markdown
-        if assets_dir is not None:
-            for name, content in assets.items():
-                target = assets_dir / name
-                existing = target.read_text(encoding="utf-8") if target.exists() else ""
-                changed = changed or existing != content
+        changed = changed or _assets_drift(assets_dir, fake_assets)
+        changed = changed or _assets_drift(real_assets_dir, real_assets)
         return changed, markdown
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(markdown, encoding="utf-8")
-    if assets_dir is not None:
-        assets_dir.mkdir(parents=True, exist_ok=True)
-        for name, content in assets.items():
-            (assets_dir / name).write_text(content, encoding="utf-8")
+    _write_assets(assets_dir, fake_assets)
+    _write_assets(real_assets_dir, real_assets)
     return True, markdown
+
+
+def _assets_drift(directory: Path | None, assets: dict[str, str]) -> bool:
+    if directory is None:
+        return False
+    for name, content in assets.items():
+        target = directory / name
+        existing = target.read_text(encoding="utf-8") if target.exists() else ""
+        if existing != content:
+            return True
+    return False
+
+
+def _write_assets(directory: Path | None, assets: dict[str, str]) -> None:
+    if directory is None:
+        return
+    directory.mkdir(parents=True, exist_ok=True)
+    for name, content in assets.items():
+        (directory / name).write_text(content, encoding="utf-8")
 
 
 __all__ = ["render_experiment_assets", "write_experiment_docs"]
