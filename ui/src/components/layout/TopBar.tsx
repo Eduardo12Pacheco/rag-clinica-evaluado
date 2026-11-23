@@ -43,7 +43,6 @@ export function TopBar({ theme, onToggleTheme }: TopBarProps) {
 
       <button
         type="button"
-        aria-label={t("search.placeholder")}
         className="ml-auto flex h-9 w-64 max-w-[40vw] items-center gap-2 rounded-[var(--radius-sm)] border border-border bg-surface-2 px-3 text-sm text-subtle hover:border-accent"
         onClick={() => undefined}
       >
@@ -90,7 +89,7 @@ export function TopBar({ theme, onToggleTheme }: TopBarProps) {
           <DropdownMenu.Trigger asChild>
             <button
               type="button"
-              aria-label={t("user.menu")}
+              aria-label={`${session.data?.name ?? t("login.required")} — ${t("user.menu")}`}
               className="inline-flex h-9 items-center gap-2 rounded-[var(--radius-sm)] px-2 text-sm text-fg hover:bg-surface-2"
             >
               <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-accent-soft text-accent">

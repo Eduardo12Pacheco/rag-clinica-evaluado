@@ -46,7 +46,12 @@ export function Table<T>({
 
   return (
     <div className="rounded-[var(--radius-md)] border border-border bg-surface">
-      <div className="max-h-[560px] overflow-auto">
+      <div
+        role="region"
+        aria-label={caption ?? t("common.tableRegion")}
+        tabIndex={0}
+        className="max-h-[560px] overflow-auto"
+      >
         <table className="w-full border-collapse text-left text-sm">
           {caption ? (
             <caption className="sticky top-0 z-10 bg-surface px-4 py-2 text-left text-xs font-medium uppercase tracking-[0.04em] text-muted">
