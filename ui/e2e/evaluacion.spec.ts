@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 import { E2E_PASSWORDS } from "./config";
 import {
@@ -6,7 +6,7 @@ import {
   expectNoSeriousA11y,
   login,
   trackConsoleErrors,
-} from "./helpers";
+} from "./fixtures";
 
 async function openEvaluacion(page: import("@playwright/test").Page): Promise<void> {
   await login(page, "recepcion", E2E_PASSWORDS.recepcion);

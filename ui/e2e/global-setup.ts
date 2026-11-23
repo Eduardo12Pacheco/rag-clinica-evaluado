@@ -39,6 +39,48 @@ async function loginAdmin(): Promise<Session> {
   return { cookie: cookie ?? "", csrf: payload.csrf_token };
 }
 
+async function waitForJob(session: Session, jobId: string, label: string): Promise<void> {
+  const deadline = Date.now() + 120_000;
+  while (Date.now() < deadline) {
+    const job = await fetch(`${E2E_BASE_URL}/api/v1/jobs/${jobId}`, {
+      headers: { Cookie: session.cookie },
+    });
+    if (job.ok) {
+      const status = (await job.json()) as { status: string; error: string | null };
+      if (status.status === "done") {
+        return;
+      }
+      if (status.status === "failed") {
+        throw new Error(`${label} job failed: ${status.error ?? "unknown"}`);
+      }
+    }
+    await new Promise((resolvePromise) => setTimeout(resolvePromise, 250));
+  }
+  throw new Error(`${label} job did not finish within 120 s`);
+}
+
+async function createEvaluationRun(session: Session): Promise<void> {
+  const started = await fetch(`${E2E_BASE_URL}/api/v1/eval/runs`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Cookie: session.cookie,
+      "X-CSRF-Token": session.csrf,
+    },
+    body: JSON.stringify({
+      kind: "quick",
+      fake: true,
+      judge: "deterministic",
+      categories: [],
+    }),
+  });
+  if (!started.ok) {
+    throw new Error(`eval start failed with HTTP ${started.status}`);
+  }
+  const payload = (await started.json()) as { job_id: string };
+  await waitForJob(session, payload.job_id, "eval");
+}
+
 async function createExperimentRun(session: Session): Promise<void> {
   const started = await fetch(`${E2E_BASE_URL}/api/v1/experiments`, {
     method: "POST",
@@ -53,23 +95,7 @@ async function createExperimentRun(session: Session): Promise<void> {
     throw new Error(`experiment start failed with HTTP ${started.status}`);
   }
   const payload = (await started.json()) as { job_id: string };
-  const deadline = Date.now() + 120_000;
-  while (Date.now() < deadline) {
-    const job = await fetch(`${E2E_BASE_URL}/api/v1/jobs/${payload.job_id}`, {
-      headers: { Cookie: session.cookie },
-    });
-    if (job.ok) {
-      const status = (await job.json()) as { status: string; error: string | null };
-      if (status.status === "done") {
-        return;
-      }
-      if (status.status === "failed") {
-        throw new Error(`experiment job failed: ${status.error ?? "unknown"}`);
-      }
-    }
-    await new Promise((resolvePromise) => setTimeout(resolvePromise, 250));
-  }
-  throw new Error("experiment job did not finish within 120 s");
+  await waitForJob(session, payload.job_id, "experiment");
 }
 
 async function waitForReady(timeoutMs = 30_000): Promise<void> {
@@ -102,7 +128,9 @@ export default async function globalSetup(): Promise<() => Promise<void>> {
     },
   );
   await waitForReady();
-  await createExperimentRun(await loginAdmin());
+  const admin = await loginAdmin();
+  await createExperimentRun(admin);
+  await createEvaluationRun(admin);
 
   return async () => {
     server.kill("SIGTERM");

@@ -1,7 +1,7 @@
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 import { E2E_PASSWORDS } from "./config";
 import {
@@ -9,7 +9,7 @@ import {
   expectNoSeriousA11y,
   login,
   trackConsoleErrors,
-} from "./helpers";
+} from "./fixtures";
 
 const REPO_ROOT = resolve(fileURLToPath(new URL(".", import.meta.url)), "..", "..");
 const POISONED_FIXTURE = resolve(

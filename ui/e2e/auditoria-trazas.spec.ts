@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 import { E2E_PASSWORDS } from "./config";
 import {
@@ -6,7 +6,7 @@ import {
   expectNoSeriousA11y,
   login,
   trackConsoleErrors,
-} from "./helpers";
+} from "./fixtures";
 
 const LIMPIEZA = "¿Cuánto cuesta la limpieza dental?";
 
@@ -23,7 +23,9 @@ test.describe("auditoria y trazas", () => {
     await ask(page);
 
     await page.getByRole("link", { name: "Trazas" }).click();
-    await expect(page.getByTestId("trace-list").getByText("¿Cuánto cuesta la limpieza dental?")).toBeVisible();
+    await expect(
+      page.getByTestId("trace-list").getByText("¿Cuánto cuesta la limpieza dental?").first(),
+    ).toBeVisible();
     const detail = page.getByTestId("trace-detail");
     await expect(detail).toBeVisible();
     await expect(detail.getByText("guard_input")).toBeVisible();

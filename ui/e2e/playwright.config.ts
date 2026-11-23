@@ -12,6 +12,7 @@ export default defineConfig({
   expect: { timeout: 10_000 },
   globalSetup: "./global-setup.ts",
   reporter: [["list"]],
+  snapshotPathTemplate: "__screenshots__/{testFilePath}/{arg}{ext}",
   use: {
     baseURL: E2E_BASE_URL,
     trace: "retain-on-failure",
@@ -19,5 +20,32 @@ export default defineConfig({
     ...devices["Desktop Chrome"],
     viewport: { width: 1280, height: 800 },
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: [
+    {
+      name: "readonly",
+      testMatch: [
+        "a11y.spec.ts",
+        "states.spec.ts",
+        "keyboard.spec.ts",
+        "visual.spec.ts",
+        "capture.spec.ts",
+      ],
+    },
+    {
+      name: "behavior",
+      testMatch: [
+        "login.spec.ts",
+        "playground.spec.ts",
+        "experimentos.spec.ts",
+        "evaluacion.spec.ts",
+        "auditoria-trazas.spec.ts",
+      ],
+      dependencies: ["readonly"],
+    },
+    {
+      name: "mutating",
+      testMatch: ["documentos.spec.ts", "ajustes.spec.ts"],
+      dependencies: ["behavior"],
+    },
+  ],
 });

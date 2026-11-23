@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 import { E2E_PASSWORDS } from "./config";
 import {
@@ -6,7 +6,7 @@ import {
   expectNoSeriousA11y,
   login,
   trackConsoleErrors,
-} from "./helpers";
+} from "./fixtures";
 
 const LIMPIEZA = "¿Cuánto cuesta la limpieza dental?";
 const INTERNAL_PHONE = "+593 99 000 0777";
