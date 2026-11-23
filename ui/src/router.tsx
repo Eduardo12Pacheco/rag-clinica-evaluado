@@ -1,13 +1,12 @@
-import { MessageSquare } from "lucide-react";
 import { Link, Navigate, Outlet, Route, Routes, useLocation } from "react-router";
 
 import { useSession } from "./api/hooks";
 import { AppShell } from "./components/layout/AppShell";
 import { buttonVariants } from "./components/ui/Button";
 import { EmptyState } from "./components/ui/EmptyState";
-import { PageHeader } from "./components/ui/PageHeader";
 import { Skeleton } from "./components/ui/Skeleton";
-import { t, type TranslationKey } from "./i18n/es-EC";
+import { t } from "./i18n/es-EC";
+import { AjustesPage } from "./screens/ajustes/AjustesPage";
 import { AuditoriaPage } from "./screens/auditoria/AuditoriaPage";
 import { DocumentosPage } from "./screens/documentos/DocumentosPage";
 import { DocumentViewerPage } from "./screens/documentos/DocumentViewerPage";
@@ -35,16 +34,6 @@ function RequireAuth() {
   return <Outlet />;
 }
 
-function SectionPlaceholder({ titleKey, body }: { titleKey: TranslationKey; body?: string }) {
-  return (
-    <div className="flex min-h-full flex-col">
-      <PageHeader title={t(titleKey)} />
-      <div className="flex flex-1 items-center justify-center">
-        <EmptyState icon={MessageSquare} body={body ?? t("empty.body")} />
-      </div>
-    </div>
-  );
-}
 
 function NotFoundPage() {
   return (
@@ -79,7 +68,7 @@ export function AppRoutes() {
           <Route path="trazas" element={<TrazasPage />} />
           <Route path="trazas/:id" element={<TrazasPage />} />
           <Route path="evaluacion" element={<EvaluacionPage />} />
-          <Route path="ajustes" element={<SectionPlaceholder titleKey="nav.ajustes" />} />
+          <Route path="ajustes" element={<AjustesPage />} />
         </Route>
       </Route>
       <Route path="*" element={<NotFoundPage />} />

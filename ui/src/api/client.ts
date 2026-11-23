@@ -1,5 +1,8 @@
 import type {
   Answer,
+  ApiKeyCreateResponse,
+  ApiKeyRecord,
+  McpSnippet,
   ApiErrorBody,
   AuditFilters,
   AuditListResponse,
@@ -24,6 +27,10 @@ import type {
   ReadyResponse,
   SearchRequest,
   SearchResponse,
+  SecretStatus,
+  SettingsPayload,
+  SettingsUpdate,
+  TestConnectionResponse,
   TraceListResponse,
   TraceRecord,
   VersionRow,
@@ -171,6 +178,35 @@ export function createApiClient(options: ApiClientOptions = {}) {
     search: (body: SearchRequest) =>
       request<SearchResponse>("/search", { method: "POST", body }),
     modelsStatus: () => request<ModelStatus>("/models/status"),
+    getSettings: () => request<SettingsPayload>("/settings"),
+    updateSettings: (body: SettingsUpdate) =>
+      request<SettingsPayload>("/settings", { method: "PUT", body }),
+    saveOpenAiKey: (apiKey: string) =>
+      request<SecretStatus>("/settings/openai-key", {
+        method: "PUT",
+        body: { api_key: apiKey },
+      }),
+    testConnection: (target: "chat" | "embeddings") =>
+      request<TestConnectionResponse>("/settings/test-connection", {
+        method: "POST",
+        body: { target },
+      }),
+    listApiKeys: () =>
+      request<Paginated<ApiKeyRecord>>("/api-keys"),
+    createApiKey: (body: { name: string; role: "patient" | "operator" }) =>
+      request<ApiKeyCreateResponse>("/api-keys", { method: "POST", body }),
+    revokeApiKey: (id: string) =>
+      request<void>(`/api-keys/${encodeURIComponent(id)}`, { method: "DELETE" }),
+    pullReranker: () =>
+      request<{ job_id: string }>("/models/reranker/pull", { method: "POST" }),
+    mcpSnippet: (params: { client: string; transport: "stdio" | "http"; role: "patient" | "operator" }) =>
+      request<McpSnippet>(
+        `/mcp/snippets${buildQueryString({
+          client: params.client,
+          transport: params.transport,
+          role: params.role,
+        })}`,
+      ),
     listDocuments: (filters: DocumentListFilters = {}) =>
       request<Paginated<DocumentSummary>>(
         `/documents${buildQueryString({

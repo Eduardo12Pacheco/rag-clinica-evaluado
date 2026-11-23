@@ -8,12 +8,19 @@ import type {
   DocumentSummary,
   EvalReport,
   EvalRunListItem,
+  HealthResponse,
   ExperimentListItem,
   ExperimentResult,
   IngestOutcome,
   JobStatus,
   LoginResponse,
+  ApiKeyCreateResponse,
+  ApiKeyRecord,
+  McpSnippet,
   ModelStatus,
+  SettingsPayload,
+  SettingsUpdate,
+  TestConnectionResponse,
   Paginated,
   ReadyResponse,
   TraceListResponse,
@@ -21,6 +28,7 @@ import type {
 } from "./types";
 
 export const queryKeys = {
+  health: ["health"] as const,
   me: ["me"] as const,
   ready: ["ready"] as const,
   models: ["models"] as const,
@@ -38,6 +46,9 @@ export const queryKeys = {
   trace: (id: string) => ["trace", id] as const,
   job: (id: string) => ["job", id] as const,
   settings: ["settings"] as const,
+  apiKeys: ["api-keys"] as const,
+  mcpSnippet: (client: string, transport: string, role: string) =>
+    ["mcp-snippet", client, transport, role] as const,
 };
 
 export function useSession() {
@@ -55,6 +66,14 @@ export function useSession() {
     },
     staleTime: 60_000,
     retry: false,
+  });
+}
+
+export function useHealth() {
+  return useQuery<HealthResponse>({
+    queryKey: queryKeys.health,
+    queryFn: () => api.health(),
+    staleTime: 60_000,
   });
 }
 
@@ -292,5 +311,91 @@ export function useTrace(id: string) {
     queryKey: queryKeys.trace(id),
     queryFn: () => api.getTrace(id),
     enabled: id !== "",
+  });
+}
+
+
+export function useSettings() {
+  return useQuery<SettingsPayload>({
+    queryKey: queryKeys.settings,
+    queryFn: () => api.getSettings(),
+  });
+}
+
+export function useUpdateSettings() {
+  const queryClient = useQueryClient();
+  return useMutation<SettingsPayload, Error, SettingsUpdate>({
+    mutationFn: (body) => api.updateSettings(body),
+    onSuccess: (payload) => {
+      queryClient.setQueryData(queryKeys.settings, payload);
+      void queryClient.invalidateQueries({ queryKey: queryKeys.ready });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.models });
+    },
+  });
+}
+
+export function useSaveOpenAiKey() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (apiKey: string) => api.saveOpenAiKey(apiKey),
+    onSuccess: (status) => {
+      queryClient.setQueryData<SettingsPayload>(queryKeys.settings, (current) =>
+        current == null
+          ? current
+          : { ...current, values: { ...current.values, openai_key: status } },
+      );
+      void queryClient.invalidateQueries({ queryKey: queryKeys.settings });
+    },
+  });
+}
+
+export function useTestConnection() {
+  return useMutation<TestConnectionResponse, Error, "chat" | "embeddings">({
+    mutationFn: (target) => api.testConnection(target),
+  });
+}
+
+export function useApiKeys() {
+  return useQuery<Paginated<ApiKeyRecord>>({
+    queryKey: queryKeys.apiKeys,
+    queryFn: () => api.listApiKeys(),
+  });
+}
+
+export function useCreateApiKey() {
+  const queryClient = useQueryClient();
+  return useMutation<ApiKeyCreateResponse, Error, { name: string; role: "patient" | "operator" }>({
+    mutationFn: (body) => api.createApiKey(body),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: queryKeys.apiKeys });
+    },
+  });
+}
+
+export function useRevokeApiKey() {
+  const queryClient = useQueryClient();
+  return useMutation<void, Error, string>({
+    mutationFn: (id) => api.revokeApiKey(id),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: queryKeys.apiKeys });
+    },
+  });
+}
+
+export function usePullReranker() {
+  return useMutation<{ job_id: string }, Error, void>({
+    mutationFn: () => api.pullReranker(),
+  });
+}
+
+export function useMcpSnippet(
+  client: string,
+  transport: "stdio" | "http",
+  role: "patient" | "operator",
+) {
+  return useQuery<McpSnippet>({
+    queryKey: queryKeys.mcpSnippet(client, transport, role),
+    queryFn: () => api.mcpSnippet({ client, transport, role }),
+    staleTime: 60_000,
   });
 }

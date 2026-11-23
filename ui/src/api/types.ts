@@ -33,6 +33,7 @@ export const API_ENDPOINTS = [
   "/api/v1/index/embed",
   "/api/v1/jobs/{job_id}",
   "/api/v1/jobs/{job_id}/events",
+  "/api/v1/mcp/snippets",
   "/api/v1/models/reranker/pull",
   "/api/v1/models/status",
   "/api/v1/query",
@@ -283,6 +284,85 @@ export interface ModelStatus {
   chat: { provider: string; model: string; ok: boolean };
   embeddings: { provider: string; model: string; dim: number };
   reranker: { provider: string; downloaded: boolean; bytes: number; variant: string };
+}
+
+export interface SecretStatus {
+  configured: boolean;
+  source: "env" | "file" | "none" | string;
+}
+
+export interface SettingsValues {
+  fake: boolean;
+  chat_provider: "ollama" | "openai" | "fake";
+  chat_model: string;
+  embedding_provider: "ollama" | "openai" | "fake";
+  embedding_model: string;
+  ollama_url: string;
+  judge: "off" | "deterministic" | "llm";
+  rerank_provider: "none" | "fake" | "onnx";
+  rerank_top_n: number;
+  chunker: string;
+  analyzer: "fold" | "fold_stem";
+  retrieval_mode: "bm25" | "vector" | "hybrid";
+  k: number;
+  fetch_k: number;
+  rrf_k: number;
+  context_k: number;
+  include_flagged: boolean;
+  home: string | null;
+  openai_key: SecretStatus;
+  [key: string]: unknown;
+}
+
+export interface SettingsPayload {
+  values: SettingsValues;
+  sources: Record<string, string>;
+  overridable: string[];
+}
+
+export interface SettingsUpdate {
+  chat_provider?: string;
+  chat_model?: string;
+  embedding_provider?: string;
+  embedding_model?: string;
+  judge?: string;
+  rerank_provider?: string;
+  rerank_top_n?: number;
+  chunker?: string;
+  analyzer?: string;
+  retrieval_mode?: string;
+  k?: number;
+  context_k?: number;
+  include_flagged?: boolean;
+}
+
+export interface TestConnectionResponse {
+  ok: boolean;
+  detail: string;
+  latency_ms: number;
+}
+
+export interface ApiKeyRecord {
+  id: string;
+  name: string;
+  role: "patient" | "operator";
+  prefix: string;
+  created_at: string;
+  last_used_at: string | null;
+  revoked_at: string | null;
+}
+
+export interface ApiKeyCreateResponse {
+  key: string;
+  api_key: ApiKeyRecord;
+}
+
+export interface McpSnippet {
+  client: string;
+  transport: "stdio" | "http";
+  role: "patient" | "operator";
+  snippet: string;
+  clients: string;
 }
 
 export interface MetricSummary {

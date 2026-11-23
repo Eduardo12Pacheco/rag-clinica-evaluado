@@ -9,8 +9,12 @@ import {
   MOCK_DOCUMENTS,
   MOCK_EVAL_REPORT,
   MOCK_EVAL_RUN,
+  MOCK_API_KEYS,
   MOCK_EXPERIMENT_ITEM,
   MOCK_EXPERIMENT_RESULT,
+  MOCK_MCP_SNIPPET,
+  MOCK_MODEL_STATUS,
+  MOCK_SETTINGS,
   MOCK_TRACES,
   MOCK_VERSION,
   PUBLIC_DOCUMENT,
@@ -40,13 +44,54 @@ export const readyPayload: ReadyResponse = {
 export const handlers = [
   http.get(`${API_BASE}/health`, () => HttpResponse.json({ status: "ok", version: "0.1.0" })),
   http.get(`${API_BASE}/ready`, () => HttpResponse.json(readyPayload)),
-  http.get(`${API_BASE}/models/status`, () =>
-    HttpResponse.json({
-      chat: { provider: "fake", model: "heuristic", ok: true },
-      embeddings: { provider: "fake", model: "hash", dim: 256 },
-      reranker: { provider: "none", downloaded: false, bytes: 0, variant: "int8" },
-    }),
+  http.get(`${API_BASE}/models/status`, () => HttpResponse.json(MOCK_MODEL_STATUS)),
+  http.get(`${API_BASE}/settings`, () => HttpResponse.json(MOCK_SETTINGS)),
+  http.put(`${API_BASE}/settings`, async ({ request }) => {
+    const body = (await request.json()) as Record<string, unknown>;
+    return HttpResponse.json({
+      ...MOCK_SETTINGS,
+      values: { ...MOCK_SETTINGS.values, ...body },
+      sources: { ...MOCK_SETTINGS.sources, ...Object.fromEntries(Object.keys(body).map((key) => [key, "db"])) },
+    });
+  }),
+  http.put(`${API_BASE}/settings/openai-key`, () =>
+    HttpResponse.json({ configured: true, source: "file" }),
   ),
+  http.post(`${API_BASE}/settings/test-connection`, () =>
+    HttpResponse.json({ ok: true, detail: "fake", latency_ms: 0 }),
+  ),
+  http.get(`${API_BASE}/api-keys`, () =>
+    HttpResponse.json({ items: MOCK_API_KEYS, total: MOCK_API_KEYS.length }),
+  ),
+  http.post(`${API_BASE}/api-keys`, async ({ request }) => {
+    const body = (await request.json()) as { name: string; role: "patient" | "operator" };
+    return HttpResponse.json(
+      {
+        key: "ckr_test_secret_value",
+        api_key: {
+          ...MOCK_API_KEYS[0],
+          id: "key-2",
+          name: body.name,
+          role: body.role,
+          prefix: "ckr_test",
+        },
+      },
+      { status: 201 },
+    );
+  }),
+  http.delete(`${API_BASE}/api-keys/:keyId`, () => new HttpResponse(null, { status: 204 })),
+  http.post(`${API_BASE}/models/reranker/pull`, () =>
+    HttpResponse.json({ job_id: "job-reranker" }, { status: 202 }),
+  ),
+  http.get(`${API_BASE}/mcp/snippets`, ({ request }) => {
+    const url = new URL(request.url);
+    return HttpResponse.json({
+      ...MOCK_MCP_SNIPPET,
+      client: url.searchParams.get("client") ?? "claude-desktop",
+      transport: url.searchParams.get("transport") ?? "stdio",
+      role: url.searchParams.get("role") ?? "patient",
+    });
+  }),
   http.get(`${API_BASE}/auth/me`, () => HttpResponse.json(demoUser)),
   http.post(`${API_BASE}/auth/logout`, () => new HttpResponse(null, { status: 204 })),
   http.get(`${API_BASE}/documents`, () =>

@@ -1,5 +1,8 @@
 import type {
   Answer,
+  ApiKeyRecord,
+  McpSnippet,
+  ModelStatus,
   AuditEvent,
   ChunkView,
   DocumentSummary,
@@ -10,6 +13,7 @@ import type {
   ExperimentResult,
   ExperimentRunCell,
   MetricSummary,
+  SettingsPayload,
   RetrievedChunk,
   TraceRecord,
   VersionRow,
@@ -476,3 +480,84 @@ export const MOCK_TRACE: TraceRecord = {
 };
 
 export const MOCK_TRACES: TraceRecord[] = [MOCK_TRACE];
+
+
+export const MOCK_SETTINGS: SettingsPayload = {
+  values: {
+    fake: true,
+    chat_provider: "fake",
+    chat_model: "heuristic",
+    embedding_provider: "fake",
+    embedding_model: "hash",
+    ollama_url: "http://127.0.0.1:11434",
+    judge: "deterministic",
+    rerank_provider: "none",
+    rerank_top_n: 20,
+    chunker: "markdown_600",
+    analyzer: "fold_stem",
+    retrieval_mode: "hybrid",
+    k: 5,
+    fetch_k: 30,
+    rrf_k: 60,
+    context_k: 5,
+    include_flagged: false,
+    home: "/tmp/clinic-rag-demo",
+    openai_key: { configured: false, source: "none" },
+  },
+  sources: {
+    chat_provider: "default",
+    chat_model: "default",
+    embedding_provider: "default",
+    embedding_model: "default",
+    judge: "default",
+    rerank_provider: "default",
+    chunker: "default",
+    analyzer: "default",
+    retrieval_mode: "default",
+    k: "default",
+  },
+  overridable: [
+    "chat_provider",
+    "chat_model",
+    "embedding_provider",
+    "embedding_model",
+    "judge",
+    "rerank_provider",
+    "rerank_top_n",
+    "chunker",
+    "analyzer",
+    "retrieval_mode",
+    "k",
+    "fetch_k",
+    "rrf_k",
+    "context_k",
+    "include_flagged",
+  ],
+};
+
+export const MOCK_MODEL_STATUS: ModelStatus = {
+  chat: { provider: "fake", model: "heuristic", ok: true },
+  embeddings: { provider: "fake", model: "hash", dim: 256 },
+  reranker: { provider: "none", downloaded: false, bytes: 0, variant: "avx2" },
+};
+
+export const MOCK_API_KEYS: ApiKeyRecord[] = [
+  {
+    id: "key-1",
+    name: "Integración demo",
+    role: "operator",
+    prefix: "ckr_demo",
+    created_at: "2026-11-22T12:00:00Z",
+    last_used_at: null,
+    revoked_at: null,
+  },
+];
+
+export const MOCK_MCP_SNIPPET: McpSnippet = {
+  client: "claude-desktop",
+  transport: "stdio",
+  role: "patient",
+  snippet:
+    '{\n  "mcpServers": {\n    "clinica-ceibo": {\n      "command": "clinic-rag",\n      "args": ["mcp", "serve", "--role", "patient"]\n    }\n  }\n}',
+  clients: "claude-desktop,claude-code,cursor,vscode,generic",
+};
