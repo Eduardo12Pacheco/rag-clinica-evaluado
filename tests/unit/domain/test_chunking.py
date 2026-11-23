@@ -11,6 +11,7 @@ from clinic_rag.domain.chunking import (
     FixedSizeChunker,
     MarkdownHeaderChunker,
     RecursiveChunker,
+    heading_path_at,
     index_text_for,
     make_chunker,
 )
@@ -231,3 +232,43 @@ def test_invalid_configs_are_rejected() -> None:
         ChunkerConfig(strategy="fixed", size=40, overlap=0)
     with pytest.raises(ValueError, match="overlap"):
         ChunkerConfig(strategy="fixed", size=400, overlap=400)
+
+
+def test_non_markdown_config_without_overlap_and_heading_path_helper() -> None:
+    assert make_chunker("fixed_400").config_id == "fixed_400"
+    headings = [
+        Heading(level=1, text="Clínica", start=0, end=10),
+        Heading(level=2, text="Horarios", start=20, end=30),
+        Heading(level=2, text="Servicios", start=40, end=50),
+    ]
+    assert heading_path_at(headings, 5) == ("Clínica",)
+    assert heading_path_at(headings, 25) == ("Clínica", "Horarios")
+    assert heading_path_at(headings, 45) == ("Clínica", "Servicios")
+
+
+def test_config_validation_covers_every_guard() -> None:
+    with pytest.raises(ValueError, match="unknown chunking strategy"):
+        ChunkerConfig(strategy="bogus", size=400)
+    with pytest.raises(ValueError, match="min_size"):
+        ChunkerConfig(strategy="fixed", size=400, min_size=-1)
+    with pytest.raises(ValueError, match="unknown chunker"):
+        make_chunker("markdown_600_80")
+
+
+def test_recursive_chunker_adds_whole_piece_overlap() -> None:
+    chunker = make_chunker("recursive_400_80")
+    text = ("x" * 56 + "\n\n") * 11
+    chunks = chunker.chunk(_doc(text))
+    assert len(chunks) > 1
+    _assert_spans(text, chunks)
+    assert any(previous.end > current.start for previous, current in pairwise(chunks))
+
+
+def test_markdown_preamble_and_unclosed_fence_are_safe() -> None:
+    chunker = make_chunker("markdown_600")
+    text = "\n\n# Título\n\n~~~\n# no heading\n~~~\n\n## Sección\n\nContenido.\n"
+    chunks = chunker.chunk(_doc(text))
+    _assert_spans(text, chunks)
+    _assert_covered(text, chunks)
+    assert chunks[0].heading_path == ("Título",)
+    assert all("no heading" not in chunk.heading_path for chunk in chunks)

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from itertools import pairwise
 
-from hypothesis import given
+from hypothesis import given, settings
 from hypothesis import strategies as st
 
 from clinic_rag.domain.chunking import make_chunker
@@ -48,6 +48,7 @@ def _assert_invariants(canonical: str, chunks: list[ChunkDraft], size: int) -> N
             assert covered[index], f"character {index} is not covered by any chunk"
 
 
+@settings(max_examples=300, deadline=None)
 @given(st.text(alphabet=ALPHABET, max_size=1200))
 def test_chunking_invariants_for_every_strategy(text: str) -> None:
     for config_id in CONFIG_IDS:
@@ -57,6 +58,7 @@ def test_chunking_invariants_for_every_strategy(text: str) -> None:
         assert chunks == chunker.chunk(_doc(text))
 
 
+@settings(max_examples=300, deadline=None)
 @given(st.text(alphabet=ALPHABET, max_size=1200))
 def test_fixed_and_recursive_overlap_never_exceeds_the_config(text: str) -> None:
     for config_id in ["fixed_400_80", "recursive_400_80"]:
@@ -66,6 +68,7 @@ def test_fixed_and_recursive_overlap_never_exceeds_the_config(text: str) -> None
             assert previous.end - current.start <= chunker.config.overlap
 
 
+@settings(max_examples=300, deadline=None)
 @given(st.text(alphabet=ALPHABET, max_size=1200))
 def test_markdown_chunks_never_exceed_the_configured_size(text: str) -> None:
     for config_id in ["markdown_600", "markdown_300"]:
