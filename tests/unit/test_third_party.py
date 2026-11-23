@@ -82,4 +82,5 @@ def test_cli_exits_zero() -> None:
 
 @pytest.mark.parametrize("name", ["colorama", "pywin32", "tzdata", "httpx2-jsfetch"])
 def test_platform_specific_licenses_have_a_pinned_fallback(name: str) -> None:
+    assert name in check_third_party.KNOWN_LICENSES
     assert check_third_party.license_for(name) == check_third_party.KNOWN_LICENSES[name]

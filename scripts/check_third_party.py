@@ -104,6 +104,10 @@ def _license_from_classifiers(classifiers: list[str]) -> str | None:
 
 def license_for(name: str) -> str:
     """Return a short license identifier from installed metadata or a pinned fallback."""
+    pinned = KNOWN_LICENSES.get(normalise(name))
+    if pinned is not None:
+        # Platform-only wheels differ between runners; keep CI deterministic.
+        return pinned
     try:
         metadata = importlib.metadata.metadata(name)
     except importlib.metadata.PackageNotFoundError as exc:
