@@ -70,13 +70,14 @@ def render_report_markdown(report: EvalReport) -> str:
     return "\n".join(lines)
 
 
-def render_eval_docs(
+def render_eval_docs(  # noqa: PLR0913 - explicit report inputs
     report: EvalReport,
     calibration: CalibrationResult,
     *,
     real: EvalReport | None = None,
     real_calibration: CalibrationResult | None = None,
     real_ablation: EvalReport | None = None,
+    real_quick: EvalReport | None = None,
 ) -> str:
     """Render the deterministic ``docs/EVAL.md`` (drift-checked)."""
     lines = [
@@ -187,6 +188,7 @@ def render_eval_docs(
                 real,
                 real_calibration or calibration,
                 ablation=real_ablation,
+                quick_baseline=real_quick,
             )
         )
     return "\n".join(lines)
@@ -197,6 +199,7 @@ def _eval_real_section(
     calibration: CalibrationResult,
     *,
     ablation: EvalReport | None = None,
+    quick_baseline: EvalReport | None = None,
 ) -> list[str]:
     """Render the append-only real-model section of ``docs/EVAL.md``."""
     lines = [
@@ -301,7 +304,7 @@ def _eval_real_section(
         ]
     )
     if ablation is not None:
-        lines.extend(_ablation_table(report, ablation))
+        lines.extend(_ablation_table(quick_baseline or report, ablation, quick=quick_baseline))
     lines.extend(
         [
             "",
@@ -340,20 +343,26 @@ def _metric_rows(report: EvalReport) -> list[str]:
     return lines
 
 
-def _ablation_table(full: EvalReport, ablation: EvalReport) -> list[str]:
+def _ablation_table(
+    baseline: EvalReport,
+    ablation: EvalReport,
+    *,
+    quick: EvalReport | None = None,
+) -> list[str]:
+    scope = "Rápida (n = 40)" if quick is not None else "Corrida completa"
     lines = [
         "",
         "### Ablación del pipeline",
         "",
-        "Configuración completa frente a la ablación sin re-recuperación, sin regeneración "
-        "y sin juez (`CLINIC_MAX_RETRIEVAL_ROUNDS=0`, `CLINIC_MAX_GENERATION_ATTEMPTS=1`, "
-        "`CLINIC_JUDGE=off`).",
+        f"{scope}: configuración completa frente a la ablación sin re-recuperación, "
+        "sin regeneración y sin juez (`CLINIC_MAX_RETRIEVAL_ROUNDS=0`, "
+        "`CLINIC_MAX_GENERATION_ATTEMPTS=1`, `CLINIC_JUDGE=off`).",
         "",
         "| Métrica | Completa | Ablación | Δ |",
         "|---|---:|---:|---:|",
     ]
-    for name in sorted(set(full.metrics) & set(ablation.metrics)):
-        left = full.metrics[name]
+    for name in sorted(set(baseline.metrics) & set(ablation.metrics)):
+        left = baseline.metrics[name]
         right = ablation.metrics[name]
         lines.append(
             f"| {METRIC_LABELS.get(name, name)} | {left.mean:.4f} "
@@ -372,6 +381,7 @@ def write_eval_docs(  # noqa: PLR0913 - explicit report inputs
     real: EvalReport | None = None,
     real_calibration: CalibrationResult | None = None,
     real_ablation: EvalReport | None = None,
+    real_quick: EvalReport | None = None,
 ) -> tuple[bool, str]:
     """Write or verify ``docs/EVAL.md``; return ``(changed, content)``."""
     content = render_eval_docs(
@@ -380,6 +390,7 @@ def write_eval_docs(  # noqa: PLR0913 - explicit report inputs
         real=real,
         real_calibration=real_calibration,
         real_ablation=real_ablation,
+        real_quick=real_quick,
     )
     if check:
         current = path.read_text(encoding="utf-8") if path.exists() else ""

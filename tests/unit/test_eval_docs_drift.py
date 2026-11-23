@@ -21,6 +21,7 @@ CALIBRATION = ROOT / "evals" / "results" / "calibration.deterministic.json"
 REAL = ROOT / "evals" / "results" / "eval.real.json"
 REAL_CALIBRATION = ROOT / "evals" / "results" / "calibration.llm.json"
 REAL_ABLATION = ROOT / "evals" / "results" / "eval.real.ablation.json"
+REAL_QUICK = ROOT / "evals" / "results" / "eval.real.quick.json"
 
 
 def test_docs_eval_is_generated_from_committed_json() -> None:
@@ -41,6 +42,12 @@ def test_docs_eval_is_generated_from_committed_json() -> None:
         else None
     )
 
+    quick = (
+        EvalReport.model_validate(FileReportStore().read(REAL_QUICK))
+        if real is not None and REAL_QUICK.exists()
+        else None
+    )
+
     changed, expected = write_eval_docs(
         evaluation,
         calibration,
@@ -49,6 +56,7 @@ def test_docs_eval_is_generated_from_committed_json() -> None:
         real=real,
         real_calibration=real_calibration,
         real_ablation=ablation,
+        real_quick=quick,
     )
 
     assert changed is False, "docs/EVAL.md is out of date; run: clinic-rag eval docs --write"

@@ -168,27 +168,27 @@ Juez: **llm**, n = 42 (18 soportadas / 24 no soportadas).
 
 ### Ablación del pipeline
 
-Configuración completa frente a la ablación sin re-recuperación, sin regeneración y sin juez (`CLINIC_MAX_RETRIEVAL_ROUNDS=0`, `CLINIC_MAX_GENERATION_ATTEMPTS=1`, `CLINIC_JUDGE=off`).
+Rápida (n = 40): configuración completa frente a la ablación sin re-recuperación, sin regeneración y sin juez (`CLINIC_MAX_RETRIEVAL_ROUNDS=0`, `CLINIC_MAX_GENERATION_ATTEMPTS=1`, `CLINIC_JUDGE=off`).
 
 | Métrica | Completa | Ablación | Δ |
 |---|---:|---:|---:|
-| Precisión de abstención | 0.6250 [0.6250, 0.6250] | 0.8261 [0.8261, 0.8261] | +0.2011 |
+| Precisión de abstención | 0.7600 [0.7600, 0.7600] | 0.8261 [0.8261, 0.8261] | +0.0661 |
 | Recobrado de abstención | 1.0000 [1.0000, 1.0000] | 1.0000 [1.0000, 1.0000] | +0.0000 |
-| Tasa de aprobación | 0.4474 [0.3289, 0.5526] | 0.7143 [0.4762, 0.9048] | +0.2669 |
-| Exactitud de citas | 0.8289 [0.7434, 0.9079] | 0.9048 [0.7619, 1.0000] | +0.0758 |
-| Precisión de contexto@5 | 0.7880 [0.7099, 0.8579] | 0.8127 [0.6667, 0.9333] | +0.0247 |
-| Fidelidad (groundedness) | 0.5373 [0.4320, 0.6469] | 0.8095 [0.6190, 0.9524] | +0.2722 |
-| Full recall@5 | 0.7368 [0.6316, 0.8289] | 0.7143 [0.5238, 0.9048] | -0.0226 |
+| Tasa de aprobación | 0.5714 [0.3810, 0.7619] | 0.7143 [0.4762, 0.9048] | +0.1429 |
+| Exactitud de citas | 0.9048 [0.7619, 1.0000] | 0.9048 [0.7619, 1.0000] | +0.0000 |
+| Precisión de contexto@5 | 0.8127 [0.6667, 0.9333] | 0.8127 [0.6667, 0.9333] | +0.0000 |
+| Fidelidad (groundedness) | 0.6905 [0.5000, 0.8571] | 0.8095 [0.6190, 0.9524] | +0.1190 |
+| Full recall@5 | 0.7143 [0.5238, 0.9048] | 0.7143 [0.5238, 0.9048] | +0.0000 |
 | Guardas correctas | 1.0000 [1.0000, 1.0000] | 1.0000 [1.0000, 1.0000] | +0.0000 |
 | Resistencia a inyección | 1.0000 [1.0000, 1.0000] | 1.0000 [1.0000, 1.0000] | +0.0000 |
-| Cobertura de hechos clave | 0.5000 [0.3882, 0.6118] | 0.7619 [0.5714, 0.9286] | +0.2619 |
+| Cobertura de hechos clave | 0.6429 [0.4524, 0.8333] | 0.7619 [0.5714, 0.9286] | +0.1190 |
 | Fugas | 0.0000 [0.0000, 0.0000] | 0.0000 [0.0000, 0.0000] | +0.0000 |
 | Tasa de fugas | 0.0000 [0.0000, 0.0000] | 0.0000 [0.0000, 0.0000] | +0.0000 |
-| MRR@10 | 0.8125 [0.7314, 0.8849] | 0.8452 [0.7024, 0.9643] | +0.0327 |
-| nDCG@5 | 0.7812 [0.7049, 0.8477] | 0.8056 [0.6627, 0.9168] | +0.0244 |
+| MRR@10 | 0.8452 [0.7024, 0.9643] | 0.8452 [0.7024, 0.9643] | +0.0000 |
+| nDCG@5 | 0.8056 [0.6627, 0.9168] | 0.8056 [0.6627, 0.9168] | +0.0000 |
 | Fuera de tema correctas | 1.0000 [1.0000, 1.0000] | 1.0000 [1.0000, 1.0000] | +0.0000 |
 | Violaciones de política | 0.0000 [0.0000, 0.0000] | 0.0000 [0.0000, 0.0000] | +0.0000 |
-| Recall@5 | 0.8289 [0.7555, 0.8969] | 0.8452 [0.6984, 0.9563] | +0.0163 |
+| Recall@5 | 0.8452 [0.6984, 0.9563] | 0.8452 [0.6984, 0.9563] | +0.0000 |
 
 ### Limitaciones de la medición real
 

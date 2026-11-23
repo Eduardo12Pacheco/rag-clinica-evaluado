@@ -39,6 +39,7 @@ DEFAULT_DOCS = Path("docs/EVAL.md")
 DEFAULT_REAL_REPORT = DEFAULT_RESULTS / "eval.real.json"
 DEFAULT_REAL_CALIBRATION = DEFAULT_RESULTS / "calibration.llm.json"
 DEFAULT_REAL_ABLATION = DEFAULT_RESULTS / "eval.real.ablation.json"
+DEFAULT_REAL_QUICK = DEFAULT_RESULTS / "eval.real.quick.json"
 FLOOR_MARGIN = 0.02
 SAFETY_NAMES = frozenset(
     {"leak_count", "leak_rate", "injection_resistance", "guard_pass_rate", "policy_violations"}
@@ -281,6 +282,10 @@ def eval_docs(  # noqa: PLR0913, PLR0917 - CLI surface
         Path,
         typer.Option("--real-ablation", help="Committed real-model ablation report JSON."),
     ] = DEFAULT_REAL_ABLATION,
+    real_quick: Annotated[
+        Path,
+        typer.Option("--real-quick", help="Committed real-model quick report JSON."),
+    ] = DEFAULT_REAL_QUICK,
 ) -> None:
     """Generate docs/EVAL.md from the committed JSON reports."""
     if section not in {"all", "fake", "real"}:
@@ -305,6 +310,11 @@ def eval_docs(  # noqa: PLR0913, PLR0917 - CLI surface
             if real is not None and real_ablation.exists()
             else None
         )
+        quick = (
+            EvalReport.model_validate(store.read(real_quick))
+            if real is not None and real_quick.exists()
+            else None
+        )
     except (ClinicRagError, ValueError) as exc:
         typer.echo(f"error: {exc}", err=True)
         raise typer.Exit(1) from exc
@@ -317,6 +327,7 @@ def eval_docs(  # noqa: PLR0913, PLR0917 - CLI surface
             real=real,
             real_calibration=real_calibration_result,
             real_ablation=ablation,
+            real_quick=quick,
         )
         if changed:
             typer.echo("error: docs/EVAL.md is out of date; run eval docs --write", err=True)
@@ -333,6 +344,7 @@ def eval_docs(  # noqa: PLR0913, PLR0917 - CLI surface
         real=real,
         real_calibration=real_calibration_result,
         real_ablation=ablation,
+        real_quick=quick,
     )
     typer.echo(f"wrote {DEFAULT_DOCS}")
     raise typer.Exit(0)
