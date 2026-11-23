@@ -72,12 +72,12 @@ Juez: **deterministic**, n = 42 (18 soportadas / 24 no soportadas).
 | Recobrado (no soportadas) | 1.0000 |
 | Cohen's κ | 1.0000 |
 
-Notas de calibración: el conjunto es sintético y pequeño (n = 42), por lo que los intervalos son amplios; los jueces LLM tienden a favorecer respuestas largas y a sí mismos; el juez del pipeline solo puede retirar respaldo, nunca otorgarlo. Las cifras con modelos reales se miden en la tarea T20 y se etiquetan como tales.
+Notas de calibración: el conjunto es sintético y pequeño (n = 42), por lo que los intervalos son amplios; los jueces LLM tienden a favorecer respuestas largas y a sí mismos; el juez del pipeline solo puede retirar respaldo, nunca otorgarlo. Las cifras con modelos reales se miden con Ollama y se etiquetan como tales.
 
 ## Limitaciones
 
 - n = 134 preguntas; los intervalos de confianza son anchos.
-- La base de conocimiento sintética tiene del orden de 100-150 fragmentos.
+- La base de conocimiento sintética tiene 86 fragmentos (16 documentos: 15 públicos y 1 interno).
 - Los modelos fake son heurísticos y están ajustados sobre el mismo conjunto: estas cifras miden regresiones del pipeline, no calidad del producto.
 - Las mediciones de latencia provienen de una sola máquina.
 - El analizador BM25 es léxico para español; las paráfrasis dependen del embedder.

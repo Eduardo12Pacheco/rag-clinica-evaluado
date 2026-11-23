@@ -92,7 +92,7 @@ Top 15 por nDCG@k de cada corrida (las métricas de recuperación usan las unida
 - Solo se evalúa recuperación; la calidad de generación se mide en `docs/EVAL.md`.
 - Los modelos fake son heurísticos y están ajustados sobre el mismo conjunto: estas cifras miden regresiones del pipeline, no calidad del producto.
 - El conjunto sintético tiene n = 134 preguntas (68 con evidencia en las categorías seleccionadas); los intervalos son anchos.
-- La base de conocimiento sintética ronda los 100-150 fragmentos.
+- La base de conocimiento sintética tiene 86 fragmentos (16 documentos: 15 públicos y 1 interno).
 - Las mediciones de latencia provienen de una sola máquina.
 
 > Clínica ficticia con datos sintéticos — demostración de portafolio.
@@ -193,7 +193,7 @@ Top 15 por nDCG@k de cada corrida (las métricas de recuperación usan las unida
 
 - Solo se evalúa recuperación; la calidad de generación se mide en `docs/EVAL.md`.
 - El conjunto sintético tiene n = 134 preguntas (68 con evidencia en las categorías seleccionadas); los intervalos son anchos.
-- La base de conocimiento sintética ronda los 100-150 fragmentos.
+- La base de conocimiento sintética tiene 86 fragmentos (16 documentos: 15 públicos y 1 interno).
 - Las mediciones de latencia provienen de una sola máquina.
 
 ### Selección sobre dev y confirmación en test

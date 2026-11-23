@@ -345,7 +345,8 @@ def render_experiment_markdown(
             f"- El conjunto sintético tiene n = {result.dataset.n} preguntas "
             f"({result.runs[0].questions if result.runs else 0} con evidencia en las "
             "categorías seleccionadas); los intervalos son anchos.",
-            "- La base de conocimiento sintética ronda los 100-150 fragmentos.",
+            "- La base de conocimiento sintética tiene 86 fragmentos "
+            "(16 documentos: 15 públicos y 1 interno).",
             "- Las mediciones de latencia provienen de una sola máquina.",
             "",
             "> Clínica ficticia con datos sintéticos — demostración de portafolio.",
