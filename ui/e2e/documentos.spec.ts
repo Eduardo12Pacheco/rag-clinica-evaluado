@@ -34,7 +34,9 @@ test.describe("documentos", () => {
     const table = page.getByTestId("document-table");
     await expect(table.locator("tbody tr")).toHaveCount(16);
     await expect(table.getByText("Interno", { exact: true })).toHaveCount(1);
+    await expectNoHorizontalScroll(page);
 
+    await page.setViewportSize({ width: 1440, height: 900 });
     await openDocument(page, "Horarios y sedes");
     await page.getByRole("button", { name: "Abrir visor" }).click();
     await expect(page).toHaveURL(/\/documentos\/horarios-y-sedes$/);
