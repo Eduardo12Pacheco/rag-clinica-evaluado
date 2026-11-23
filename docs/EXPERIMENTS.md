@@ -91,7 +91,7 @@ Top 15 por nDCG@k de cada corrida (las métricas de recuperación usan las unida
 
 - Solo se evalúa recuperación; la calidad de generación se mide en `docs/EVAL.md`.
 - Los modelos fake son heurísticos y están ajustados sobre el mismo conjunto: estas cifras miden regresiones del pipeline, no calidad del producto.
-- El conjunto sintético tiene n = 134 preguntas (68 recuperables en las categorías por defecto); los intervalos son anchos.
+- El conjunto sintético tiene n = 134 preguntas (68 con evidencia en las categorías seleccionadas); los intervalos son anchos.
 - La base de conocimiento sintética ronda los 100-150 fragmentos.
 - Las mediciones de latencia provienen de una sola máquina.
 

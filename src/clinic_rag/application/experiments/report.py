@@ -297,8 +297,9 @@ def render_experiment_markdown(
             "- Solo se evalúa recuperación; la calidad de generación se mide en `docs/EVAL.md`.",
             "- Los modelos fake son heurísticos y están ajustados sobre el mismo conjunto: "
             "estas cifras miden regresiones del pipeline, no calidad del producto.",
-            "- El conjunto sintético tiene n = 134 preguntas (68 recuperables en las "
-            "categorías por defecto); los intervalos son anchos.",
+            f"- El conjunto sintético tiene n = {result.dataset.n} preguntas "
+            f"({result.runs[0].questions if result.runs else 0} con evidencia en las "
+            "categorías seleccionadas); los intervalos son anchos.",
             "- La base de conocimiento sintética ronda los 100-150 fragmentos.",
             "- Las mediciones de latencia provienen de una sola máquina.",
             "",
