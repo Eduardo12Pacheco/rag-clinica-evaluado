@@ -2,8 +2,9 @@
 
 Este repositorio se distribuye de cinco formas sobre un mismo núcleo:
 SDK (`clinic_rag`), CLI (`clinic-rag`), API REST + SSE, interfaz web servida por
-el mismo proceso y bundles de escritorio generados con PyInstaller. Esta guía
-cubre los bundles y los instaladores (S62, S63, D37, D38).
+el mismo proceso y bundles de escritorio generados con PyInstaller. Además se
+publica un bundle de Docker Compose y los instaladores. Esta guía cubre los
+bundles, los instaladores y el flujo de release (S62–S65, D37–D39).
 
 > Clínica ficticia con datos sintéticos — demostración de portafolio.
 
@@ -119,7 +120,84 @@ La medición se hizo sobre el host de desarrollo con `markdown_600`, 86 chunks y
 el perfil de embeddings fake; el backend congelado fue `sqlite-vec` (no
 `bruteforce`) y `seed` terminó en 2.5 s.
 
-## 5. Límites conocidos
+## 5. Bundle de Docker Compose
+
+`packaging/compose/` contiene el bundle que levanta el producto completo:
+
+| Archivo | Contenido |
+|---|---|
+| `docker-compose.yml` | `app` (API + UI + MCP) y `ollama` (modelos locales); `model-pull` con perfil `init` descarga `bge-m3` y `qwen2.5:7b-instruct`. |
+| `docker-compose.gpu.yml` | Override opcional que reserva los dispositivos NVIDIA para Ollama. |
+| `docker-compose.fake.yml` | Override de CI/demo: `CLINIC_FAKE=1`, `depends_on: !reset {}` en `app` y Ollama detrás del perfil `real`. |
+| `Dockerfile` | `python:3.12-slim`, instala el wheel del release, usuario sin privilegios y `CLINIC_HOME=/data`. |
+| `entrypoint.sh` | Ejecuta `clinic-rag seed` (idempotente) y luego `clinic-rag serve --host 0.0.0.0`. |
+
+Puertos fijados por D1: `127.0.0.1:24000` para la app y `127.0.0.1:24010` para
+Ollama. Los volúmenes se llaman `rag-clinica-evaluado-clinic-data` y
+`rag-clinica-evaluado-ollama-models`.
+
+```bash
+# Demo/CI con modelos fake (sin descargas de modelos)
+docker compose -p rag-clinica-evaluado \
+  -f packaging/compose/docker-compose.yml \
+  -f packaging/compose/docker-compose.fake.yml up -d --build
+curl -fsS http://127.0.0.1:24000/api/v1/ready
+docker compose -p rag-clinica-evaluado \
+  -f packaging/compose/docker-compose.yml \
+  -f packaging/compose/docker-compose.fake.yml down -v
+
+# Modelos locales reales
+docker compose -p rag-clinica-evaluado \
+  -f packaging/compose/docker-compose.yml --profile init up -d --build
+```
+
+El *entrypoint* siembra antes de servir porque `/api/v1/ready` exige un índice
+con fragmentos y embeddings completos. `seed` es idempotente, así que los
+reinicios no duplican documentos.
+
+El bundle `.zip` se genera desde el wheel ya construido:
+
+```bash
+uv build
+uv run python scripts/make_compose_bundle.py --version 0.1.0
+# dist/rag-clinica-evaluado-compose-0.1.0.zip
+```
+
+Incluye los tres compose, el `Dockerfile`, `entrypoint.sh`, `.env.example`,
+`README.md` y el wheel. El zip es determinista (entradas ordenadas, fecha fija,
+modo fijo) e imprime su SHA-256.
+
+Verificación local (Linux x86_64, 2026-11-23): el stack fake arrancó en 6 s
+después de crear el contenedor, `/api/v1/ready` devolvió `ready=true` con
+`vector_backend=sqlite-vec`, 16 documentos y 86 fragmentos; `/` sirvió la SPA.
+El zip del bundle midió 975,445 B. Los contenedores se detuvieron y eliminaron
+con `down -v`; el contenedor compartido `ollama-agentes` no se tocó.
+
+## 6. CI y flujo de release
+
+`ci.yml` ejecuta:
+
+| Job | Qué valida |
+|---|---|
+| `lint` | ruff, formato, mypy estricto, contratos de importación, lockfile y todas las comprobaciones de *drift* de documentación (grafo, configuración, OpenAPI, evaluación, experimentos, fixtures, métricas del README, hero y terceros). |
+| `test` | Suite completa en Ubuntu 3.12/3.13, Windows y macOS; cobertura ≥ 85 % en Ubuntu 3.12. |
+| `eval-gate` | `eval --full --gate evals/baseline.fake.json` y `experiment run --preset default --compare evals/results/experiments.fake.json`. |
+| `ui` | Instalación congelada, lint, typecheck, vitest, build y `pnpm audit --prod`. |
+| `e2e` | Playwright con Chromium (incluye `--with-deps` en el runner) y subida del reporte si falla. |
+| `docker` | Construye UI + wheel, levanta el override fake, espera `/api/v1/ready` y hace `down -v`. |
+| `security` | gitleaks, `pip-audit` y `pnpm audit --prod`. |
+| `binary-smoke` | En los tres sistemas: construye el bundle, ejecuta `smoke_install.py` y sube el artefacto. |
+
+`release.yml` se dispara con tags `v*`. `verify` comprueba que el tag coincide
+con `pyproject`, `clinic_rag.__version__` y la entrada superior de
+`CHANGELOG.md`. Después se construyen en paralelo el wheel/sdist, los tres
+bundles y el zip de Compose; `installer-smoke` instala cada bundle con el
+instalador nativo usando `CLINIC_INSTALL_BASE_URL=file://…`, ejecuta `version`,
+`--check` y `--uninstall`. El job `release` (el único con `contents: write`)
+reúne los artefactos, regenera `SHA256SUMS`, genera las notas con git-cliff y
+publica el release con `gh release create`.
+
+## 7. Límites conocidos
 
 - Los bundles de Windows y macOS **no** se pueden construir en el host Linux;
   los valida la matriz `binary-smoke` de CI (T22). Este repositorio no afirma
