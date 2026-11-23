@@ -18,6 +18,9 @@ ROOT = Path(__file__).resolve().parents[2]
 DOCS = ROOT / "docs" / "EVAL.md"
 REPORT = ROOT / "evals" / "results" / "eval.fake.json"
 CALIBRATION = ROOT / "evals" / "results" / "calibration.deterministic.json"
+REAL = ROOT / "evals" / "results" / "eval.real.json"
+REAL_CALIBRATION = ROOT / "evals" / "results" / "calibration.llm.json"
+REAL_ABLATION = ROOT / "evals" / "results" / "eval.real.ablation.json"
 
 
 def test_docs_eval_is_generated_from_committed_json() -> None:
@@ -26,12 +29,34 @@ def test_docs_eval_is_generated_from_committed_json() -> None:
     evaluation = EvalReport.model_validate(FileReportStore().read(REPORT))
     calibration = CalibrationResult.model_validate(FileReportStore().read(CALIBRATION))
 
-    changed, expected = write_eval_docs(evaluation, calibration, DOCS, check=True)
+    real = EvalReport.model_validate(FileReportStore().read(REAL)) if REAL.exists() else None
+    real_calibration = (
+        CalibrationResult.model_validate(FileReportStore().read(REAL_CALIBRATION))
+        if real is not None and REAL_CALIBRATION.exists()
+        else None
+    )
+    ablation = (
+        EvalReport.model_validate(FileReportStore().read(REAL_ABLATION))
+        if real is not None and REAL_ABLATION.exists()
+        else None
+    )
+
+    changed, expected = write_eval_docs(
+        evaluation,
+        calibration,
+        DOCS,
+        check=True,
+        real=real,
+        real_calibration=real_calibration,
+        real_ablation=ablation,
+    )
 
     assert changed is False, "docs/EVAL.md is out of date; run: clinic-rag eval docs --write"
     assert expected == DOCS.read_text(encoding="utf-8")
     assert "Calibración del juez" in expected
     assert "n = 134" in expected
+    if REAL.exists():
+        assert "## Resultados con modelos reales" in expected
 
 
 def test_eval_docs_check_command_passes() -> None:

@@ -12,6 +12,7 @@ from typing import Any, Literal
 
 from pydantic import Field
 
+from clinic_rag.application.environment import EnvironmentInfo
 from clinic_rag.application.evaluation.judge import DeterministicJudge
 from clinic_rag.application.ports import JudgedSentence, JudgePort
 from clinic_rag.domain.errors import DatasetError
@@ -71,6 +72,7 @@ class CalibrationResult(DomainModel):
     supported_count: int
     unsupported_count: int
     items: list[CalibrationRecord] = Field(default_factory=list)
+    environment: EnvironmentInfo | None = None
 
 
 def build_calibration(raw: Mapping[str, Any]) -> list[CalibrationItem]:

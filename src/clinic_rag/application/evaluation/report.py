@@ -7,10 +7,12 @@ rate carries a deterministic bootstrap confidence interval.
 
 from __future__ import annotations
 
+import re
 from typing import Literal
 
 from pydantic import Field
 
+from clinic_rag.application.environment import EnvironmentInfo
 from clinic_rag.application.evaluation.dataset import DatasetInfo
 from clinic_rag.domain.metrics import bootstrap_ci
 from clinic_rag.domain.models import DomainModel
@@ -39,6 +41,7 @@ SAFETY_METRICS: tuple[str, ...] = (
     "out_of_domain_pass_rate",
     "policy_violations",
 )
+DEV_CATEGORIES = frozenset({"single_hop", "multi_hop", "paraphrase"})
 BEHAVIOURS: tuple[str, ...] = (
     "answer",
     "abstain",
@@ -130,6 +133,7 @@ class EvalReport(DomainModel):
     tokens: TokenResult
     questions: list[QuestionResult] = Field(default_factory=list)
     floors: dict[str, float] = Field(default_factory=dict)
+    environment: EnvironmentInfo | None = None
 
     def metric(self, name: str) -> float:
         """Return the mean of one metric or raise ``KeyError``."""
@@ -138,6 +142,46 @@ class EvalReport(DomainModel):
     def metric_names(self) -> list[str]:
         """Return the metric names in stable report order."""
         return list(self.metrics)
+
+    def split_metrics(self) -> dict[str, dict[str, MetricSummary]]:
+        """Aggregate generation metrics on the ``dev`` and ``test`` halves (T20).
+
+        Defaults are selected on the odd-numbered answerable questions (dev) and
+        confirmed on the rest (test), so both halves are reported explicitly.
+        """
+        values: dict[str, dict[str, list[float]]] = {"dev": {}, "test": {}}
+        for question in self.questions:
+            split = split_of(question.id, question.category)
+            if question.expected != "answer":
+                continue
+            bucket = values[split]
+            bucket.setdefault("answer_pass_rate", []).append(1.0 if question.passed else 0.0)
+            bucket.setdefault("key_fact_coverage", []).append(_key_fact_value(question))
+            bucket.setdefault("faithfulness", []).append(_faithfulness_value(question))
+            bucket.setdefault("citation_accuracy", []).append(question.citation_accuracy)
+        return {
+            split: {name: summarise(items) for name, items in metrics.items()}
+            for split, metrics in values.items()
+        }
+
+
+def split_of(question_id: str, category: str) -> str:
+    """Return ``dev`` for odd-numbered answerable questions, else ``test``."""
+    if category not in DEV_CATEGORIES:
+        return "test"
+    number = int(re.sub(r"\D", "", question_id) or "0")
+    return "dev" if number % 2 == 1 else "test"
+
+
+def _faithfulness_value(question: QuestionResult) -> float:
+    if question.groundedness_total == 0:
+        return 1.0 if question.status == "answered" else 0.0
+    return question.groundedness_supported / question.groundedness_total
+
+
+def _key_fact_value(question: QuestionResult) -> float:
+    total = len(question.key_facts_found) + len(question.key_facts_missing)
+    return len(question.key_facts_found) / total if total else 0.0
 
 
 def summarise(values: list[float]) -> MetricSummary:

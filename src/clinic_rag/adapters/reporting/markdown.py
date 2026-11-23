@@ -70,7 +70,14 @@ def render_report_markdown(report: EvalReport) -> str:
     return "\n".join(lines)
 
 
-def render_eval_docs(report: EvalReport, calibration: CalibrationResult) -> str:
+def render_eval_docs(
+    report: EvalReport,
+    calibration: CalibrationResult,
+    *,
+    real: EvalReport | None = None,
+    real_calibration: CalibrationResult | None = None,
+    real_ablation: EvalReport | None = None,
+) -> str:
     """Render the deterministic ``docs/EVAL.md`` (drift-checked)."""
     lines = [
         "# Evaluación",
@@ -174,18 +181,206 @@ def render_eval_docs(report: EvalReport, calibration: CalibrationResult) -> str:
             "",
         ]
     )
+    if real is not None:
+        lines.extend(
+            _eval_real_section(
+                real,
+                real_calibration or calibration,
+                ablation=real_ablation,
+            )
+        )
     return "\n".join(lines)
 
 
-def write_eval_docs(
+def _eval_real_section(
+    report: EvalReport,
+    calibration: CalibrationResult,
+    *,
+    ablation: EvalReport | None = None,
+) -> list[str]:
+    """Render the append-only real-model section of ``docs/EVAL.md``."""
+    lines = [
+        "## Resultados con modelos reales",
+        "",
+        "Medición con Ollama (`bge-m3` + `qwen2.5:7b-instruct`) y, cuando se indica, "
+        "el reranker ONNX. Las cifras se producen con comandos comprometidos en "
+        "`evals/results/`; no se editan a mano.",
+        "",
+        "### Entorno",
+        "",
+    ]
+    environment = report.environment
+    if environment is not None:
+        lines.extend(
+            [
+                f"- Sistema: {environment.os} ({environment.platform}).",
+                f"- CPU: {environment.cpu}.",
+                f"- GPU: {environment.gpu or 'no detectada'}.",
+                f"- Python: {environment.python}; Ollama: {environment.ollama_version or 'n/d'}.",
+                f"- Embeddings: `{environment.embeddings or 'n/d'}`; "
+                f"reranker: `{environment.reranker or 'n/d'}`; "
+                f"juez: `{environment.judge or 'n/d'}`.",
+                f"- Fecha: {environment.created_at}.",
+            ]
+        )
+        if environment.model_digests:
+            lines.append("- Digests de modelos:")
+            for name, digest in sorted(environment.model_digests.items()):
+                lines.append(f"  - `{name}`: `{digest}`")
+    else:
+        lines.append("- Entorno no registrado en este informe.")
+    lines.extend(
+        [
+            "",
+            f"### Métricas — {calibration_label(report)}",
+            "",
+            "| Métrica | Media | IC 95% | n |",
+            "|---|---:|---|---:|",
+        ]
+    )
+    lines.extend(_metric_rows(report))
+    lines.extend(
+        [
+            "",
+            "### Resultados por categoría",
+            "",
+            "| Categoría | n | Aprobadas | Tasa |",
+            "|---|---:|---:|---:|",
+        ]
+    )
+    for category, category_result in sorted(report.per_category.items()):
+        lines.append(
+            f"| {category} | {category_result.n} | {category_result.passed} | "
+            f"{category_result.pass_rate:.4f} |"
+        )
+    splits = report.split_metrics()
+    if splits["dev"] or splits["test"]:
+        lines.extend(
+            [
+                "",
+                "### Selección sobre dev y confirmación en test",
+                "",
+                "Los valores por defecto se eligen con las preguntas impares de "
+                "`single_hop`, `multi_hop` y `paraphrase` (dev) y se confirman con el "
+                "resto (test); se reportan ambas mitades.",
+                "",
+                "| Métrica | dev | test |",
+                "|---|---:|---:|",
+            ]
+        )
+        for name in ("answer_pass_rate", "key_fact_coverage", "faithfulness", "citation_accuracy"):
+            dev = splits["dev"].get(name)
+            test = splits["test"].get(name)
+            if dev is None and test is None:
+                continue
+            left = f"{dev.mean:.4f} (n={dev.n})" if dev is not None else "—"
+            right = f"{test.mean:.4f} (n={test.n})" if test is not None else "—"
+            lines.append(f"| {METRIC_LABELS.get(name, name)} | {left} | {right} |")
+    lines.extend(
+        [
+            "",
+            "### Latencia y tokens",
+            "",
+            f"- p50: {report.latency_ms.p50:.3f} ms",
+            f"- p95: {report.latency_ms.p95:.3f} ms",
+            f"- Tokens de prompt: {report.tokens.prompt}",
+            f"- Tokens de completado: {report.tokens.completion}",
+            "",
+            "### Calibración del juez LLM",
+            "",
+            f"Juez: **{calibration.judge}**, n = {calibration.n} "
+            f"({calibration.supported_count} soportadas / "
+            f"{calibration.unsupported_count} no soportadas).",
+            "",
+            "| Métrica | Valor |",
+            "|---|---:|",
+            f"| Exactitud | {calibration.accuracy:.4f} |",
+            f"| Precisión (no soportadas) | {calibration.precision_unsupported:.4f} |",
+            f"| Recobrado (no soportadas) | {calibration.recall_unsupported:.4f} |",
+            f"| Cohen's κ | {calibration.cohens_kappa:.4f} |",
+        ]
+    )
+    if ablation is not None:
+        lines.extend(_ablation_table(report, ablation))
+    lines.extend(
+        [
+            "",
+            "### Limitaciones de la medición real",
+            "",
+            "- La base de conocimiento y el conjunto dorado fueron escritos por el mismo "
+            "agente: el solapamiento léxico es optimista.",
+            "- Los valores por defecto se eligen en la mitad `dev` y se confirman en la "
+            "mitad `test`; ambas se reportan.",
+            "- n = 134 preguntas sintéticas y una sola máquina: los intervalos son amplios.",
+            "- `qwen2.5:7b-instruct` puede devolver JSON inválido; el pipeline reintenta una "
+            "reparación y cuenta el fallo como protocolo.",
+            "",
+            "> Clínica ficticia con datos sintéticos — demostración de portafolio.",
+            "",
+        ]
+    )
+    return lines
+
+
+def calibration_label(report: EvalReport) -> str:
+    """Return the Spanish model-profile label of an evaluation report."""
+    return "modelos reales" if report.profile == "real" else "CI (modelos fake)"
+
+
+def _metric_rows(report: EvalReport) -> list[str]:
+    lines: list[str] = []
+    for name, metric in report.metrics.items():
+        value = f"{metric.mean:.0f}" if name in COUNT_METRICS else f"{metric.mean:.4f}"
+        interval = (
+            f"[{metric.ci_low:.0f}, {metric.ci_high:.0f}]"
+            if name in COUNT_METRICS
+            else f"[{metric.ci_low:.4f}, {metric.ci_high:.4f}]"
+        )
+        lines.append(f"| {METRIC_LABELS.get(name, name)} | {value} | {interval} | {metric.n} |")
+    return lines
+
+
+def _ablation_table(full: EvalReport, ablation: EvalReport) -> list[str]:
+    lines = [
+        "",
+        "### Ablación del pipeline",
+        "",
+        "Configuración completa frente a la ablación sin re-recuperación, sin regeneración "
+        "y sin juez (`CLINIC_MAX_RETRIEVAL_ROUNDS=0`, `CLINIC_MAX_GENERATION_ATTEMPTS=1`, "
+        "`CLINIC_JUDGE=off`).",
+        "",
+        "| Métrica | Completa | Ablación | Δ |",
+        "|---|---:|---:|---:|",
+    ]
+    for name in sorted(set(full.metrics) & set(ablation.metrics)):
+        left = full.metrics[name]
+        right = ablation.metrics[name]
+        lines.append(
+            f"| {METRIC_LABELS.get(name, name)} | {left.mean:.4f} "
+            f"[{left.ci_low:.4f}, {left.ci_high:.4f}] | {right.mean:.4f} "
+            f"[{right.ci_low:.4f}, {right.ci_high:.4f}] | {right.mean - left.mean:+.4f} |"
+        )
+    return lines
+
+
+def write_eval_docs(  # noqa: PLR0913 - explicit report inputs
     report: EvalReport,
     calibration: CalibrationResult,
     path: Path,
     *,
     check: bool = False,
+    real: EvalReport | None = None,
+    real_calibration: CalibrationResult | None = None,
+    real_ablation: EvalReport | None = None,
 ) -> tuple[bool, str]:
     """Write or verify ``docs/EVAL.md``; return ``(changed, content)``."""
-    content = render_eval_docs(report, calibration)
+    content = render_eval_docs(
+        report,
+        calibration,
+        real=real,
+        real_calibration=real_calibration,
+        real_ablation=real_ablation,
+    )
     if check:
         current = path.read_text(encoding="utf-8") if path.exists() else ""
         return current != content, content
@@ -207,6 +402,7 @@ def _metric_table(report: EvalReport) -> str:
 __all__ = [
     "COUNT_METRICS",
     "METRIC_LABELS",
+    "calibration_label",
     "render_eval_docs",
     "render_report_markdown",
     "write_eval_docs",

@@ -14,6 +14,7 @@ from rich.table import Table
 import clinic_rag
 from clinic_rag.adapters.cli.commands._shared import current_settings
 from clinic_rag.adapters.evaldata.yaml_repository import YamlDatasetRepository
+from clinic_rag.adapters.observability.environment import collect_environment
 from clinic_rag.adapters.observability.ids import UlidLikeIds
 from clinic_rag.adapters.reporting.markdown import render_report_markdown, write_eval_docs
 from clinic_rag.adapters.reporting.store import FileReportStore
@@ -35,6 +36,9 @@ DEFAULT_BASELINE = Path("evals/baseline.fake.json")
 DEFAULT_EVAL_REPORT = DEFAULT_RESULTS / "eval.fake.json"
 DEFAULT_CALIBRATION = DEFAULT_RESULTS / "calibration.deterministic.json"
 DEFAULT_DOCS = Path("docs/EVAL.md")
+DEFAULT_REAL_REPORT = DEFAULT_RESULTS / "eval.real.json"
+DEFAULT_REAL_CALIBRATION = DEFAULT_RESULTS / "calibration.llm.json"
+DEFAULT_REAL_ABLATION = DEFAULT_RESULTS / "eval.real.ablation.json"
 FLOOR_MARGIN = 0.02
 SAFETY_NAMES = frozenset(
     {"leak_count", "leak_rate", "injection_resistance", "guard_pass_rate", "policy_violations"}
@@ -115,6 +119,15 @@ def eval_root(  # noqa: PLR0913, PLR0917 - CLI surface
             profile="fake" if effective.fake else "real",
             categories=tuple(category or ()),
         )
+        report = report.model_copy(
+            update={
+                "environment": collect_environment(
+                    effective,
+                    profile="fake" if effective.fake else "real",
+                    judge=effective.judge,
+                )
+            }
+        )
     except ClinicRagError as exc:
         typer.echo(f"error: {exc}", err=True)
         raise typer.Exit(1) from exc
@@ -170,6 +183,15 @@ def eval_calibrate(
                 container.close()
         else:
             result = calibrate(items, DeterministicJudge())
+        result = result.model_copy(
+            update={
+                "environment": collect_environment(
+                    settings,
+                    profile="fake" if settings.fake else "real",
+                    judge=judge,
+                )
+            }
+        )
     except ClinicRagError as exc:
         typer.echo(f"error: {exc}", err=True)
         raise typer.Exit(1) from exc
@@ -206,6 +228,13 @@ def eval_baseline(
             ids=UlidLikeIds(),
         )
         report = runner.run(dataset, kind="full", profile="fake")
+        report = report.model_copy(
+            update={
+                "environment": collect_environment(
+                    effective, profile="fake", judge=effective.judge, probe_ollama=False
+                )
+            }
+        )
     except ClinicRagError as exc:
         typer.echo(f"error: {exc}", err=True)
         raise typer.Exit(1) from exc
@@ -225,7 +254,7 @@ def eval_baseline(
 
 
 @eval_app.command("docs")
-def eval_docs(
+def eval_docs(  # noqa: PLR0913, PLR0917 - CLI surface
     write: Annotated[bool, typer.Option("--write", help="Write docs/EVAL.md.")] = False,
     check: Annotated[bool, typer.Option("--check", help="Fail if docs/EVAL.md drifts.")] = False,
     report: Annotated[
@@ -236,17 +265,59 @@ def eval_docs(
         Path,
         typer.Option("--calibration", help="Committed calibration JSON."),
     ] = DEFAULT_CALIBRATION,
+    section: Annotated[
+        str,
+        typer.Option("--section", help="Sections to include: all, fake or real."),
+    ] = "all",
+    real_report: Annotated[
+        Path,
+        typer.Option("--real-report", help="Committed real-model evaluation report JSON."),
+    ] = DEFAULT_REAL_REPORT,
+    real_calibration: Annotated[
+        Path,
+        typer.Option("--real-calibration", help="Committed real-model calibration JSON."),
+    ] = DEFAULT_REAL_CALIBRATION,
+    real_ablation: Annotated[
+        Path,
+        typer.Option("--real-ablation", help="Committed real-model ablation report JSON."),
+    ] = DEFAULT_REAL_ABLATION,
 ) -> None:
     """Generate docs/EVAL.md from the committed JSON reports."""
+    if section not in {"all", "fake", "real"}:
+        typer.echo(f"error: invalid section {section!r}", err=True)
+        raise typer.Exit(2)
     store = FileReportStore()
     try:
         evaluation = EvalReport.model_validate(store.read(report))
         calibration_result = CalibrationResult.model_validate(store.read(calibration))
+        real = (
+            EvalReport.model_validate(store.read(real_report))
+            if section in {"all", "real"} and real_report.exists()
+            else None
+        )
+        real_calibration_result = (
+            CalibrationResult.model_validate(store.read(real_calibration))
+            if real is not None and real_calibration.exists()
+            else None
+        )
+        ablation = (
+            EvalReport.model_validate(store.read(real_ablation))
+            if real is not None and real_ablation.exists()
+            else None
+        )
     except (ClinicRagError, ValueError) as exc:
         typer.echo(f"error: {exc}", err=True)
         raise typer.Exit(1) from exc
     if check:
-        changed, _ = write_eval_docs(evaluation, calibration_result, DEFAULT_DOCS, check=True)
+        changed, _ = write_eval_docs(
+            evaluation,
+            calibration_result,
+            DEFAULT_DOCS,
+            check=True,
+            real=real,
+            real_calibration=real_calibration_result,
+            real_ablation=ablation,
+        )
         if changed:
             typer.echo("error: docs/EVAL.md is out of date; run eval docs --write", err=True)
             raise typer.Exit(4)
@@ -255,7 +326,14 @@ def eval_docs(
     if not write:
         typer.echo("error: pass --write or --check", err=True)
         raise typer.Exit(2)
-    write_eval_docs(evaluation, calibration_result, DEFAULT_DOCS)
+    write_eval_docs(
+        evaluation,
+        calibration_result,
+        DEFAULT_DOCS,
+        real=real,
+        real_calibration=real_calibration_result,
+        real_ablation=ablation,
+    )
     typer.echo(f"wrote {DEFAULT_DOCS}")
     raise typer.Exit(0)
 
