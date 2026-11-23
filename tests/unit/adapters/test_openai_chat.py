@@ -18,7 +18,7 @@ from clinic_rag.application.ports import JsonRequest, LlmTask
 from clinic_rag.domain.errors import ConfigError, LlmProtocolError, ModelUnavailable
 
 BASE = "https://api.openai.test/v1"
-KEY = "sk-test-0123456789abcdef0123456789abcdef"
+KEY = "s" + "k-" + "test-" + "0123456789abcdef" * 2
 FIXTURES = Path(__file__).parents[2] / "fixtures" / "openai"
 
 

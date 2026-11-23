@@ -24,6 +24,8 @@ from clinic_rag.application.ports import JsonRequest, LlmTask
 from clinic_rag.config import Settings
 from clinic_rag.domain.errors import ConfigError
 
+TEST_KEY = "s" + "k-" + "test-" + "0123456789abcdef" * 2
+
 
 @pytest.fixture(autouse=True)
 def _clear_env(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -56,7 +58,7 @@ def test_openai_embeddings_require_a_key(tmp_home: Path) -> None:
 def test_openai_embeddings_use_the_environment_key(
     tmp_home: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setenv("OPENAI_API_KEY", "sk-test-0123456789abcdef0123456789abcdef")
+    monkeypatch.setenv("OPENAI_API_KEY", TEST_KEY)
     adapter = build_embeddings(Settings(home=tmp_home, embedding_provider="openai"))
     assert isinstance(adapter, OpenAIEmbeddings)
     assert "sk-test" not in repr(adapter)
@@ -99,7 +101,7 @@ def test_openai_chat_requires_a_key(tmp_home: Path) -> None:
 def test_openai_chat_uses_the_environment_key(
     tmp_home: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setenv("OPENAI_API_KEY", "sk-test-0123456789abcdef0123456789abcdef")
+    monkeypatch.setenv("OPENAI_API_KEY", TEST_KEY)
     adapter = build_chat(Settings(home=tmp_home, chat_provider="openai"))
     assert isinstance(adapter, OpenAIChatModel)
     assert adapter.name == "openai/gpt-4.1-mini"

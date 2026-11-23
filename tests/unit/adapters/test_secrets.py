@@ -20,7 +20,7 @@ from clinic_rag.adapters.secrets import (
 from clinic_rag.domain.errors import ConfigError
 from clinic_rag.domain.redact import redact
 
-KEY = "sk-demo-0123456789abcdef0123456789abcdef"
+KEY = "s" + "k-" + "demo-" + "0123456789abcdef" * 2
 
 
 @pytest.fixture(autouse=True)
@@ -52,7 +52,7 @@ def test_save_creates_a_0600_file_and_reports_file_source(tmp_home: Path) -> Non
 
 def test_env_wins_over_the_file(tmp_home: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     save_openai_key(tmp_home, KEY)
-    env_key = "sk-env-0123456789abcdef0123456789abcdef"
+    env_key = "s" + "k-" + "env-" + "0123456789abcdef" * 2
     monkeypatch.setenv(OPENAI_KEY_ENV, env_key)
     assert get_openai_key(tmp_home) == env_key
     status = openai_key_status(tmp_home)

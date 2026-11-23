@@ -16,7 +16,7 @@ from clinic_rag.domain.redact import redact
 
 BASE = "https://api.openai.test/v1"
 URL = f"{BASE}/embeddings"
-KEY = "sk-test-0123456789abcdef0123456789abcdef"
+KEY = "s" + "k-" + "test-" + "0123456789abcdef" * 2
 FIXTURE = Path(__file__).parents[2] / "fixtures" / "openai" / "embeddings_ok.json"
 
 

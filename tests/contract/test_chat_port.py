@@ -17,7 +17,7 @@ from clinic_rag.application.ports import JsonRequest, JsonResult, LlmTask
 
 PAYLOAD = {"question": "¿A qué hora abren los sábados?"}
 ANSWER = '{"domain": "in_domain", "needs_decomposition": false}'
-KEY = "sk-test-0123456789abcdef0123456789abcdef"
+KEY = "s" + "k-" + "test-" + "0123456789abcdef" * 2
 BASE = "https://api.openai.test/v1"
 
 

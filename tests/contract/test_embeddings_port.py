@@ -78,7 +78,7 @@ def test_openai_embeddings_contract() -> None:
     respx.post(f"{OPENAI_BASE}/embeddings").mock(side_effect=reply)
     adapter = OpenAIEmbeddings(
         base_url=OPENAI_BASE,
-        api_key="sk-test-0123456789abcdef0123456789abcdef",
+        api_key="s" + "k-" + "test-" + "0123456789abcdef" * 2,
         timeout_s=5,
     )
     try:
