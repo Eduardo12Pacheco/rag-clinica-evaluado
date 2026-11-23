@@ -109,12 +109,26 @@ def test_audit_verify_detects_tampering(seeded_home: Path) -> None:
     assert "Cadena alterada en el evento #1" in result.output
 
 
-def test_users_commands_report_the_t15_dependency(tmp_path: Path) -> None:
-    for args in (
-        ("users", "add", "ana"),
-        ("users", "list"),
-        ("users", "apikey"),
-    ):
-        result = _invoke(tmp_path, *args)
-        assert result.exit_code == 2
-        assert "0002_auth" in result.output
+def test_users_commands_are_available_after_t15(tmp_path: Path) -> None:
+    listed = _invoke(tmp_path, "users", "list")
+    added = runner.invoke(
+        app,
+        [
+            "--home",
+            str(tmp_path),
+            "--fake",
+            "users",
+            "add",
+            "ana",
+            "--role",
+            "recepcion",
+            "--password-env",
+            "T15_PASSWORD",
+        ],
+        env={"T15_PASSWORD": "secret-password-123"},
+    )
+
+    assert listed.exit_code == 0
+    assert "users: 0" in listed.output
+    assert added.exit_code == 0, added.output + str(added.exception)
+    assert "created ana (recepcion)" in added.output

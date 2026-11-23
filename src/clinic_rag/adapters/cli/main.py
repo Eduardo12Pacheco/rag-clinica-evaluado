@@ -14,6 +14,7 @@ from rich.table import Column, Table
 
 from clinic_rag import __version__
 from clinic_rag.adapters.cli.commands._shared import current_settings, merge_reports
+from clinic_rag.adapters.cli.commands.api import register as register_api
 from clinic_rag.adapters.cli.commands.ask import register as register_ask
 from clinic_rag.adapters.cli.commands.audit import register as register_audit
 from clinic_rag.adapters.cli.commands.chat import register as register_chat
@@ -27,6 +28,7 @@ from clinic_rag.adapters.cli.commands.mcp import mcp_app
 from clinic_rag.adapters.cli.commands.models import register as register_models
 from clinic_rag.adapters.cli.commands.search import register as register_search
 from clinic_rag.adapters.cli.commands.seed import register as register_seed
+from clinic_rag.adapters.cli.commands.serve import register as register_serve
 from clinic_rag.adapters.cli.commands.users import register as register_users
 from clinic_rag.application.ports import DocumentFilters
 from clinic_rag.bootstrap import Container, build_container
@@ -361,5 +363,7 @@ register_audit(app, container=_container)
 register_doctor(app, container=_container)
 register_config(app, container=_container)
 register_users(app, container=_container)
+register_serve(app)
+register_api(app)
 register_eval(app)
 register_experiment(app)

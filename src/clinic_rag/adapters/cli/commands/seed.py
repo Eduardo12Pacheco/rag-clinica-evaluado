@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import secrets
 import string
 from pathlib import Path
@@ -13,6 +14,7 @@ from rich.table import Table
 
 import clinic_rag
 from clinic_rag.adapters.cli.commands._shared import ContainerFactory, merge_reports
+from clinic_rag.adapters.storage.auth_repo import ensure_demo_users
 from clinic_rag.application.ports import DocumentFilters
 from clinic_rag.domain.errors import ClinicRagError
 from clinic_rag.domain.models import Role
@@ -28,6 +30,19 @@ def demo_credentials() -> list[tuple[str, str]]:
         (username, "".join(secrets.choice(PASSWORD_ALPHABET) for _ in range(16)))
         for username in ("recepcion", "clinician", "admin")
     ]
+
+
+def _demo_passwords_from_env() -> dict[str, str] | None:
+    """Parse ``CLINIC_E2E_PASSWORDS=user=pw,user=pw`` (tests and e2e only)."""
+    raw = os.environ.get("CLINIC_E2E_PASSWORDS", "").strip()
+    if not raw:
+        return None
+    parsed: dict[str, str] = {}
+    for item in raw.split(","):
+        username, _, password = item.partition("=")
+        if username.strip() and password:
+            parsed[username.strip()] = password
+    return parsed or None
 
 
 def register(app: typer.Typer, *, container: ContainerFactory) -> None:
@@ -81,13 +96,12 @@ def register(app: typer.Typer, *, container: ContainerFactory) -> None:
                 err=True,
             )
         if demo_users:
+            provided = _demo_passwords_from_env()
+            credentials = ensure_demo_users(instance.auth, provided)
             typer.echo("")
-            typer.echo(
-                "demo users (passwords shown once; accounts activate with the auth "
-                "migration shipped by T15):"
-            )
+            typer.echo("demo users (passwords shown once):")
             table = Table("Usuario", "Contraseña")
-            for username, password in demo_credentials():
+            for username, password in credentials.items():
                 table.add_row(username, password)
             console.print(table, crop=False)
         raise typer.Exit(1 if report.failed else 0)
