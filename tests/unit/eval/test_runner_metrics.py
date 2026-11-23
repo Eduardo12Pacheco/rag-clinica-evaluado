@@ -88,7 +88,13 @@ def _report(runner: EvalRunner) -> EvalReport:
             "answer",
             observed="answer",
             passed=True,
-            retrieval={"recall@5": 1.0, "ndcg@5": 1.0},
+            retrieval={
+                "recall@5": 1.0,
+                "full_recall@5": 1.0,
+                "mrr@10": 1.0,
+                "ndcg@5": 1.0,
+                "context_precision@5": 1.0,
+            },
             groundedness=(1, 2),
             citation_accuracy=0.5,
             key_facts_found=["k"],
@@ -112,6 +118,10 @@ def test_aggregates_hand_computed_metrics(runner: EvalRunner) -> None:
     report = _report(runner)
 
     assert report.metric("recall@5") == 1.0
+    assert report.metric("full_recall@5") == 1.0
+    assert report.metric("mrr@10") == 1.0
+    assert report.metric("ndcg@5") == 1.0
+    assert report.metric("context_precision@5") == 1.0
     assert report.metric("answer_pass_rate") == 0.5
     assert report.metric("faithfulness") == pytest.approx(0.25)
     assert report.metric("citation_accuracy") == pytest.approx(0.25)
