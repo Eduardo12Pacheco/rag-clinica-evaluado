@@ -23,6 +23,7 @@ from clinic_rag.adapters.cli.commands.eval import register as register_eval
 from clinic_rag.adapters.cli.commands.experiment import register as register_experiment
 from clinic_rag.adapters.cli.commands.graph import register as register_graph
 from clinic_rag.adapters.cli.commands.index import register as register_index
+from clinic_rag.adapters.cli.commands.mcp import mcp_app
 from clinic_rag.adapters.cli.commands.models import register as register_models
 from clinic_rag.adapters.cli.commands.search import register as register_search
 from clinic_rag.adapters.cli.commands.seed import register as register_seed
@@ -42,6 +43,7 @@ app = typer.Typer(
 )
 docs_app = typer.Typer(help="List, inspect, delete and release ingested documents.")
 app.add_typer(docs_app, name="docs")
+app.add_typer(mcp_app, name="mcp")
 
 console = Console(width=200)
 
