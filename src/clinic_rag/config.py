@@ -81,7 +81,7 @@ class Settings(BaseSettings):
         default="fold_stem", description="Lexical analyzer: folding with or without stemming."
     )
     retrieval_mode: RetrievalSetting = Field(
-        default="hybrid", description="Default retrieval mode."
+        default="vector", description="Default retrieval mode."
     )
     k: int = Field(default=5, ge=1, le=20, description="Default number of results.")
     fetch_k: int = Field(default=30, ge=1, description="Candidates fetched per index.")

@@ -27,7 +27,7 @@ datos (solo las claves marcadas) > valor por defecto**.
 | `CLINIC_RERANK_ONNX_VARIANT` | `Literal['auto', 'avx2', 'arm64']` | `auto` | ONNX reranker variant: auto, avx2 or arm64. | entorno > defecto |
 | `CLINIC_CHUNKER` | `str` | `markdown_600` | Active chunker config id. | entorno > base de datos > defecto |
 | `CLINIC_ANALYZER` | `Literal['fold', 'fold_stem']` | `fold_stem` | Lexical analyzer: folding with or without stemming. | entorno > base de datos > defecto |
-| `CLINIC_RETRIEVAL_MODE` | `Literal['bm25', 'vector', 'hybrid']` | `hybrid` | Default retrieval mode. | entorno > base de datos > defecto |
+| `CLINIC_RETRIEVAL_MODE` | `Literal['bm25', 'vector', 'hybrid']` | `vector` | Default retrieval mode. | entorno > base de datos > defecto |
 | `CLINIC_K` | `int` | 5 | Default number of results. | entorno > base de datos > defecto |
 | `CLINIC_FETCH_K` | `int` | 30 | Candidates fetched per index. | entorno > base de datos > defecto |
 | `CLINIC_RRF_K` | `int` | 60 | Reciprocal rank fusion constant. | entorno > base de datos > defecto |

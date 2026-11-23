@@ -22,7 +22,7 @@ def test_defaults_match_decision_d31() -> None:
     assert settings.rerank_provider == "none"
     assert settings.chunker == "markdown_600"
     assert settings.analyzer == "fold_stem"
-    assert settings.retrieval_mode == "hybrid"
+    assert settings.retrieval_mode == "vector"
     assert settings.k == 5
     assert settings.fetch_k == 30
     assert settings.rrf_k == 60
