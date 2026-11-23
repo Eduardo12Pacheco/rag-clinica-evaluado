@@ -427,6 +427,84 @@ class SqlDocumentStore(DocumentStore):
             )
         return True
 
+    def release_quarantined(
+        self,
+        doc_id: str,
+        *,
+        chunks: Sequence[ChunkInsert],
+        embeddings: Sequence[EmbeddingInsert],
+        created_at: str,
+    ) -> IngestOutcome:
+        """Index the current quarantined version and mark the document active."""
+        profiles: dict[str, EmbeddingProfile] = {
+            embedding.profile.id: embedding.profile for embedding in embeddings
+        }
+        for profile in profiles.values():
+            self._vector.ensure(profile)
+        write_vec = self._vector.backend == "sqlite-vec"
+        embeddings_by_profile: dict[str, list[EmbeddingInsert]] = {}
+        for embedding in embeddings:
+            embeddings_by_profile.setdefault(embedding.profile.id, []).append(embedding)
+
+        with self._engine.begin() as conn:
+            row = (
+                conn.execute(select(DocumentRow).where(DocumentRow.id == doc_id))
+                .mappings()
+                .one_or_none()
+            )
+            if row is None:
+                raise ValueError(f"document {doc_id!r} does not exist")
+            plan = IngestPlan(
+                document_id=doc_id,
+                title=str(row["title"]),
+                classification=Classification(str(row["classification"])),
+                source_type=str(row["source_type"]),
+                source_path=str(row["source_path"]) if row["source_path"] is not None else None,
+                content_hash=str(row["content_hash"]),
+                action="updated",
+                version=int(row["current_version"]),
+                canonical_text="",
+                created_at=created_at,
+                status="active",
+                chunks=list(chunks),
+                embeddings=list(embeddings),
+            )
+            old_rowids = [
+                int(item[0])
+                for item in conn.exec_driver_sql(
+                    "SELECT id FROM chunks WHERE document_id = ?", (doc_id,)
+                ).fetchall()
+            ]
+            self._delete_chunks(conn, old_rowids, write_vec=write_vec)
+            conn.execute(
+                update(DocumentRow)
+                .where(DocumentRow.id == doc_id)
+                .values(status="active", updated_at=created_at, deleted_at=None)
+            )
+            rowid_by_chunk_id: dict[str, int] = {}
+            for chunk in chunks:
+                rowid_by_chunk_id[chunk.chunk_id] = self._insert_chunk(conn, plan, chunk)
+            for profile_id, items in embeddings_by_profile.items():
+                profile = profiles[profile_id]
+                rows = [
+                    EmbeddingWrite(
+                        chunk_rowid=rowid_by_chunk_id[item.chunk_id],
+                        vector=item.vector,
+                        clearance=clearance_of(plan.classification),
+                    )
+                    for item in items
+                ]
+                write_embedding_rows(conn, profile, rows, write_vec=write_vec)
+
+        risk_flags = sorted({flag for chunk in chunks for flag in chunk.risk_flags})
+        return IngestOutcome(
+            doc_id=doc_id,
+            action="updated",
+            version=plan.version,
+            n_chunks=len(chunks),
+            risk_flags=risk_flags,
+        )
+
     # --------------------------------------------------------------------- chunks
     def list_chunks(self, doc_id: str, *, version: int | None = None) -> list[ChunkRecord]:
         if version is None:

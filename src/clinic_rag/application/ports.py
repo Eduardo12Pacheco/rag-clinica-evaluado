@@ -413,6 +413,22 @@ class ParserPort(Protocol):
         ...
 
 
+class ParserRegistryPort(Protocol):
+    """Resolve a filename suffix to a parser adapter."""
+
+    def for_filename(self, filename: str) -> ParserPort:
+        """Return the parser for ``filename`` or raise ``ParseError``."""
+        ...
+
+
+class SidecarReaderPort(Protocol):
+    """Read optional sidecar metadata next to a source file."""
+
+    def load(self, path: Path) -> dict[str, Any]:
+        """Return ``id``/``title``/``classification`` when present."""
+        ...
+
+
 class LexicalIndexPort(Protocol):
     """FTS5 BM25 index."""
 
@@ -505,6 +521,17 @@ class DocumentStore(Protocol):
 
     def delete_document(self, doc_id: str) -> bool:
         """Remove chunks and indexes, keeping version history."""
+        ...
+
+    def release_quarantined(
+        self,
+        doc_id: str,
+        *,
+        chunks: Sequence[ChunkInsert],
+        embeddings: Sequence[EmbeddingInsert],
+        created_at: str,
+    ) -> IngestOutcome:
+        """Index a quarantined document's current version without a new version row."""
         ...
 
     def list_chunks(self, doc_id: str, *, version: int | None = None) -> list[ChunkRecord]:
