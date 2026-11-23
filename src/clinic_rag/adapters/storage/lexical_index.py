@@ -40,7 +40,6 @@ def write_fts_rows(
     rowids = [rowid for rowid, _, _ in rows]
     conn.exec_driver_sql(
         f"DELETE FROM chunks_fts WHERE rowid IN ({_placeholders(len(rowids))})",  # noqa: S608
-
         tuple(rowids),
     )
     for rowid, index_text, clearance in rows:
@@ -57,7 +56,6 @@ def delete_fts_rows(conn: Connection, chunk_rowids: Sequence[int]) -> None:
         return
     conn.exec_driver_sql(
         f"DELETE FROM chunks_fts WHERE rowid IN ({_placeholders(len(chunk_rowids))})",  # noqa: S608
-
         tuple(chunk_rowids),
     )
 
