@@ -16,9 +16,9 @@ from clinic_rag.adapters.llm.factory import (
     build_chat,
     build_fake_chat,
 )
+from clinic_rag.adapters.llm.heuristic import HeuristicChatModel
 from clinic_rag.adapters.llm.ollama import OllamaChatModel
 from clinic_rag.adapters.llm.openai import OpenAIChatModel
-from clinic_rag.adapters.llm.scripted import ScriptedChatModel
 from clinic_rag.application.graph.schemas import ClassifyOut
 from clinic_rag.application.ports import JsonRequest, LlmTask
 from clinic_rag.config import Settings
@@ -67,7 +67,7 @@ def test_openai_embeddings_use_the_environment_key(
 
 def test_fake_chat_is_selected_by_the_fake_flag_even_for_openai(tmp_home: Path) -> None:
     adapter = build_chat(Settings(home=tmp_home, fake=True, chat_provider="openai"))
-    assert isinstance(adapter, ScriptedChatModel)
+    assert isinstance(adapter, HeuristicChatModel)
     result = adapter.complete_json(
         JsonRequest(
             task=LlmTask.CLASSIFY,
@@ -83,7 +83,7 @@ def test_fake_chat_builder_is_stable_across_calls() -> None:
     first = build_fake_chat()
     second = build_fake_chat()
     assert first is not second
-    assert first.name == "scripted"
+    assert first.name == "heuristic"
 
 
 def test_ollama_chat_is_the_default(tmp_home: Path) -> None:
@@ -116,5 +116,5 @@ def test_missing_openai_extra_raises_a_config_error(monkeypatch: pytest.MonkeyPa
 def test_factory_return_types_implement_the_protocols(tmp_home: Path) -> None:
     embeddings = build_embeddings(Settings(home=tmp_home, fake=True))
     chat = build_chat(Settings(home=tmp_home, fake=True))
-    assert isinstance(chat, ScriptedChatModel)
+    assert isinstance(chat, HeuristicChatModel)
     assert callable(embeddings.embed_documents)
