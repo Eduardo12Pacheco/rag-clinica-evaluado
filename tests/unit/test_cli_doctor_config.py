@@ -34,6 +34,9 @@ def test_doctor_offline_passes_on_a_seeded_fake_home(seeded_home: Path) -> None:
     assert payload["ok"] is True
     names = {check["name"] for check in payload["checks"]}
     assert {"python", "sqlite", "sqlite_vec", "migrations", "embeddings", "ports"} <= names
+    checks = {check["name"]: check for check in payload["checks"]}
+    assert checks["frozen"]["status"] == "ok"
+    assert checks["frozen"]["detail"] == "false"
 
 
 def test_doctor_text_output_reports_ok(seeded_home: Path) -> None:

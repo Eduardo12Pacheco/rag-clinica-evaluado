@@ -46,6 +46,12 @@ def _check_python() -> Check:
     return Check("python", status, f"{version}")
 
 
+def _check_frozen() -> Check:
+    """Report whether the process runs from a PyInstaller bundle (S62, T21)."""
+    frozen = "true" if getattr(sys, "frozen", False) else "false"
+    return Check("frozen", OK, frozen)
+
+
 def _check_sqlite(instance: Container) -> list[Check]:
     checks: list[Check] = []
     connection = sqlite3.connect(":memory:")
@@ -193,7 +199,7 @@ def _check_langsmith() -> Check:
 def collect_checks(instance: Container, *, offline: bool) -> list[Check]:
     """Run every doctor check and return the results in display order."""
     settings = instance.settings
-    checks = [_check_python(), *_check_sqlite(instance), _check_data_dir(instance)]
+    checks = [_check_python(), _check_frozen(), *_check_sqlite(instance), _check_data_dir(instance)]
     checks.extend(
         [
             _check_ports(settings),
