@@ -9,12 +9,24 @@ from support.api_client import SAMPLE, csrf_headers, login
 
 def test_audit_lists_login_ingest_and_delete_events(client, api_app) -> None:
     csrf = login(client)
-    client.post("/api/v1/documents/horarios-y-sedes/reingest", headers=csrf_headers(csrf))
-    client.delete("/api/v1/documents/horarios-y-sedes", headers=csrf_headers(csrf))
+    uploaded = client.post(
+        "/api/v1/documents",
+        files={
+            "file": (
+                "informacion-sedes.html",
+                (SAMPLE / "formats" / "informacion-sedes.html").read_bytes(),
+                "text/html",
+            )
+        },
+        data={"classification": "public"},
+        headers=csrf_headers(csrf),
+    )
+    assert uploaded.status_code == 201, uploaded.text
+    client.delete("/api/v1/documents/informacion-sedes", headers=csrf_headers(csrf))
     payload = client.get("/api/v1/audit").json()
 
     events = {item["event"] for item in payload["items"]}
-    assert {"auth.login", "doc.delete"} <= events
+    assert {"auth.login", "ingest.document", "doc.delete"} <= events
     assert payload["chain"]["ok"] is True
     assert payload["chain"]["events"] > 0
     assert payload["chain"]["first_bad_seq"] is None
