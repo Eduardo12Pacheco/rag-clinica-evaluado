@@ -46,12 +46,16 @@ export function AnswerCard({ answer, isStreaming, trace, rounds, onSelectCitatio
       ) : (
         <div className="space-y-3">
           <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
-            <Badge tone="neutral">
-              {t("playground.answer.latency")}: {t("common.millis", { value: Math.round(answer.latency_ms) })}
-            </Badge>
-            <Badge tone="neutral">
-              {answer.usage.prompt + answer.usage.completion} {t("playground.answer.tokens")}
-            </Badge>
+            <span data-volatile>
+              <Badge tone="neutral">
+                {t("playground.answer.latency")}: {t("common.millis", { value: Math.round(answer.latency_ms) })}
+              </Badge>
+            </span>
+            <span data-volatile>
+              <Badge tone="neutral">
+                {answer.usage.prompt + answer.usage.completion} {t("playground.answer.tokens")}
+              </Badge>
+            </span>
             {answer.partial ? <Badge tone="warning">{t("playground.answer.partial")}</Badge> : null}
           </div>
 

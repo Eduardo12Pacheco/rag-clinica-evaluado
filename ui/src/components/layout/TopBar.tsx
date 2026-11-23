@@ -11,6 +11,7 @@ import { ThemeToggle, type Theme } from "./ThemeToggle";
 interface TopBarProps {
   theme: Theme;
   onToggleTheme: () => void;
+  onOpenPalette: () => void;
 }
 
 const ROLE_KEYS: Record<string, TranslationKey> = {
@@ -20,7 +21,7 @@ const ROLE_KEYS: Record<string, TranslationKey> = {
 };
 
 /** 56 px top bar: brand, search, model status, demo pill, theme and user menu (DESIGN §3). */
-export function TopBar({ theme, onToggleTheme }: TopBarProps) {
+export function TopBar({ theme, onToggleTheme, onOpenPalette }: TopBarProps) {
   const navigate = useNavigate();
   const session = useSession();
   const ready = useReady();
@@ -44,7 +45,7 @@ export function TopBar({ theme, onToggleTheme }: TopBarProps) {
       <button
         type="button"
         className="ml-auto flex h-9 w-64 max-w-[40vw] items-center gap-2 rounded-[var(--radius-sm)] border border-border bg-surface-2 px-3 text-sm text-subtle hover:border-accent"
-        onClick={() => undefined}
+        onClick={onOpenPalette}
       >
         <Search size={16} aria-hidden="true" />
         <span className="truncate">{t("search.placeholder")}</span>

@@ -42,7 +42,7 @@ export function HistoryChart({ runs }: HistoryChartProps) {
           {t("evaluacion.history.empty")}
         </p>
       ) : (
-        <div data-testid="eval-history-chart">
+        <div data-testid="eval-history-chart" data-volatile>
           <div className="h-56 w-full" aria-hidden="true" inert>
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={points} margin={{ top: 8, right: 12, bottom: 4, left: -16 }}>

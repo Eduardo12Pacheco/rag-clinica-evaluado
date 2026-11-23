@@ -63,7 +63,10 @@ export function RunList({
                   <span className="min-w-0 truncate text-sm font-medium text-fg">{run.name}</span>
                   <StatusBadge status={run.status} />
                 </span>
-                <span className={cn("mt-0.5 block truncate text-xs", selected ? "text-muted" : "text-subtle")}>
+                <span
+                  data-volatile
+                  className={cn("mt-0.5 block truncate text-xs", selected ? "text-muted" : "text-subtle")}
+                >
                   {formatRunDate(run.ts)}
                 </span>
                 {run.status === "running" ? (

@@ -52,7 +52,7 @@ export function Table<T>({
         role="region"
         aria-label={caption ?? t("common.tableRegion")}
         tabIndex={0}
-        className="max-h-[560px] overflow-auto"
+        className="max-h-[560px] overflow-auto [scrollbar-gutter:stable]"
       >
         <table className="w-full border-collapse text-left text-sm">
           {caption ? (
@@ -88,16 +88,35 @@ export function Table<T>({
                     ))}
                   </tr>
                 ))
-              : visible.map((row) => (
+              : visible.map((row, index) => (
                   <tr
                     key={getRowKey(row)}
                     data-state={rowClassName?.(row)}
+                    tabIndex={onRowClick ? 0 : undefined}
                     className={cn(
                       "h-11 border-b border-border last:border-b-0",
                       onRowClick && "cursor-pointer hover:bg-surface-2",
                       rowClassName?.(row),
                     )}
                     onClick={onRowClick ? () => onRowClick(row) : undefined}
+                    onKeyDown={(event) => {
+                      if (onRowClick == null) {
+                        return;
+                      }
+                      if (event.key === "Enter") {
+                        onRowClick(row);
+                        return;
+                      }
+                      if (event.key !== "j" && event.key !== "k") {
+                        return;
+                      }
+                      event.preventDefault();
+                      const siblings = event.currentTarget.parentElement?.children;
+                      const target = siblings?.item(index + (event.key === "j" ? 1 : -1));
+                      if (target instanceof HTMLElement) {
+                        target.focus();
+                      }
+                    }}
                   >
                     {columns.map((column) => (
                       <td

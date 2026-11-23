@@ -1,5 +1,6 @@
 import { SlidersHorizontal } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router";
 
 import { useModelStatus, useReady } from "../../api/hooks";
 import type { Citation, Role } from "../../api/types";
@@ -28,9 +29,11 @@ type RightTab = "source" | "options";
 /** Playground screen: query, answer with citations, retrieval debug and source panel (S48). */
 export function PlaygroundPage() {
   const { state, ask } = useQueryStream();
+  const [searchParams, setSearchParams] = useSearchParams();
   const ready = useReady();
   const models = useModelStatus();
-  const [question, setQuestion] = useState("");
+  const initialQuery = searchParams.get("q") ?? "";
+  const [question, setQuestion] = useState(initialQuery);
   const [role, setRole] = useState<Role>("patient");
   const [options, setOptions] = useState<PlaygroundOptions>(() => loadOptions());
   const [rightTab, setRightTab] = useState<RightTab>("source");
@@ -40,6 +43,12 @@ export function PlaygroundPage() {
   useEffect(() => {
     saveOptions(options);
   }, [options]);
+
+  useEffect(() => {
+    if (initialQuery !== "") {
+      setSearchParams({}, { replace: true });
+    }
+  }, [initialQuery, setSearchParams]);
 
   const isStreaming = state.status === "streaming";
   const offline = ready.data != null && !ready.data.chat.ok;

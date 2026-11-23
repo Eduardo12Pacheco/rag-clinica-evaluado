@@ -57,7 +57,11 @@ export function DocumentTable({
     {
       key: "updated",
       header: t("documentos.table.updated"),
-      render: (row) => <span className="text-muted">{formatDateTime(row.updated_at)}</span>,
+      render: (row) => (
+        <span className="text-muted" data-volatile>
+          {formatDateTime(row.updated_at)}
+        </span>
+      ),
     },
     {
       key: "status",
