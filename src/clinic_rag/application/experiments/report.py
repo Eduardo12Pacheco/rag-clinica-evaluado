@@ -145,16 +145,26 @@ def select_best(
 ) -> BestRun:
     """Return the best reference-k run (nDCG, then MRR, then lower p50)."""
     key = f"{metric}@{reference_k}"
-    if split is not None:
+    if split is not None and any(key in run.split_metrics.get(split, {}) for run in runs):
         candidates = [
             run for run in runs if run.k == reference_k and key in run.split_metrics.get(split, {})
         ]
-        if not candidates:
-            split = None
-    else:
-        candidates = []
-    if split is None:
-        candidates = [run for run in runs if run.k == reference_k and key in run.metrics]
+        winner = min(
+            candidates,
+            key=lambda run: (
+                -run.split_metrics[split][key].mean,
+                -run.metrics["mrr@10"].mean,
+                run.latency_ms.p50,
+                run.id,
+            ),
+        )
+        return BestRun(
+            reference_k=reference_k,
+            run_id=winner.id,
+            metric=key,
+            value=winner.split_metrics[split][key].mean,
+        )
+    candidates = [run for run in runs if run.k == reference_k and key in run.metrics]
     if not candidates:
         raise ValueError(f"no run at reference_k={reference_k}")
     winner = min(
@@ -362,6 +372,10 @@ def _embedded_real_section(result: ExperimentResult, assets_prefix: str) -> list
         "## Medición con modelos reales",
         "",
         "> Cifras medidas con Ollama (`bge-m3` + `qwen2.5:7b-instruct`) y el reranker ONNX.",
+        "",
+        "La configuración recomendada puede usar el reranker ONNX opcional; los valores "
+        "por defecto del producto se eligen entre las configuraciones sin reranker para "
+        "mantener una instalación offline sin descargas obligatorias.",
         "",
         *demoted,
         *split_lines,

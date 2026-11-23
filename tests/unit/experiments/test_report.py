@@ -166,6 +166,23 @@ def test_best_selection_uses_ndcg_then_mrr_then_latency() -> None:
     assert select_best([first, second], reference_k=5).run_id == "b"
 
 
+def test_best_selection_can_use_the_dev_split() -> None:
+    metric = lambda value: MetricSummary(  # noqa: E731 - concise local helper
+        mean=value, ci_low=value - 0.01, ci_high=value + 0.01, n=40
+    )
+    first = _run(
+        run_id="a", chunking="x", retrieval="hybrid", rerank=False, ndcg=0.9, mrr=0.9, p50=9.0
+    ).model_copy(update={"split_metrics": {"dev": {"ndcg@5": metric(0.5)}}})
+    second = _run(
+        run_id="b", chunking="x", retrieval="hybrid", rerank=False, ndcg=0.8, mrr=0.8, p50=5.0
+    ).model_copy(update={"split_metrics": {"dev": {"ndcg@5": metric(0.7)}}})
+
+    best = select_best([first, second], reference_k=5, split="dev")
+
+    assert best.run_id == "b"
+    assert best.value == 0.7
+
+
 def test_factor_effects_use_reference_depth_and_own_depth_for_k() -> None:
     effects = compute_factor_effects(_result().runs, reference_k=5)
     assert effects["retrieval"] == {"bm25": 0.625, "hybrid": 0.715}
