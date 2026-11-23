@@ -20,6 +20,7 @@ from clinic_rag.adapters.cli.commands.chat import register as register_chat
 from clinic_rag.adapters.cli.commands.config import register as register_config
 from clinic_rag.adapters.cli.commands.doctor import register as register_doctor
 from clinic_rag.adapters.cli.commands.eval import register as register_eval
+from clinic_rag.adapters.cli.commands.experiment import register as register_experiment
 from clinic_rag.adapters.cli.commands.graph import register as register_graph
 from clinic_rag.adapters.cli.commands.index import register as register_index
 from clinic_rag.adapters.cli.commands.models import register as register_models
@@ -359,3 +360,4 @@ register_doctor(app, container=_container)
 register_config(app, container=_container)
 register_users(app, container=_container)
 register_eval(app)
+register_experiment(app)
