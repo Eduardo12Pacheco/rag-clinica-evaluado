@@ -1,0 +1,22 @@
+# Fake-model override for CI and offline demos (D39).
+#
+# It forces the deterministic fake chat/embeddings/judge/reranker profile and
+# removes the Ollama dependency, so `up` downloads no model weights. The
+# orchestrator addition (2026-11-22) requires `depends_on: !reset {}` rather
+# than a plain merge, and puts Ollama behind the `real` profile so it is not
+# even listed by `docker compose config --services`.
+services:
+  app:
+    depends_on: !reset {}
+    environment:
+      CLINIC_FAKE: "1"
+      CLINIC_CHAT_PROVIDER: fake
+      CLINIC_EMBEDDING_PROVIDER: fake
+      CLINIC_JUDGE: deterministic
+      CLINIC_RERANK_PROVIDER: none
+
+  ollama:
+    profiles: ["real"]
+
+  model-pull:
+    profiles: ["real"]

@@ -53,6 +53,21 @@ function Get-Sha256 {
     return (Get-FileHash -Algorithm SHA256 -LiteralPath $Path).Hash.ToLowerInvariant()
 }
 
+function Get-RemoteFile {
+    param([string]$Uri, [string]$OutFile)
+    # D38: `file://` is supported for installer tests and local mirrors.
+    # Invoke-WebRequest does not handle the file scheme, so copy locally.
+    if ($Uri.StartsWith("file://", [System.StringComparison]::OrdinalIgnoreCase)) {
+        $local = ([System.Uri]$Uri).LocalPath
+        if ($local -match '^/[A-Za-z]:[/\\]') {
+            $local = $local.Substring(1)
+        }
+        Copy-Item -LiteralPath $local -Destination $OutFile -Force
+        return
+    }
+    Invoke-WebRequest -UseBasicParsing -Uri $Uri -OutFile $OutFile
+}
+
 function Assert-SupportedPlatform {
     if ($env:PROCESSOR_ARCHITECTURE -ne "AMD64") {
         throw "unsupported platform: $env:PROCESSOR_ARCHITECTURE (windows-x64 is required)"
@@ -139,9 +154,9 @@ New-Item -ItemType Directory -Path $work -Force | Out-Null
 try {
     Write-Log "Downloading $Archive"
     $checksums = Join-Path $work "SHA256SUMS"
-    Invoke-WebRequest -UseBasicParsing -Uri "$BaseUrl/SHA256SUMS" -OutFile $checksums
+    Get-RemoteFile -Uri "$BaseUrl/SHA256SUMS" -OutFile $checksums
     $archivePath = Join-Path $work $Archive
-    Invoke-WebRequest -UseBasicParsing -Uri "$BaseUrl/$Archive" -OutFile $archivePath
+    Get-RemoteFile -Uri "$BaseUrl/$Archive" -OutFile $archivePath
 
     $expected = $null
     foreach ($line in Get-Content -LiteralPath $checksums) {

@@ -1,0 +1,87 @@
+# Docker Compose bundle for the fictional Clínica Dental Ceibo RAG assistant.
+#
+#   docker compose -p rag-clinica-evaluado \
+#     -f packaging/compose/docker-compose.yml \
+#     -f packaging/compose/docker-compose.fake.yml up -d --build
+#
+# Real local models (Ollama + bge-m3 + qwen2.5:7b-instruct):
+#
+#   docker compose -p rag-clinica-evaluado -f packaging/compose/docker-compose.yml \
+#     --profile init up -d --build
+#
+# Host ports are fixed by D1: 24000 app, 24010 Ollama (loopback only).
+name: rag-clinica-evaluado
+
+services:
+  app:
+    image: rag-clinica-evaluado-app:0.1.0
+    build:
+      context: ../..
+      dockerfile: packaging/compose/Dockerfile
+    ports:
+      - "127.0.0.1:24000:24000"
+    environment:
+      CLINIC_HOME: /data
+      CLINIC_HOST: 0.0.0.0
+      CLINIC_PORT: "24000"
+      CLINIC_CHAT_PROVIDER: ${CLINIC_CHAT_PROVIDER:-ollama}
+      CLINIC_CHAT_MODEL: ${CLINIC_CHAT_MODEL:-qwen2.5:7b-instruct}
+      CLINIC_EMBEDDING_PROVIDER: ${CLINIC_EMBEDDING_PROVIDER:-ollama}
+      CLINIC_EMBEDDING_MODEL: ${CLINIC_EMBEDDING_MODEL:-bge-m3}
+      CLINIC_OLLAMA_URL: http://ollama:11434
+      CLINIC_ALLOWED_HOSTS: ${CLINIC_ALLOWED_HOSTS:-localhost:*,127.0.0.1:*}
+      CLINIC_LOG_FORMAT: json
+    volumes:
+      - clinic-data:/data
+    depends_on:
+      ollama:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import sys, urllib.request;
+          sys.exit(0 if urllib.request.urlopen(
+          'http://127.0.0.1:24000/api/v1/health', timeout=3).status == 200 else 1)
+      interval: 5s
+      timeout: 5s
+      retries: 36
+      start_period: 90s
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:0.40.17
+    ports:
+      - "127.0.0.1:24010:11434"
+    volumes:
+      - ollama-models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 10s
+    restart: unless-stopped
+
+  # Opt-in one-shot job: `--profile init up` pulls the two default models.
+  # It never runs with the fake override, so CI downloads no model weights.
+  model-pull:
+    image: ollama/ollama:0.40.17
+    profiles: ["init"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - ollama pull bge-m3 && ollama pull qwen2.5:7b-instruct
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    restart: "no"
+
+volumes:
+  clinic-data:
+    name: rag-clinica-evaluado-clinic-data
+  ollama-models:
+    name: rag-clinica-evaluado-ollama-models

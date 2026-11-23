@@ -1,0 +1,14 @@
+# Optional GPU override: exposes the host NVIDIA devices to Ollama.
+#
+#   docker compose -p rag-clinica-evaluado \
+#     -f packaging/compose/docker-compose.yml \
+#     -f packaging/compose/docker-compose.gpu.yml --profile init up -d --build
+services:
+  ollama:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
