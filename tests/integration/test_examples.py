@@ -39,3 +39,14 @@ def test_sdk_example_prints_a_cited_answer() -> None:
     assert "status: answered" in result.stdout
     assert "08:00" in result.stdout
     assert "[1]" in result.stdout
+
+
+def test_mcp_example_prints_the_tools_and_one_answer() -> None:
+    result = _run("03_mcp_client.py")
+
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "search_clinic_knowledge" in result.stdout
+    assert "answer_clinic_question" in result.stdout
+    assert "list_documents" in result.stdout
+    assert "status: answered" in result.stdout
+    assert "[1]" in result.stdout
