@@ -19,7 +19,7 @@ from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
 from pydantic import BaseModel, ValidationError
 
 from clinic_rag.adapters.llm.json_utils import extract_json
-from clinic_rag.application.ports import JsonRequest, JsonResult
+from clinic_rag.application.ports import JsonRequest, JsonResult, LlmTask
 from clinic_rag.domain.errors import LlmProtocolError, ModelUnavailable
 from clinic_rag.domain.models import TokenUsage
 
@@ -79,7 +79,7 @@ class StructuredChatModel(ABC):
         return self._name
 
     @abstractmethod
-    def _invoke(self, messages: list[BaseMessage], schema: type[BaseModel]) -> Any:
+    def _invoke(self, messages: list[BaseMessage], schema: type[BaseModel], task: LlmTask) -> Any:
         """Run one provider call and return an ``AIMessage``-like object."""
 
     def complete_json[T: BaseModel](self, request: JsonRequest[T]) -> JsonResult[T]:
@@ -92,7 +92,7 @@ class StructuredChatModel(ABC):
         last_error: Exception | None = None
         for attempt in range(MAX_ATTEMPTS):
             try:
-                message = self._invoke(messages, request.schema)
+                message = self._invoke(messages, request.schema, request.task)
             except (httpx.TransportError, ConnectionError, TimeoutError, OSError) as exc:
                 detail = f" {self._transport_hint}" if self._transport_hint else ""
                 raise ModelUnavailable(

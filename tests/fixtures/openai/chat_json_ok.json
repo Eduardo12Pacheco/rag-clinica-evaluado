@@ -1,0 +1,17 @@
+{
+  "id": "chatcmpl-demo",
+  "object": "chat.completion",
+  "created": 1764672000,
+  "model": "gpt-4.1-mini",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"domain\": \"in_domain\", \"medical_advice\": false, \"emergency\": false, \"needs_decomposition\": false}"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {"prompt_tokens": 42, "completion_tokens": 9, "total_tokens": 51}
+}

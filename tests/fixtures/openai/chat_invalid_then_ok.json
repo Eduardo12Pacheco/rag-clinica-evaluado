@@ -1,0 +1,30 @@
+[
+  {
+    "id": "chatcmpl-invalid",
+    "object": "chat.completion",
+    "created": 1764672001,
+    "model": "gpt-4.1-mini",
+    "choices": [
+      {
+        "index": 0,
+        "message": {"role": "assistant", "content": "esto no es json"},
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {"prompt_tokens": 10, "completion_tokens": 2, "total_tokens": 12}
+  },
+  {
+    "id": "chatcmpl-ok",
+    "object": "chat.completion",
+    "created": 1764672002,
+    "model": "gpt-4.1-mini",
+    "choices": [
+      {
+        "index": 0,
+        "message": {"role": "assistant", "content": "{\"domain\": \"out_of_domain\"}"},
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {"prompt_tokens": 12, "completion_tokens": 4, "total_tokens": 16}
+  }
+]

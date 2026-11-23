@@ -11,6 +11,7 @@ from ollama import ResponseError
 from pydantic import BaseModel
 
 from clinic_rag.adapters.llm._structured import StructuredChatModel
+from clinic_rag.application.ports import LlmTask
 from clinic_rag.domain.errors import ModelUnavailable
 
 CONNECT_TIMEOUT_S = 3.0
@@ -52,7 +53,8 @@ class OllamaChatModel(StructuredChatModel):
         )
         self._probe = httpx.Client(timeout=httpx.Timeout(timeout_s, connect=connect_timeout_s))
 
-    def _invoke(self, messages: list[BaseMessage], schema: type[BaseModel]) -> Any:
+    def _invoke(self, messages: list[BaseMessage], schema: type[BaseModel], task: LlmTask) -> Any:
+        del task  # Ollama binds the schema itself; the task name is not sent.
         bound = self._chat.bind(format=schema.model_json_schema())
         try:
             return bound.invoke(messages)
