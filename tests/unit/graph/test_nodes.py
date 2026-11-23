@@ -294,3 +294,43 @@ def test_finalize_blocks_internal_fingerprints_for_patients() -> None:
     assert result["answer"]["leak_blocked"] is True
     assert result["answer"]["text"] == "No puedo compartir esa información por este canal."
     assert [event[0] for event in audit.events] == ["policy.blocked_output"]
+
+
+def test_citation_quote_is_the_best_supporting_chunk_sentence() -> None:
+    deps, _ = make_deps()
+    chunk = _chunk(
+        text=(
+            "La limpieza dental cuesta $40.00. "
+            "Atendemos de lunes a viernes y los sábados por la mañana."
+        )
+    )
+    draft = "Atendemos de lunes a viernes y los sábados por la mañana [1]."
+    state = {
+        "question": "q",
+        "role": "patient",
+        "options": RunOptions().model_dump(mode="json"),
+        "run_id": "run_1",
+        "context": [_context_item(chunk, 1)],
+        "draft": draft,
+        "generation_attempt": 1,
+        "citation_report": {
+            "valid": True,
+            "citation_accuracy": 1.0,
+            "sentences": [
+                {
+                    "index": 0,
+                    "text": draft,
+                    "citations": [1],
+                    "substantive": True,
+                    "supported": True,
+                    "codes": [],
+                }
+            ],
+        },
+    }
+
+    result = nodes.make_finalize(deps)(state)
+
+    assert result["answer"]["citations"][0]["quote"] == (
+        "Atendemos de lunes a viernes y los sábados por la mañana."
+    )

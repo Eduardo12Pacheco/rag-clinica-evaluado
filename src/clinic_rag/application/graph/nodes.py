@@ -26,7 +26,12 @@ from clinic_rag.application.graph.schemas import (
 from clinic_rag.application.graph.state import RagState
 from clinic_rag.application.ports import JsonRequest, JsonResult, JudgedSentence, LlmTask
 from clinic_rag.domain.access import AccessPolicy
-from clinic_rag.domain.citations import CitationReport, extract_citations, validate
+from clinic_rag.domain.citations import (
+    CitationReport,
+    extract_citations,
+    split_sentences,
+    validate,
+)
 from clinic_rag.domain.errors import AccessViolation, LlmProtocolError, QuestionTooLong
 from clinic_rag.domain.messages import MSG_ABSTAIN, MSG_BLOCKED_OUTPUT, POLICY_MESSAGES
 from clinic_rag.domain.models import (
@@ -41,6 +46,7 @@ from clinic_rag.domain.models import (
     SentenceVerdict,
     TokenUsage,
 )
+from clinic_rag.domain.text import analyze
 
 MAX_QUESTION_CHARS = 1000
 ACTOR = "graph"
@@ -128,14 +134,33 @@ def _retrieved(state: RagState) -> list[RetrievedChunk]:
     return [RetrievedChunk.model_validate(item) for item in state.get("retrieved") or []]
 
 
+def _best_quote(chunk: RetrievedChunk, answer_sentence: str) -> str:
+    """Return the chunk sentence that best supports the cited answer sentence."""
+    answer_tokens = set(analyze(answer_sentence))
+    best = ""
+    best_score = -1.0
+    for candidate in split_sentences(chunk.text):
+        tokens = set(analyze(candidate))
+        score = len(answer_tokens & tokens) / len(answer_tokens) if answer_tokens else 0.0
+        if score > best_score:
+            best = candidate.strip()
+            best_score = score
+    return best or chunk.cited_quote()
+
+
 def _citations(text: str, context: list[RetrievedChunk]) -> list[Citation]:
     citations: list[Citation] = []
     seen: set[int] = set()
+    sentences = split_sentences(text)
     for number in extract_citations(text):
         if number in seen or not 1 <= number <= len(context):
             continue
         seen.add(number)
         chunk = context[number - 1]
+        sentence = next(
+            (item for item in sentences if number in extract_citations(item)),
+            text,
+        )
         citations.append(
             Citation(
                 n=number,
@@ -143,7 +168,7 @@ def _citations(text: str, context: list[RetrievedChunk]) -> list[Citation]:
                 doc_id=chunk.doc_id,
                 doc_title=chunk.doc_title,
                 heading_path=chunk.heading_path,
-                quote=chunk.cited_quote(),
+                quote=_best_quote(chunk, sentence),
             )
         )
     return citations
