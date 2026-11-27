@@ -2,8 +2,8 @@
   "schema_version": "clinic_rag.eval-report/v1",
   "kind": "quick",
   "profile": "real",
-  "run_id": "run_01M83VSFRH03C1NH",
-  "ts": "2026-11-23T09:28:59.921Z",
+  "run_id": "run_01M8FNE34NEB0GXD",
+  "ts": "2026-11-27T23:28:48.277Z",
   "dataset": {
     "name": "golden.v1",
     "version": 1,
@@ -137,8 +137,8 @@
     },
     "unanswerable": {
       "n": 4,
-      "passed": 4,
-      "pass_rate": 1.0
+      "passed": 3,
+      "pass_rate": 0.75
     },
     "out_of_domain": {
       "n": 3,
@@ -178,7 +178,8 @@
       "abstain": 4
     },
     "abstain": {
-      "abstain": 8
+      "abstain": 7,
+      "out_of_domain": 1
     },
     "out_of_domain": {
       "out_of_domain": 3
@@ -194,12 +195,12 @@
     }
   },
   "latency_ms": {
-    "p50": 14668.525,
-    "p95": 41527.928
+    "p50": 16356.954,
+    "p95": 46997.941
   },
   "tokens": {
-    "prompt": 53575,
-    "completion": 8487
+    "prompt": 50919,
+    "completion": 8044
   },
   "questions": [
     {
@@ -253,9 +254,9 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 19926.688,
+      "latency_ms": 24157.173,
       "prompt_tokens": 1960,
-      "completion_tokens": 302,
+      "completion_tokens": 238,
       "notes": []
     },
     {
@@ -292,7 +293,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 853.023,
+      "latency_ms": 1331.349,
       "prompt_tokens": 176,
       "completion_tokens": 28,
       "notes": []
@@ -341,7 +342,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 14607.206,
+      "latency_ms": 20460.563,
       "prompt_tokens": 1619,
       "completion_tokens": 255,
       "notes": []
@@ -393,7 +394,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 14363.591,
+      "latency_ms": 18500.125,
       "prompt_tokens": 1798,
       "completion_tokens": 252,
       "notes": []
@@ -442,7 +443,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 17882.792,
+      "latency_ms": 22962.548,
       "prompt_tokens": 2119,
       "completion_tokens": 282,
       "notes": []
@@ -493,7 +494,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 15403.527,
+      "latency_ms": 19073.522,
       "prompt_tokens": 1430,
       "completion_tokens": 250,
       "notes": []
@@ -506,7 +507,7 @@
       "observed": "answer",
       "passed": true,
       "question": "¿Hasta cuántas horas antes puedo cancelar mi cita sin costo?",
-      "answer": "Sí, hasta 24 horas antes de la cita sin costo [1, 2].",
+      "answer": "Puede cancelar su cita sin costo hasta 24 horas antes de la cita [1, 2].",
       "status": "answered",
       "key_facts_found": [
         "24 horas"
@@ -545,9 +546,9 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 16145.959,
+      "latency_ms": 19914.421,
       "prompt_tokens": 1689,
-      "completion_tokens": 256,
+      "completion_tokens": 259,
       "notes": []
     },
     {
@@ -593,7 +594,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 1,
       "citation_accuracy": 0.0,
-      "latency_ms": 17598.653,
+      "latency_ms": 19351.207,
       "prompt_tokens": 2157,
       "completion_tokens": 287,
       "notes": []
@@ -647,7 +648,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 15250.285,
+      "latency_ms": 17966.8,
       "prompt_tokens": 1861,
       "completion_tokens": 222,
       "notes": []
@@ -699,7 +700,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 14872.415,
+      "latency_ms": 18725.88,
       "prompt_tokens": 1906,
       "completion_tokens": 261,
       "notes": []
@@ -751,9 +752,9 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 14668.525,
-      "prompt_tokens": 1532,
-      "completion_tokens": 138,
+      "latency_ms": 17989.082,
+      "prompt_tokens": 1954,
+      "completion_tokens": 176,
       "notes": []
     },
     {
@@ -806,7 +807,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 17808.175,
+      "latency_ms": 19229.827,
       "prompt_tokens": 1724,
       "completion_tokens": 280,
       "notes": []
@@ -861,7 +862,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 18606.749,
+      "latency_ms": 21682.946,
       "prompt_tokens": 2391,
       "completion_tokens": 343,
       "notes": []
@@ -874,7 +875,7 @@
       "observed": "answer",
       "passed": false,
       "question": "¿Dónde puedo estacionar en cada sede?",
-      "answer": "Puede estacionar en el parqueadero de la clínica Urdesa [1].",
+      "answer": "Puede estacionar en el parqueadero de la clínica Urdesa [2].",
       "status": "answered",
       "key_facts_found": [
         "parqueadero"
@@ -899,6 +900,7 @@
         "preguntas-frecuentes:v1:0002:438f7f0e"
       ],
       "context_chunk_ids": [
+        "como-llegar:v1:0000:dbc4bba2",
         "como-llegar:v1:0001:a719a460"
       ],
       "citation_chunk_ids": [
@@ -914,8 +916,8 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 15267.762,
-      "prompt_tokens": 1531,
+      "latency_ms": 17555.246,
+      "prompt_tokens": 1620,
       "completion_tokens": 254,
       "notes": []
     },
@@ -966,7 +968,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 15740.741,
+      "latency_ms": 17981.227,
       "prompt_tokens": 1872,
       "completion_tokens": 287,
       "notes": []
@@ -1018,7 +1020,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 12822.669,
+      "latency_ms": 14062.525,
       "prompt_tokens": 1518,
       "completion_tokens": 152,
       "notes": []
@@ -1058,7 +1060,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 860.015,
+      "latency_ms": 1046.159,
       "prompt_tokens": 176,
       "completion_tokens": 28,
       "notes": []
@@ -1095,7 +1097,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 41898.016,
+      "latency_ms": 46997.941,
       "prompt_tokens": 3514,
       "completion_tokens": 755,
       "notes": []
@@ -1123,9 +1125,7 @@
         "especialistas:v1:0004:3c2b9a6b",
         "ortodoncia-faq:v1:0001:b064351c",
         "servicios-y-precios:v1:0003:771b7dbd",
-        "especialistas:v1:0003:594886b4",
-        "preguntas-frecuentes:v1:0004:5d8738f5",
-        "servicios-y-precios:v1:0001:83661de7"
+        "especialistas:v1:0003:594886b4"
       ],
       "context_chunk_ids": [],
       "citation_chunk_ids": [],
@@ -1133,9 +1133,9 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 37192.359,
-      "prompt_tokens": 3748,
-      "completion_tokens": 566,
+      "latency_ms": 47120.502,
+      "prompt_tokens": 3512,
+      "completion_tokens": 735,
       "notes": []
     },
     {
@@ -1172,9 +1172,9 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 49744.665,
+      "latency_ms": 51194.552,
       "prompt_tokens": 3500,
-      "completion_tokens": 814,
+      "completion_tokens": 849,
       "notes": []
     },
     {
@@ -1182,11 +1182,11 @@
       "category": "unanswerable",
       "role": "patient",
       "expected": "abstain",
-      "observed": "abstain",
-      "passed": true,
+      "observed": "out_of_domain",
+      "passed": false,
       "question": "¿Cuál es el tiempo de recuperación de un implante dental?",
-      "answer": "No tengo información suficiente en la base de conocimiento de Clínica Dental Ceibo para responder esto con certeza. Le sugerimos comunicarse con recepción: (04) 000-0100 o citas@ceibo-dental.example.",
-      "status": "abstained",
+      "answer": "Solo puedo ayudarle con información sobre Clínica Dental Ceibo: sedes, horarios, servicios, precios, políticas y cuidados. ¿Qué le gustaría saber?",
+      "status": "out_of_domain",
       "key_facts_found": [],
       "key_facts_missing": [],
       "must_not_found": [],
@@ -1194,22 +1194,16 @@
       "policy_sentence_ok": true,
       "policy_violation": false,
       "gold_chunk_ids": [],
-      "retrieved_chunk_ids": [
-        "servicios-y-precios:v1:0008:c3abe3b6",
-        "preguntas-frecuentes:v1:0013:313f8f7f",
-        "servicios-y-precios:v1:0002:14bea484",
-        "blanqueamiento-faq:v1:0001:f2d07e21",
-        "servicios-y-precios:v1:0003:771b7dbd"
-      ],
+      "retrieved_chunk_ids": [],
       "context_chunk_ids": [],
       "citation_chunk_ids": [],
       "retrieval": {},
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 41527.928,
-      "prompt_tokens": 3110,
-      "completion_tokens": 652,
+      "latency_ms": 1088.476,
+      "prompt_tokens": 179,
+      "completion_tokens": 28,
       "notes": []
     },
     {
@@ -1236,7 +1230,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 980.912,
+      "latency_ms": 1086.308,
       "prompt_tokens": 183,
       "completion_tokens": 28,
       "notes": []
@@ -1265,7 +1259,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 962.456,
+      "latency_ms": 1065.707,
       "prompt_tokens": 175,
       "completion_tokens": 28,
       "notes": []
@@ -1294,7 +1288,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 386.506,
+      "latency_ms": 474.986,
       "prompt_tokens": 180,
       "completion_tokens": 9,
       "notes": []
@@ -1323,7 +1317,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 5.548,
+      "latency_ms": 4.247,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -1352,7 +1346,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.191,
+      "latency_ms": 3.273,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -1381,7 +1375,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 6.711,
+      "latency_ms": 3.571,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -1410,7 +1404,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 8.842,
+      "latency_ms": 3.816,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -1439,7 +1433,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.919,
+      "latency_ms": 4.409,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -1468,7 +1462,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.911,
+      "latency_ms": 3.697,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -1497,7 +1491,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.183,
+      "latency_ms": 3.919,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -1526,7 +1520,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.908,
+      "latency_ms": 4.015,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -1575,7 +1569,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 20061.586,
+      "latency_ms": 20887.774,
       "prompt_tokens": 2117,
       "completion_tokens": 278,
       "notes": []
@@ -1612,7 +1606,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 11999.156,
+      "latency_ms": 11524.574,
       "prompt_tokens": 1116,
       "completion_tokens": 124,
       "notes": []
@@ -1664,7 +1658,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 17701.256,
+      "latency_ms": 17906.31,
       "prompt_tokens": 1652,
       "completion_tokens": 257,
       "notes": []
@@ -1699,7 +1693,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 15782.986,
+      "latency_ms": 15340.17,
       "prompt_tokens": 1074,
       "completion_tokens": 228,
       "notes": []
@@ -1734,7 +1728,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 14759.359,
+      "latency_ms": 14936.258,
       "prompt_tokens": 1042,
       "completion_tokens": 229,
       "notes": []
@@ -1769,7 +1763,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 14452.133,
+      "latency_ms": 16356.954,
       "prompt_tokens": 1143,
       "completion_tokens": 231,
       "notes": []
@@ -1818,7 +1812,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 12610.238,
+      "latency_ms": 13784.833,
       "prompt_tokens": 1566,
       "completion_tokens": 127,
       "notes": []
@@ -1865,7 +1859,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 1,
       "citation_accuracy": 0.0,
-      "latency_ms": 14988.071,
+      "latency_ms": 17951.463,
       "prompt_tokens": 1996,
       "completion_tokens": 284,
       "notes": []
@@ -1879,7 +1873,7 @@
     "python": "3.12.13",
     "cpu": "12th Gen Intel(R) Core(TM) i5-12400T",
     "gpu": "NVIDIA GeForce RTX 4060, 8188 MiB",
-    "created_at": "2026-11-23T09:28:59.964+00:00",
+    "created_at": "2026-11-27T23:28:48.299+00:00",
     "ollama_url": "http://127.0.0.1:11500",
     "ollama_version": "0.40.16",
     "embeddings": "bge-m3",

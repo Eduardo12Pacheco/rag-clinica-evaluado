@@ -2,8 +2,8 @@
   "schema_version": "clinic_rag.eval-report/v1",
   "kind": "quick",
   "profile": "real",
-  "run_id": "run_01M83T5WKQKTT13M",
-  "ts": "2026-11-23T09:00:49.143Z",
+  "run_id": "run_01M8FNVH33Y6B9JS",
+  "ts": "2026-11-27T23:36:08.547Z",
   "dataset": {
     "name": "golden.v1",
     "version": 1,
@@ -194,12 +194,12 @@
     }
   },
   "latency_ms": {
-    "p50": 12253.043,
-    "p95": 15710.952
+    "p50": 14927.532,
+    "p95": 18616.158
   },
   "tokens": {
-    "prompt": 41527,
-    "completion": 6469
+    "prompt": 41616,
+    "completion": 6406
   },
   "questions": [
     {
@@ -253,9 +253,9 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 19205.041,
+      "latency_ms": 20371.94,
       "prompt_tokens": 1960,
-      "completion_tokens": 302,
+      "completion_tokens": 238,
       "notes": []
     },
     {
@@ -292,7 +292,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 865.905,
+      "latency_ms": 1142.818,
       "prompt_tokens": 176,
       "completion_tokens": 28,
       "notes": []
@@ -341,7 +341,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 14311.244,
+      "latency_ms": 16786.426,
       "prompt_tokens": 1619,
       "completion_tokens": 255,
       "notes": []
@@ -393,7 +393,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 14786.301,
+      "latency_ms": 16373.109,
       "prompt_tokens": 1798,
       "completion_tokens": 252,
       "notes": []
@@ -444,7 +444,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 14874.452,
+      "latency_ms": 15996.757,
       "prompt_tokens": 1554,
       "completion_tokens": 256,
       "notes": []
@@ -495,7 +495,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 14383.565,
+      "latency_ms": 16000.043,
       "prompt_tokens": 1430,
       "completion_tokens": 250,
       "notes": []
@@ -547,7 +547,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 14631.09,
+      "latency_ms": 16418.509,
       "prompt_tokens": 1689,
       "completion_tokens": 256,
       "notes": []
@@ -595,7 +595,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 1,
       "citation_accuracy": 0.0,
-      "latency_ms": 14859.021,
+      "latency_ms": 16609.104,
       "prompt_tokens": 1659,
       "completion_tokens": 264,
       "notes": []
@@ -649,7 +649,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 14373.639,
+      "latency_ms": 14931.69,
       "prompt_tokens": 1861,
       "completion_tokens": 222,
       "notes": []
@@ -701,7 +701,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 15292.715,
+      "latency_ms": 18721.04,
       "prompt_tokens": 1906,
       "completion_tokens": 261,
       "notes": []
@@ -753,7 +753,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 11180.236,
+      "latency_ms": 12756.055,
       "prompt_tokens": 1532,
       "completion_tokens": 138,
       "notes": []
@@ -808,7 +808,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 15301.064,
+      "latency_ms": 18616.158,
       "prompt_tokens": 1724,
       "completion_tokens": 280,
       "notes": []
@@ -863,7 +863,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 15420.197,
+      "latency_ms": 17432.055,
       "prompt_tokens": 1781,
       "completion_tokens": 288,
       "notes": []
@@ -876,7 +876,7 @@
       "observed": "answer",
       "passed": false,
       "question": "¿Dónde puedo estacionar en cada sede?",
-      "answer": "Puede estacionar en el parqueadero de la clínica Urdesa [1].",
+      "answer": "Puede estacionar en el parqueadero de la clínica Urdesa [2].",
       "status": "answered",
       "key_facts_found": [
         "parqueadero"
@@ -901,6 +901,7 @@
         "preguntas-frecuentes:v1:0002:438f7f0e"
       ],
       "context_chunk_ids": [
+        "como-llegar:v1:0000:dbc4bba2",
         "como-llegar:v1:0001:a719a460"
       ],
       "citation_chunk_ids": [
@@ -916,8 +917,8 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 14581.525,
-      "prompt_tokens": 1531,
+      "latency_ms": 15823.446,
+      "prompt_tokens": 1620,
       "completion_tokens": 254,
       "notes": []
     },
@@ -968,7 +969,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 15710.952,
+      "latency_ms": 17700.446,
       "prompt_tokens": 1872,
       "completion_tokens": 287,
       "notes": []
@@ -1020,7 +1021,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 12253.043,
+      "latency_ms": 12627.399,
       "prompt_tokens": 1518,
       "completion_tokens": 152,
       "notes": []
@@ -1060,7 +1061,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 881.124,
+      "latency_ms": 1077.516,
       "prompt_tokens": 176,
       "completion_tokens": 28,
       "notes": []
@@ -1095,7 +1096,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 13720.473,
+      "latency_ms": 15458.386,
       "prompt_tokens": 1170,
       "completion_tokens": 235,
       "notes": []
@@ -1130,7 +1131,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 12223.356,
+      "latency_ms": 15394.033,
       "prompt_tokens": 1185,
       "completion_tokens": 230,
       "notes": []
@@ -1165,7 +1166,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 11903.927,
+      "latency_ms": 16667.82,
       "prompt_tokens": 985,
       "completion_tokens": 226,
       "notes": []
@@ -1200,7 +1201,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 12113.135,
+      "latency_ms": 16506.765,
       "prompt_tokens": 1163,
       "completion_tokens": 234,
       "notes": []
@@ -1229,7 +1230,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 883.455,
+      "latency_ms": 1183.213,
       "prompt_tokens": 183,
       "completion_tokens": 28,
       "notes": []
@@ -1258,7 +1259,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 822.872,
+      "latency_ms": 1136.398,
       "prompt_tokens": 175,
       "completion_tokens": 28,
       "notes": []
@@ -1287,7 +1288,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 363.183,
+      "latency_ms": 443.567,
       "prompt_tokens": 180,
       "completion_tokens": 9,
       "notes": []
@@ -1316,7 +1317,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.466,
+      "latency_ms": 3.54,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -1345,7 +1346,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.354,
+      "latency_ms": 3.348,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -1374,7 +1375,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.441,
+      "latency_ms": 3.494,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -1403,7 +1404,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.3,
+      "latency_ms": 3.337,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -1432,7 +1433,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.27,
+      "latency_ms": 3.72,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -1461,7 +1462,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.454,
+      "latency_ms": 3.978,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -1490,7 +1491,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.625,
+      "latency_ms": 3.43,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -1519,7 +1520,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.361,
+      "latency_ms": 3.265,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -1570,7 +1571,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 13939.471,
+      "latency_ms": 17038.127,
       "prompt_tokens": 1554,
       "completion_tokens": 252,
       "notes": []
@@ -1607,9 +1608,9 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 10732.461,
+      "latency_ms": 11838.782,
       "prompt_tokens": 1116,
-      "completion_tokens": 124,
+      "completion_tokens": 125,
       "notes": []
     },
     {
@@ -1659,7 +1660,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 16626.794,
+      "latency_ms": 16187.483,
       "prompt_tokens": 1652,
       "completion_tokens": 257,
       "notes": []
@@ -1694,7 +1695,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 13162.541,
+      "latency_ms": 14644.496,
       "prompt_tokens": 1074,
       "completion_tokens": 228,
       "notes": []
@@ -1729,7 +1730,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 13079.231,
+      "latency_ms": 14854.218,
       "prompt_tokens": 1042,
       "completion_tokens": 229,
       "notes": []
@@ -1764,7 +1765,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 13543.494,
+      "latency_ms": 14927.532,
       "prompt_tokens": 1143,
       "completion_tokens": 231,
       "notes": []
@@ -1813,7 +1814,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 10802.221,
+      "latency_ms": 11875.874,
       "prompt_tokens": 1566,
       "completion_tokens": 127,
       "notes": []
@@ -1860,7 +1861,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 1,
       "citation_accuracy": 0.0,
-      "latency_ms": 13954.301,
+      "latency_ms": 15920.335,
       "prompt_tokens": 1553,
       "completion_tokens": 258,
       "notes": []
@@ -1874,7 +1875,7 @@
     "python": "3.12.13",
     "cpu": "12th Gen Intel(R) Core(TM) i5-12400T",
     "gpu": "NVIDIA GeForce RTX 4060, 8188 MiB",
-    "created_at": "2026-11-23T09:00:49.174+00:00",
+    "created_at": "2026-11-27T23:36:08.571+00:00",
     "ollama_url": "http://127.0.0.1:11500",
     "ollama_version": "0.40.16",
     "embeddings": "bge-m3",
