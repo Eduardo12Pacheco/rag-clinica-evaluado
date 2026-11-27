@@ -16,8 +16,40 @@ import snowballstemmer
 _INVISIBLE = re.compile("[\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]")
 _WORD = re.compile(r"[^\W_]+")
 _BULLET = re.compile(r"^\s*(?:[-*\u2022]|\d+[.)])\s+")
-_SENTENCE_BREAK = re.compile(r"(?<=[.!?])\s+|\n+")
+_SENTENCE_BREAK = re.compile(r"(?<=[.!?])\s+")
+_NEWLINE_BREAK = re.compile(r"\n+")
+_WORD_BEFORE_DOT = re.compile(r"([^\W_]+)\.$")
 _CITATION_ONLY = re.compile(r"^(?:\[\d{1,2}(?:\s*,\s*\d{1,2})*\][\s.!?]*)+$")
+
+#: Abbreviations that keep their period inside a sentence (T25). Compared
+#: case-insensitively; ``p``/``ej`` cover the two-dot form ``p. ej.``.
+ABBREVIATIONS: frozenset[str] = frozenset(
+    {
+        "dr",
+        "dra",
+        "sr",
+        "sra",
+        "srta",
+        "lcdo",
+        "lcda",
+        "ing",
+        "odont",
+        "esp",
+        "av",
+        "ud",
+        "uds",
+        "etc",
+        "p",
+        "ej",
+        "no",
+        "nro",
+        "tel",
+    }
+)
+
+_ORDINAL_MARKS = frozenset({"º", "ª", "°"})
+_DECIMAL_LOOKBACK = 2
+
 
 STOPWORDS: frozenset[str] = frozenset(
     """
@@ -82,12 +114,55 @@ def content_tokens(text: str) -> list[str]:
     return [fold(token) for token in tokenize(text)]
 
 
+def _keeps_sentence_together(line: str, boundary: int) -> bool:
+    """Return True when the period before ``boundary`` does not end a sentence.
+
+    ``boundary`` is the index of the whitespace that follows the punctuation.
+    Spanish abbreviations (``Dra.``), single capital initials (``V. Mendoza``),
+    decimals (``1. 5``) and ordinals (``3. º``) keep the text together.
+    """
+    if line[boundary - 1] != ".":
+        return False
+    if boundary >= _DECIMAL_LOOKBACK and line[boundary - 2].isdigit():
+        remainder = line[boundary:].lstrip()
+        if remainder[:1].isdigit() or remainder[:1] in _ORDINAL_MARKS:
+            return True
+    match = _WORD_BEFORE_DOT.search(line[:boundary])
+    if match is None:
+        return False
+    token = match.group(1)
+    if len(token) == 1 and token.isupper():
+        return True
+    return token.lower() in ABBREVIATIONS
+
+
+def _split_line(line: str) -> list[str]:
+    """Split one logical line at sentence-ending punctuation."""
+    parts: list[str] = []
+    start = 0
+    for match in _SENTENCE_BREAK.finditer(line):
+        boundary = match.start()
+        if _keeps_sentence_together(line, boundary):
+            continue
+        parts.append(line[start:boundary])
+        start = boundary
+    parts.append(line[start:])
+    return parts
+
+
 def sentences(text: str) -> list[str]:
-    """Split a text into sentences, stripping bullet markers (D16)."""
+    """Split a text into sentences, stripping bullet markers (D16).
+
+    Newlines always break sentences; within a line, periods only break when
+    they are not part of a known Spanish abbreviation, a single capital
+    initial, a decimal or an ordinal (T25).
+    """
     stripped = text.strip()
     if not stripped:
         return []
-    parts = _SENTENCE_BREAK.split(stripped)
+    parts: list[str] = []
+    for line in _NEWLINE_BREAK.split(stripped):
+        parts.extend(_split_line(line))
     result: list[str] = []
     for part in parts:
         clean = _BULLET.sub("", part).strip()
