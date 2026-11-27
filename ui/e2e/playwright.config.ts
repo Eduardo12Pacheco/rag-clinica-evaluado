@@ -28,8 +28,11 @@ export default defineConfig({
         "states.spec.ts",
         "keyboard.spec.ts",
         "visual.spec.ts",
-        "capture.spec.ts",
       ],
+    },
+    {
+      name: "capture",
+      testMatch: ["capture.spec.ts"],
     },
     {
       name: "behavior",

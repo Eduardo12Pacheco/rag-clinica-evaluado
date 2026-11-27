@@ -118,6 +118,11 @@ Auditoría, Trazas y Ajustes. Si el checkout no tiene la UI compilada,
 `src/clinic_rag/web/static/`. En desarrollo, Vite escucha en el puerto 24020 y
 proxya `/api` al 24000.
 
+Las capturas y el GIF de `docs/assets/` se regeneran con
+`pnpm --dir ui capture` o `uv run python scripts/capture_media.py`; la suite e2e
+por defecto (`pnpm --dir ui e2e`) excluye las pruebas marcadas `@capture`, de
+modo que una corrida normal no reescribe archivos versionados.
+
 ## Pruebas de humo por canal
 
 ```bash

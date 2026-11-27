@@ -61,7 +61,9 @@ async function appShots(page: import("@playwright/test").Page, theme: string) {
   await shot(page, "ajustes", theme);
 }
 
-test("capture every screen in both themes and record the demo video", async ({ page }) => {
+test("@capture captures every screen in both themes and records the demo video", async ({
+  page,
+}) => {
   test.setTimeout(180_000);
   await page.goto("/login");
   await setTheme(page, "light");

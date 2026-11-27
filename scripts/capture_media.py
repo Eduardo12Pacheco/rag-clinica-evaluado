@@ -37,17 +37,7 @@ MAX_GIF_BYTES = 6 * 1024 * 1024
 
 
 def run_capture() -> None:
-    command = [
-        "pnpm",
-        "exec",
-        "playwright",
-        "test",
-        "--config",
-        "e2e/playwright.config.ts",
-        "e2e/capture.spec.ts",
-        "--project=readonly",
-    ]
-    subprocess.run(command, cwd=UI_ROOT, check=True)
+    subprocess.run(["pnpm", "run", "capture"], cwd=UI_ROOT, check=True)
 
 
 def verify_screenshots() -> list[Path]:
