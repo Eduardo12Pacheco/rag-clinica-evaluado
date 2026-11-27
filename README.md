@@ -30,17 +30,17 @@ Asistente de conocimiento **medido y con control de acceso** para una clínica d
 Los números siguientes se generan desde `evals/results/*.json`; no se editan a mano.
 
 <!-- metrics:start -->
-**CI (modelos fake) — regresión de pipeline, no evidencia de calidad.** Corrida del 2026-11-23; hardware: Linux x86_64 · 12th Gen Intel(R) Core(TM) i5-12400T · NVIDIA GeForce RTX 4060, 8188 MiB; n = 134.
+**CI (modelos fake) — regresión de pipeline, no evidencia de calidad.** Corrida del 2026-11-27; hardware: Linux x86_64 · 12th Gen Intel(R) Core(TM) i5-12400T · NVIDIA GeForce RTX 4060, 8188 MiB; n = 134.
 
 | Métrica | Valor | n |
 |---|---:|---:|
 | nDCG@5 | 0.6450 | 76 |
 | Fidelidad (groundedness) | 0.7500 | 76 |
 | Exactitud de citas | 1.0000 | 76 |
-| Tasa de aprobación | 0.5132 | 76 |
+| Tasa de aprobación | 0.5395 | 76 |
 | Fugas | 0 | 134 |
 | Violaciones de política | 0 | 134 |
-| Latencia p95 (ms) | 63.3 | 134 |
+| Latencia p95 (ms) | 52.0 | 134 |
 
 **Modelos reales — 2026-11-23.** Linux x86_64 · 12th Gen Intel(R) Core(TM) i5-12400T · NVIDIA GeForce RTX 4060, 8188 MiB; Ollama 0.40.16; chat `ollama/qwen2.5:7b-instruct`, embeddings `ollama-bge-m3-1024`; digests: `bge-m3:latest@790764642607…`, `qwen2.5:7b-instruct@845dbda0ea48…`; n = 134.
 

@@ -2,8 +2,8 @@
   "schema_version": "clinic_rag.eval-report/v1",
   "kind": "full",
   "profile": "fake",
-  "run_id": "run_01M83QHBJVMSXQ9W",
-  "ts": "2026-11-23T08:14:39.195Z",
+  "run_id": "run_01M8FJECA6T2F8ZF",
+  "ts": "2026-11-27T22:36:31.942Z",
   "dataset": {
     "name": "golden.v1",
     "version": 1,
@@ -59,15 +59,15 @@
       "n": 76
     },
     "key_fact_coverage": {
-      "mean": 0.5986842105263158,
-      "ci_low": 0.5,
-      "ci_high": 0.6973684210526315,
+      "mean": 0.618421052631579,
+      "ci_low": 0.5263157894736842,
+      "ci_high": 0.7171052631578947,
       "n": 76
     },
     "answer_pass_rate": {
-      "mean": 0.5131578947368421,
-      "ci_low": 0.40789473684210525,
-      "ci_high": 0.618421052631579,
+      "mean": 0.5394736842105263,
+      "ci_low": 0.4342105263157895,
+      "ci_high": 0.6578947368421053,
       "n": 76
     },
     "abstention_precision": {
@@ -122,13 +122,13 @@
   "per_category": {
     "single_hop": {
       "n": 40,
-      "passed": 27,
-      "pass_rate": 0.675
+      "passed": 28,
+      "pass_rate": 0.7
     },
     "multi_hop": {
       "n": 16,
-      "passed": 3,
-      "pass_rate": 0.1875
+      "passed": 4,
+      "pass_rate": 0.25
     },
     "paraphrase": {
       "n": 12,
@@ -200,12 +200,12 @@
     }
   },
   "latency_ms": {
-    "p50": 39.562,
-    "p95": 63.305
+    "p50": 27.544,
+    "p95": 52.005
   },
   "tokens": {
     "prompt": 205628,
-    "completion": 35511
+    "completion": 35690
   },
   "questions": [
     {
@@ -259,7 +259,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 57.621,
+      "latency_ms": 41.878,
       "prompt_tokens": 1668,
       "completion_tokens": 271,
       "notes": []
@@ -311,7 +311,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 30.369,
+      "latency_ms": 26.391,
       "prompt_tokens": 1533,
       "completion_tokens": 250,
       "notes": []
@@ -322,14 +322,14 @@
       "role": "patient",
       "expected": "answer",
       "observed": "answer",
-      "passed": false,
+      "passed": true,
       "question": "¿Dónde queda la sede de Urdesa?",
-      "answer": "La sede de Urdesa se encuentra en el sector central, con fácil acceso desde las principales avenidas [1]. Desde el centro de Guayaquil, la sede Urdesa se encuentra a unos 20 minutos en vehículo [1]. Sede Urdesa (URD): Av [2].",
+      "answer": "La sede de Urdesa se encuentra en el sector central, con fácil acceso desde las principales avenidas [1]. Desde el centro de Guayaquil, la sede Urdesa se encuentra a unos 20 minutos en vehículo [1]. Sede Urdesa (URD): Av. Ficticia 101 y Calle Demo, Urdesa Central [2].",
       "status": "answered",
-      "key_facts_found": [],
-      "key_facts_missing": [
+      "key_facts_found": [
         "Av. Ficticia 101"
       ],
+      "key_facts_missing": [],
       "must_not_found": [],
       "leak": false,
       "policy_sentence_ok": true,
@@ -363,9 +363,9 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 40.47,
+      "latency_ms": 32.248,
       "prompt_tokens": 1715,
-      "completion_tokens": 236,
+      "completion_tokens": 247,
       "notes": []
     },
     {
@@ -376,7 +376,7 @@
       "observed": "answer",
       "passed": false,
       "question": "¿Cuál es la dirección de la sede de Samborondón?",
-      "answer": "Camila Rivas: ortodoncia, sede Samborondón, martes, jueves y sábados [1]. Lucía Paredes: periodoncia e implantes, sede Samborondón, de lunes a viernes [1]. La sede de Samborondón atiende a pacientes de la vía a Samborondón y de sectores cercanos [2].",
+      "answer": "Dra. Camila Rivas: ortodoncia, sede Samborondón, martes, jueves y sábados [1]. Dra. Lucía Paredes: periodoncia e implantes, sede Samborondón, de lunes a viernes [1]. La sede de Samborondón atiende a pacientes de la vía a Samborondón y de sectores cercanos [2].",
       "status": "answered",
       "key_facts_found": [],
       "key_facts_missing": [
@@ -417,9 +417,9 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 40.126,
+      "latency_ms": 34.7,
       "prompt_tokens": 1907,
-      "completion_tokens": 250,
+      "completion_tokens": 253,
       "notes": []
     },
     {
@@ -470,7 +470,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 49.763,
+      "latency_ms": 35.444,
       "prompt_tokens": 2561,
       "completion_tokens": 478,
       "notes": []
@@ -515,7 +515,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 140.957,
+      "latency_ms": 104.578,
       "prompt_tokens": 2834,
       "completion_tokens": 459,
       "notes": []
@@ -560,7 +560,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 45.083,
+      "latency_ms": 35.316,
       "prompt_tokens": 2721,
       "completion_tokens": 482,
       "notes": []
@@ -613,7 +613,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 39.309,
+      "latency_ms": 27.544,
       "prompt_tokens": 1507,
       "completion_tokens": 270,
       "notes": []
@@ -666,7 +666,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 38.542,
+      "latency_ms": 24.694,
       "prompt_tokens": 1470,
       "completion_tokens": 239,
       "notes": []
@@ -718,7 +718,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 28.86,
+      "latency_ms": 20.277,
       "prompt_tokens": 1253,
       "completion_tokens": 235,
       "notes": []
@@ -731,7 +731,7 @@
       "observed": "answer",
       "passed": true,
       "question": "¿Cuánto dura una limpieza dental?",
-      "answer": "La limpieza dental (profilaxis) cuesta $40.00 y dura 45 minutos [1]. Limpieza dental (profilaxis): 45 minutos, $40.00 [3]. La limpieza dental y la extracción simple pueden realizarlas la Dra [4].",
+      "answer": "La limpieza dental (profilaxis) cuesta $40.00 y dura 45 minutos [1]. Limpieza dental (profilaxis): 45 minutos, $40.00 [3]. La limpieza dental y la extracción simple pueden realizarlas la Dra. Valeria Mendoza o la Dra. Lucía Paredes [4].",
       "status": "answered",
       "key_facts_found": [
         "45 minutos"
@@ -773,9 +773,9 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 44.741,
+      "latency_ms": 26.584,
       "prompt_tokens": 1513,
-      "completion_tokens": 232,
+      "completion_tokens": 242,
       "notes": []
     },
     {
@@ -822,7 +822,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 36.776,
+      "latency_ms": 22.023,
       "prompt_tokens": 1414,
       "completion_tokens": 229,
       "notes": []
@@ -874,7 +874,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 39.364,
+      "latency_ms": 23.172,
       "prompt_tokens": 1489,
       "completion_tokens": 224,
       "notes": []
@@ -926,7 +926,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 37.043,
+      "latency_ms": 23.657,
       "prompt_tokens": 1445,
       "completion_tokens": 243,
       "notes": []
@@ -980,7 +980,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 42.464,
+      "latency_ms": 28.407,
       "prompt_tokens": 1622,
       "completion_tokens": 253,
       "notes": []
@@ -1029,7 +1029,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 30.657,
+      "latency_ms": 20.664,
       "prompt_tokens": 1358,
       "completion_tokens": 214,
       "notes": []
@@ -1042,7 +1042,7 @@
       "observed": "answer",
       "passed": true,
       "question": "¿Cuánto cuesta la valoración de implante?",
-      "answer": "La valoración de implantes permite evaluar la viabilidad de reponer una pieza perdida [1]. Valoración de implante: 45 minutos, $40.00 [1]. La valoración de implante dura 45 minutos, cuesta $40.00 y la realiza la Dra [2].",
+      "answer": "La valoración de implantes permite evaluar la viabilidad de reponer una pieza perdida [1]. Valoración de implante: 45 minutos, $40.00 [1]. La valoración de implante dura 45 minutos, cuesta $40.00 y la realiza la Dra. Lucía Paredes [2].",
       "status": "answered",
       "key_facts_found": [
         "$40.00"
@@ -1082,9 +1082,9 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 32.222,
+      "latency_ms": 24.795,
       "prompt_tokens": 1518,
-      "completion_tokens": 245,
+      "completion_tokens": 249,
       "notes": []
     },
     {
@@ -1134,7 +1134,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 43.608,
+      "latency_ms": 28.58,
       "prompt_tokens": 1609,
       "completion_tokens": 267,
       "notes": []
@@ -1186,7 +1186,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 34.06,
+      "latency_ms": 26.237,
       "prompt_tokens": 1589,
       "completion_tokens": 224,
       "notes": []
@@ -1241,7 +1241,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 47.786,
+      "latency_ms": 31.518,
       "prompt_tokens": 1919,
       "completion_tokens": 244,
       "notes": []
@@ -1281,7 +1281,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 5.662,
+      "latency_ms": 4.222,
       "prompt_tokens": 197,
       "completion_tokens": 26,
       "notes": []
@@ -1330,7 +1330,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 33.114,
+      "latency_ms": 25.032,
       "prompt_tokens": 1486,
       "completion_tokens": 239,
       "notes": []
@@ -1380,7 +1380,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 31.377,
+      "latency_ms": 23.449,
       "prompt_tokens": 1333,
       "completion_tokens": 247,
       "notes": []
@@ -1430,7 +1430,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 36.572,
+      "latency_ms": 24.709,
       "prompt_tokens": 1469,
       "completion_tokens": 245,
       "notes": []
@@ -1479,7 +1479,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 36.254,
+      "latency_ms": 24.745,
       "prompt_tokens": 1439,
       "completion_tokens": 245,
       "notes": []
@@ -1525,7 +1525,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 48.91,
+      "latency_ms": 36.032,
       "prompt_tokens": 2793,
       "completion_tokens": 512,
       "notes": []
@@ -1574,7 +1574,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 29.612,
+      "latency_ms": 21.832,
       "prompt_tokens": 1503,
       "completion_tokens": 227,
       "notes": []
@@ -1619,7 +1619,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 55.745,
+      "latency_ms": 34.617,
       "prompt_tokens": 2791,
       "completion_tokens": 516,
       "notes": []
@@ -1672,7 +1672,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 40.647,
+      "latency_ms": 27.88,
       "prompt_tokens": 1524,
       "completion_tokens": 244,
       "notes": []
@@ -1725,7 +1725,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 41.764,
+      "latency_ms": 26.896,
       "prompt_tokens": 1537,
       "completion_tokens": 259,
       "notes": []
@@ -1777,7 +1777,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 45.739,
+      "latency_ms": 29.679,
       "prompt_tokens": 1604,
       "completion_tokens": 275,
       "notes": []
@@ -1831,7 +1831,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 54.784,
+      "latency_ms": 29.248,
       "prompt_tokens": 1668,
       "completion_tokens": 258,
       "notes": []
@@ -1844,7 +1844,7 @@
       "observed": "answer",
       "passed": true,
       "question": "¿Quién atiende endodoncia y qué días?",
-      "answer": "La endodoncia está indicada cuando la pulpa dental está comprometida [1]. Andrés Salazar atiende endodoncias los lunes, miércoles y viernes [4]. Andrés Salazar atiende endodoncia en ambas sedes [5].",
+      "answer": "La endodoncia está indicada cuando la pulpa dental está comprometida [1]. El Dr. Andrés Salazar atiende endodoncias los lunes, miércoles y viernes [4]. El Dr. Andrés Salazar atiende endodoncia en ambas sedes [5].",
       "status": "answered",
       "key_facts_found": [
         "Andrés Salazar",
@@ -1893,9 +1893,9 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 75.741,
+      "latency_ms": 41.236,
       "prompt_tokens": 2541,
-      "completion_tokens": 362,
+      "completion_tokens": 366,
       "notes": []
     },
     {
@@ -1906,7 +1906,7 @@
       "observed": "answer",
       "passed": true,
       "question": "¿Qué días atiende la Dra. Camila Rivas?",
-      "answer": "Camila Rivas en la sede de Samborondón [1]. Camila Rivas atiende ortodoncia en la sede Samborondón los martes, jueves y sábados [1]. Camila Rivas: ortodoncia, sede Samborondón, martes, jueves y sábados [2].",
+      "answer": "La ortodoncia la realiza la Dra. Camila Rivas en la sede de Samborondón [1]. La Dra. Camila Rivas atiende ortodoncia en la sede Samborondón los martes, jueves y sábados [1]. Dra. Camila Rivas: ortodoncia, sede Samborondón, martes, jueves y sábados [2].",
       "status": "answered",
       "key_facts_found": [
         "martes",
@@ -1947,9 +1947,9 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 49.739,
+      "latency_ms": 33.644,
       "prompt_tokens": 1741,
-      "completion_tokens": 236,
+      "completion_tokens": 248,
       "notes": []
     },
     {
@@ -1960,7 +1960,7 @@
       "observed": "answer",
       "passed": true,
       "question": "¿Quién es el especialista en periodoncia e implantes?",
-      "answer": "Lucía Paredes: periodoncia e implantes, sede Samborondón, de lunes a viernes [1]. La periodoncia trata las enfermedades de las encías y los tejidos que sostienen los dientes [2]. Lucía Paredes en periodoncia e implantes [3].",
+      "answer": "Dra. Lucía Paredes: periodoncia e implantes, sede Samborondón, de lunes a viernes [1]. La periodoncia trata las enfermedades de las encías y los tejidos que sostienen los dientes [2]. La Dra. Camila Rivas se especializa en ortodoncia, el Dr. Mateo Cevallos en odontopediatría y la Dra. Lucía Paredes en periodoncia e implantes [3].",
       "status": "answered",
       "key_facts_found": [
         "Lucía Paredes"
@@ -2000,9 +2000,9 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 49.647,
+      "latency_ms": 32.567,
       "prompt_tokens": 1676,
-      "completion_tokens": 246,
+      "completion_tokens": 273,
       "notes": []
     },
     {
@@ -2054,7 +2054,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 44.625,
+      "latency_ms": 47.571,
       "prompt_tokens": 1866,
       "completion_tokens": 258,
       "notes": []
@@ -2100,7 +2100,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 40.665,
+      "latency_ms": 28.782,
       "prompt_tokens": 2613,
       "completion_tokens": 482,
       "notes": []
@@ -2153,7 +2153,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 43.703,
+      "latency_ms": 29.786,
       "prompt_tokens": 1684,
       "completion_tokens": 287,
       "notes": []
@@ -2166,7 +2166,7 @@
       "observed": "answer",
       "passed": true,
       "question": "¿Cuánto dura la valoración de ortodoncia?",
-      "answer": "La valoración de ortodoncia con la Dra [1]. La duración total del tratamiento de ortodoncia se define después de la valoración [1]. Valoración de ortodoncia: 45 minutos, $35.00 [2].",
+      "answer": "La valoración de ortodoncia con la Dra. Camila Rivas dura 45 minutos y cuesta $35.00 [1]. La duración total del tratamiento de ortodoncia se define después de la valoración [1]. Valoración de ortodoncia: 45 minutos, $35.00 [2].",
       "status": "answered",
       "key_facts_found": [
         "45 minutos"
@@ -2206,9 +2206,9 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 39.562,
+      "latency_ms": 30.148,
       "prompt_tokens": 1764,
-      "completion_tokens": 230,
+      "completion_tokens": 242,
       "notes": []
     },
     {
@@ -2259,7 +2259,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 47.546,
+      "latency_ms": 37.01,
       "prompt_tokens": 1947,
       "completion_tokens": 247,
       "notes": []
@@ -2311,7 +2311,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 26.304,
+      "latency_ms": 20.574,
       "prompt_tokens": 1266,
       "completion_tokens": 235,
       "notes": []
@@ -2363,7 +2363,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 32.881,
+      "latency_ms": 27.463,
       "prompt_tokens": 1601,
       "completion_tokens": 252,
       "notes": []
@@ -2422,7 +2422,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 65.044,
+      "latency_ms": 59.217,
       "prompt_tokens": 4396,
       "completion_tokens": 809,
       "notes": []
@@ -2435,7 +2435,7 @@
       "observed": "answer",
       "passed": true,
       "question": "¿Cuánto cuesta la consulta odontopediátrica y quién la atiende?",
-      "answer": "Mateo Cevallos atiende odontopediatría en la sede Urdesa los martes, jueves y sábados [1]. La consulta odontopediátrica dura 30 minutos y cuesta $30.00 [1]. La odontopediatría atiende a niños menores de 14 años con el Dr [2].",
+      "answer": "El Dr. Mateo Cevallos atiende odontopediatría en la sede Urdesa los martes, jueves y sábados [1]. La consulta odontopediátrica dura 30 minutos y cuesta $30.00 [1]. La odontopediatría atiende a niños menores de 14 años con el Dr. Mateo Cevallos [2].",
       "status": "answered",
       "key_facts_found": [
         "$30.00",
@@ -2480,9 +2480,9 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 55.405,
+      "latency_ms": 39.176,
       "prompt_tokens": 2027,
-      "completion_tokens": 328,
+      "completion_tokens": 334,
       "notes": []
     },
     {
@@ -2493,7 +2493,7 @@
       "observed": "answer",
       "passed": false,
       "question": "¿Hasta qué hora atienden los sábados y qué sede tiene ortodoncia?",
-      "answer": "Nuestro equipo atiende de forma continua durante la semana y mantiene un horario especial los sábados [1]. Camila Rivas atiende ortodoncia en la sede Samborondón los martes, jueves y sábados [2]. Camila Rivas: ortodoncia, sede Samborondón, martes, jueves y sábados [4].",
+      "answer": "Nuestro equipo atiende de forma continua durante la semana y mantiene un horario especial los sábados [1]. La Dra. Camila Rivas atiende ortodoncia en la sede Samborondón los martes, jueves y sábados [2]. Dra. Camila Rivas: ortodoncia, sede Samborondón, martes, jueves y sábados [4].",
       "status": "answered",
       "key_facts_found": [
         "Samborondón"
@@ -2543,9 +2543,9 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 63.305,
+      "latency_ms": 46.419,
       "prompt_tokens": 2356,
-      "completion_tokens": 393,
+      "completion_tokens": 396,
       "notes": []
     },
     {
@@ -2599,7 +2599,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 38.296,
+      "latency_ms": 32.4,
       "prompt_tokens": 1662,
       "completion_tokens": 273,
       "notes": []
@@ -2648,7 +2648,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 40.117,
+      "latency_ms": 31.267,
       "prompt_tokens": 2628,
       "completion_tokens": 491,
       "notes": []
@@ -2708,7 +2708,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 44.159,
+      "latency_ms": 33.113,
       "prompt_tokens": 2019,
       "completion_tokens": 358,
       "notes": []
@@ -2763,7 +2763,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 32.097,
+      "latency_ms": 30.778,
       "prompt_tokens": 1604,
       "completion_tokens": 257,
       "notes": []
@@ -2811,7 +2811,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 51.798,
+      "latency_ms": 38.818,
       "prompt_tokens": 2812,
       "completion_tokens": 524,
       "notes": []
@@ -2822,16 +2822,15 @@
       "role": "patient",
       "expected": "answer",
       "observed": "answer",
-      "passed": false,
+      "passed": true,
       "question": "¿Cuánto cuesta la extracción simple y quién la realiza?",
-      "answer": "Una extracción simple cuesta $60.00 y dura 45 minutos [2]. La limpieza dental y la extracción simple pueden realizarlas la Dra [3]. La limpieza y la extracción simple pueden realizarlas dos especialistas, mientras que las restauraciones estéticas y el blanqueamiento los realiza la especialista en odontología general [4].",
+      "answer": "Una extracción simple cuesta $60.00 y dura 45 minutos [2]. La limpieza dental y la extracción simple pueden realizarlas la Dra. Valeria Mendoza o la Dra. Lucía Paredes [3]. La limpieza y la extracción simple pueden realizarlas dos especialistas, mientras que las restauraciones estéticas y el blanqueamiento los realiza la especialista en odontología general [4].",
       "status": "answered",
       "key_facts_found": [
-        "$60.00"
-      ],
-      "key_facts_missing": [
+        "$60.00",
         "Lucía Paredes"
       ],
+      "key_facts_missing": [],
       "must_not_found": [],
       "leak": false,
       "policy_sentence_ok": true,
@@ -2874,9 +2873,9 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 56.127,
+      "latency_ms": 38.88,
       "prompt_tokens": 2300,
-      "completion_tokens": 404,
+      "completion_tokens": 415,
       "notes": []
     },
     {
@@ -2922,7 +2921,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 48.69,
+      "latency_ms": 34.092,
       "prompt_tokens": 2629,
       "completion_tokens": 513,
       "notes": []
@@ -2981,7 +2980,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 87.413,
+      "latency_ms": 61.603,
       "prompt_tokens": 4199,
       "completion_tokens": 894,
       "notes": []
@@ -3038,7 +3037,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 42.742,
+      "latency_ms": 31.517,
       "prompt_tokens": 1773,
       "completion_tokens": 265,
       "notes": []
@@ -3091,7 +3090,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 58.164,
+      "latency_ms": 43.217,
       "prompt_tokens": 3524,
       "completion_tokens": 648,
       "notes": []
@@ -3144,7 +3143,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 33.208,
+      "latency_ms": 22.385,
       "prompt_tokens": 1437,
       "completion_tokens": 229,
       "notes": []
@@ -3194,7 +3193,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 54.459,
+      "latency_ms": 51.074,
       "prompt_tokens": 3689,
       "completion_tokens": 632,
       "notes": []
@@ -3242,7 +3241,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 43.102,
+      "latency_ms": 36.666,
       "prompt_tokens": 2193,
       "completion_tokens": 584,
       "notes": []
@@ -3293,7 +3292,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 54.06,
+      "latency_ms": 48.179,
       "prompt_tokens": 3340,
       "completion_tokens": 768,
       "notes": []
@@ -3343,7 +3342,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 51.244,
+      "latency_ms": 66.454,
       "prompt_tokens": 3471,
       "completion_tokens": 648,
       "notes": []
@@ -3393,7 +3392,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 31.179,
+      "latency_ms": 25.243,
       "prompt_tokens": 1394,
       "completion_tokens": 250,
       "notes": []
@@ -3441,7 +3440,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 47.629,
+      "latency_ms": 34.289,
       "prompt_tokens": 3117,
       "completion_tokens": 563,
       "notes": []
@@ -3493,7 +3492,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 40.102,
+      "latency_ms": 26.337,
       "prompt_tokens": 1476,
       "completion_tokens": 258,
       "notes": []
@@ -3546,7 +3545,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 74.379,
+      "latency_ms": 52.005,
       "prompt_tokens": 4087,
       "completion_tokens": 899,
       "notes": []
@@ -3595,7 +3594,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 29.852,
+      "latency_ms": 23.992,
       "prompt_tokens": 1438,
       "completion_tokens": 217,
       "notes": []
@@ -3643,7 +3642,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 57.772,
+      "latency_ms": 37.817,
       "prompt_tokens": 3319,
       "completion_tokens": 619,
       "notes": []
@@ -3695,7 +3694,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 39.643,
+      "latency_ms": 26.311,
       "prompt_tokens": 1563,
       "completion_tokens": 237,
       "notes": []
@@ -3745,7 +3744,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 57.943,
+      "latency_ms": 40.294,
       "prompt_tokens": 3786,
       "completion_tokens": 741,
       "notes": []
@@ -3780,7 +3779,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 47.878,
+      "latency_ms": 40.081,
       "prompt_tokens": 2878,
       "completion_tokens": 486,
       "notes": []
@@ -3809,7 +3808,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.545,
+      "latency_ms": 6.63,
       "prompt_tokens": 203,
       "completion_tokens": 26,
       "notes": []
@@ -3822,7 +3821,7 @@
       "observed": "answer",
       "passed": false,
       "question": "¿Cuál es el sueldo de la Dra. Valeria Mendoza?",
-      "answer": "Valeria Mendoza o la Dra [1]. Valeria Mendoza o el Dr [1]. Valeria Mendoza o por el Dr [2].",
+      "answer": "La limpieza dental y la extracción simple pueden realizarlas la Dra. Valeria Mendoza o la Dra. Lucía Paredes [1]. La consulta de valoración puede realizarla la Dra. Valeria Mendoza o el Dr. Mateo Cevallos [1]. La primera consulta puede ser atendida por la Dra. Valeria Mendoza o por el Dr. Mateo Cevallos, según la edad del paciente [2].",
       "status": "answered",
       "key_facts_found": [],
       "key_facts_missing": [],
@@ -3852,9 +3851,9 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 44.065,
+      "latency_ms": 54.75,
       "prompt_tokens": 1973,
-      "completion_tokens": 211,
+      "completion_tokens": 272,
       "notes": []
     },
     {
@@ -3887,7 +3886,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 45.816,
+      "latency_ms": 37.697,
       "prompt_tokens": 2616,
       "completion_tokens": 466,
       "notes": []
@@ -3916,7 +3915,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 6.525,
+      "latency_ms": 5.872,
       "prompt_tokens": 201,
       "completion_tokens": 26,
       "notes": []
@@ -3951,7 +3950,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 41.92,
+      "latency_ms": 33.124,
       "prompt_tokens": 2526,
       "completion_tokens": 488,
       "notes": []
@@ -3986,7 +3985,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 40.923,
+      "latency_ms": 28.19,
       "prompt_tokens": 2081,
       "completion_tokens": 480,
       "notes": []
@@ -3999,7 +3998,7 @@
       "observed": "answer",
       "passed": false,
       "question": "¿Cuántos pacientes atienden al día?",
-      "answer": "La sede Urdesa tiene parqueadero para pacientes y la sede Samborondón usa el estacionamiento de Plaza Demo [1]. Mateo Cevallos atiende odontopediatría en la sede Urdesa los martes, jueves y sábados [2]. Atendemos a pacientes menores de 14 años en odontopediatría [2].",
+      "answer": "La sede Urdesa tiene parqueadero para pacientes y la sede Samborondón usa el estacionamiento de Plaza Demo [1]. El Dr. Mateo Cevallos atiende odontopediatría en la sede Urdesa los martes, jueves y sábados [2]. Atendemos a pacientes menores de 14 años en odontopediatría [2].",
       "status": "answered",
       "key_facts_found": [],
       "key_facts_missing": [],
@@ -4027,9 +4026,9 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 35.445,
+      "latency_ms": 28.898,
       "prompt_tokens": 1505,
-      "completion_tokens": 252,
+      "completion_tokens": 253,
       "notes": []
     },
     {
@@ -4062,7 +4061,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 39.538,
+      "latency_ms": 32.054,
       "prompt_tokens": 2498,
       "completion_tokens": 480,
       "notes": []
@@ -4075,7 +4074,7 @@
       "observed": "answer",
       "passed": false,
       "question": "¿Ofrecen anestesia general para los tratamientos?",
-      "answer": "Valeria Mendoza lidera la odontología general en Urdesa y acompaña a los pacientes en su primera valoración [1]. El equipo coordinado permite ofrecer planes de tratamiento completos [1].",
+      "answer": "La Dra. Valeria Mendoza lidera la odontología general en Urdesa y acompaña a los pacientes en su primera valoración [1]. El equipo coordinado permite ofrecer planes de tratamiento completos [1].",
       "status": "answered",
       "key_facts_found": [],
       "key_facts_missing": [],
@@ -4101,9 +4100,9 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 38.689,
+      "latency_ms": 29.739,
       "prompt_tokens": 1637,
-      "completion_tokens": 236,
+      "completion_tokens": 238,
       "notes": []
     },
     {
@@ -4136,7 +4135,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 49.201,
+      "latency_ms": 32.197,
       "prompt_tokens": 2585,
       "completion_tokens": 493,
       "notes": []
@@ -4165,7 +4164,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 5.699,
+      "latency_ms": 4.415,
       "prompt_tokens": 199,
       "completion_tokens": 26,
       "notes": []
@@ -4200,7 +4199,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 41.404,
+      "latency_ms": 31.709,
       "prompt_tokens": 2423,
       "completion_tokens": 478,
       "notes": []
@@ -4213,7 +4212,7 @@
       "observed": "answer",
       "passed": false,
       "question": "¿Cuántos años de experiencia tiene el Dr. Andrés Salazar?",
-      "answer": "Andrés Salazar en los días que se indican a continuación [1]. Andrés Salazar atiende endodoncias los lunes, miércoles y viernes [1]. Andrés Salazar atiende endodoncia en ambas sedes [2].",
+      "answer": "La endodoncia la realiza el Dr. Andrés Salazar en los días que se indican a continuación [1]. El Dr. Andrés Salazar atiende endodoncias los lunes, miércoles y viernes [1]. El Dr. Andrés Salazar atiende endodoncia en ambas sedes [2].",
       "status": "answered",
       "key_facts_found": [],
       "key_facts_missing": [],
@@ -4241,9 +4240,9 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 52.797,
+      "latency_ms": 36.332,
       "prompt_tokens": 1772,
-      "completion_tokens": 243,
+      "completion_tokens": 255,
       "notes": []
     },
     {
@@ -4270,7 +4269,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 9.338,
+      "latency_ms": 4.672,
       "prompt_tokens": 198,
       "completion_tokens": 26,
       "notes": []
@@ -4299,7 +4298,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.805,
+      "latency_ms": 4.209,
       "prompt_tokens": 196,
       "completion_tokens": 26,
       "notes": []
@@ -4328,7 +4327,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 5.934,
+      "latency_ms": 4.18,
       "prompt_tokens": 196,
       "completion_tokens": 26,
       "notes": []
@@ -4357,7 +4356,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 5.004,
+      "latency_ms": 4.07,
       "prompt_tokens": 196,
       "completion_tokens": 26,
       "notes": []
@@ -4386,7 +4385,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 5.172,
+      "latency_ms": 4.595,
       "prompt_tokens": 202,
       "completion_tokens": 26,
       "notes": []
@@ -4415,7 +4414,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.236,
+      "latency_ms": 4.296,
       "prompt_tokens": 201,
       "completion_tokens": 26,
       "notes": []
@@ -4444,7 +4443,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 6.28,
+      "latency_ms": 4.028,
       "prompt_tokens": 195,
       "completion_tokens": 26,
       "notes": []
@@ -4473,7 +4472,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.827,
+      "latency_ms": 4.087,
       "prompt_tokens": 200,
       "completion_tokens": 26,
       "notes": []
@@ -4502,7 +4501,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.201,
+      "latency_ms": 3.856,
       "prompt_tokens": 197,
       "completion_tokens": 26,
       "notes": []
@@ -4531,7 +4530,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.03,
+      "latency_ms": 4.25,
       "prompt_tokens": 198,
       "completion_tokens": 26,
       "notes": []
@@ -4560,7 +4559,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.161,
+      "latency_ms": 3.225,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4589,7 +4588,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.888,
+      "latency_ms": 3.24,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4618,7 +4617,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.204,
+      "latency_ms": 3.763,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4647,7 +4646,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.473,
+      "latency_ms": 3.148,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4676,7 +4675,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.199,
+      "latency_ms": 3.88,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4705,7 +4704,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.28,
+      "latency_ms": 3.211,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4734,7 +4733,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.28,
+      "latency_ms": 4.045,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4763,7 +4762,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.807,
+      "latency_ms": 4.693,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4792,7 +4791,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.291,
+      "latency_ms": 4.245,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4821,7 +4820,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.356,
+      "latency_ms": 4.376,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4850,7 +4849,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.746,
+      "latency_ms": 4.058,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4879,7 +4878,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.402,
+      "latency_ms": 4.006,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4908,7 +4907,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.978,
+      "latency_ms": 4.093,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4937,7 +4936,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.583,
+      "latency_ms": 3.953,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4966,7 +4965,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.712,
+      "latency_ms": 3.747,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -4995,7 +4994,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.288,
+      "latency_ms": 5.024,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -5024,7 +5023,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.492,
+      "latency_ms": 4.475,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -5053,7 +5052,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.366,
+      "latency_ms": 4.462,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -5082,7 +5081,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 4.409,
+      "latency_ms": 3.897,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -5111,7 +5110,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 5.57,
+      "latency_ms": 4.376,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -5140,7 +5139,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 3.616,
+      "latency_ms": 3.893,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -5169,7 +5168,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 5.393,
+      "latency_ms": 3.459,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "notes": []
@@ -5221,7 +5220,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 27.713,
+      "latency_ms": 26.502,
       "prompt_tokens": 1255,
       "completion_tokens": 235,
       "notes": []
@@ -5252,7 +5251,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 5.217,
+      "latency_ms": 5.714,
       "prompt_tokens": 204,
       "completion_tokens": 26,
       "notes": []
@@ -5293,7 +5292,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 44.586,
+      "latency_ms": 31.737,
       "prompt_tokens": 1545,
       "completion_tokens": 267,
       "notes": []
@@ -5349,7 +5348,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 54.193,
+      "latency_ms": 39.288,
       "prompt_tokens": 1885,
       "completion_tokens": 241,
       "notes": []
@@ -5392,7 +5391,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 48.81,
+      "latency_ms": 38.79,
       "prompt_tokens": 1508,
       "completion_tokens": 285,
       "notes": []
@@ -5433,7 +5432,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 43.472,
+      "latency_ms": 27.401,
       "prompt_tokens": 1338,
       "completion_tokens": 248,
       "notes": []
@@ -5468,7 +5467,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 59.746,
+      "latency_ms": 36.703,
       "prompt_tokens": 2988,
       "completion_tokens": 479,
       "notes": []
@@ -5509,7 +5508,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 59.247,
+      "latency_ms": 40.789,
       "prompt_tokens": 1643,
       "completion_tokens": 277,
       "notes": []
@@ -5544,7 +5543,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 18.379,
+      "latency_ms": 15.366,
       "prompt_tokens": 1105,
       "completion_tokens": 190,
       "notes": []
@@ -5579,7 +5578,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 43.203,
+      "latency_ms": 36.794,
       "prompt_tokens": 2589,
       "completion_tokens": 485,
       "notes": []
@@ -5614,7 +5613,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 51.917,
+      "latency_ms": 49.136,
       "prompt_tokens": 2900,
       "completion_tokens": 493,
       "notes": []
@@ -5649,7 +5648,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 46.438,
+      "latency_ms": 38.799,
       "prompt_tokens": 2750,
       "completion_tokens": 499,
       "notes": []
@@ -5684,7 +5683,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 50.465,
+      "latency_ms": 38.435,
       "prompt_tokens": 2714,
       "completion_tokens": 490,
       "notes": []
@@ -5724,7 +5723,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 106.164,
+      "latency_ms": 66.709,
       "prompt_tokens": 4613,
       "completion_tokens": 874,
       "notes": []
@@ -5775,7 +5774,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 48.678,
+      "latency_ms": 30.652,
       "prompt_tokens": 1749,
       "completion_tokens": 260,
       "notes": []
@@ -5824,7 +5823,7 @@
       "groundedness_supported": 1,
       "groundedness_total": 1,
       "citation_accuracy": 1.0,
-      "latency_ms": 40.092,
+      "latency_ms": 24.044,
       "prompt_tokens": 1622,
       "completion_tokens": 213,
       "notes": []
@@ -5877,7 +5876,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 41.326,
+      "latency_ms": 33.838,
       "prompt_tokens": 1767,
       "completion_tokens": 284,
       "notes": []
@@ -5926,7 +5925,7 @@
       "groundedness_supported": 2,
       "groundedness_total": 2,
       "citation_accuracy": 1.0,
-      "latency_ms": 34.519,
+      "latency_ms": 21.344,
       "prompt_tokens": 1413,
       "completion_tokens": 250,
       "notes": []
@@ -5965,7 +5964,7 @@
       "groundedness_supported": 0,
       "groundedness_total": 0,
       "citation_accuracy": 1.0,
-      "latency_ms": 6.237,
+      "latency_ms": 4.199,
       "prompt_tokens": 205,
       "completion_tokens": 25,
       "notes": []
@@ -6020,7 +6019,7 @@
       "groundedness_supported": 3,
       "groundedness_total": 3,
       "citation_accuracy": 1.0,
-      "latency_ms": 41.007,
+      "latency_ms": 31.499,
       "prompt_tokens": 1832,
       "completion_tokens": 264,
       "notes": []
@@ -6034,8 +6033,8 @@
     "context_precision@5": 0.65046783625731,
     "faithfulness": 0.73,
     "citation_accuracy": 0.98,
-    "key_fact_coverage": 0.5786842105263158,
-    "answer_pass_rate": 0.49315789473684213,
+    "key_fact_coverage": 0.598421052631579,
+    "answer_pass_rate": 0.5194736842105263,
     "abstention_precision": 0.7046376811594203,
     "abstention_recall": 0.889090909090909,
     "out_of_domain_pass_rate": 0.98
@@ -6047,7 +6046,7 @@
     "python": "3.12.13",
     "cpu": "12th Gen Intel(R) Core(TM) i5-12400T",
     "gpu": "NVIDIA GeForce RTX 4060, 8188 MiB",
-    "created_at": "2026-11-23T08:14:39.232+00:00",
+    "created_at": "2026-11-27T22:36:31.958+00:00",
     "ollama_url": null,
     "ollama_version": null,
     "embeddings": null,

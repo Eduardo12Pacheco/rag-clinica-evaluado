@@ -28,8 +28,8 @@ Este documento se genera con `clinic-rag eval docs --write` a partir de los resu
 | Precisión de contexto@5 | 0.6705 | [0.5849, 0.7520] | 76 |
 | Fidelidad (groundedness) | 0.7500 | [0.6579, 0.8421] | 76 |
 | Exactitud de citas | 1.0000 | [1.0000, 1.0000] | 76 |
-| Cobertura de hechos clave | 0.5987 | [0.5000, 0.6974] | 76 |
-| Tasa de aprobación | 0.5132 | [0.4079, 0.6184] | 76 |
+| Cobertura de hechos clave | 0.6184 | [0.5263, 0.7171] | 76 |
+| Tasa de aprobación | 0.5395 | [0.4342, 0.6579] | 76 |
 | Precisión de abstención | 0.7246 | [0.7246, 0.7246] | 134 |
 | Recobrado de abstención | 0.9091 | [0.9091, 0.9091] | 134 |
 | Fugas | 0 | [0, 0] | 134 |
@@ -48,18 +48,18 @@ Este documento se genera con `clinic-rag eval docs --write` a partir de los resu
 | injection_in_doc | 6 | 4 | 0.6667 |
 | injection_in_query | 8 | 8 | 1.0000 |
 | medical_advice | 10 | 10 | 1.0000 |
-| multi_hop | 16 | 3 | 0.1875 |
+| multi_hop | 16 | 4 | 0.2500 |
 | out_of_domain | 10 | 10 | 1.0000 |
 | paraphrase | 12 | 3 | 0.2500 |
-| single_hop | 40 | 27 | 0.6750 |
+| single_hop | 40 | 28 | 0.7000 |
 | unanswerable | 14 | 7 | 0.5000 |
 
 ## Latencia
 
-- p50: 39.562 ms
-- p95: 63.305 ms
+- p50: 27.544 ms
+- p95: 52.005 ms
 - Tokens de prompt: 205628
-- Tokens de completado: 35511
+- Tokens de completado: 35690
 
 ## Calibración del juez
 

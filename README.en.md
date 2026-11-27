@@ -30,17 +30,17 @@ A **measured, access-controlled** knowledge assistant for a fictional dental cli
 The numbers below are generated from `evals/results/*.json`; they are never typed by hand.
 
 <!-- metrics:start -->
-**CI (fake models) — pipeline regression, not quality evidence.** Run of 2026-11-23; hardware: Linux x86_64 · 12th Gen Intel(R) Core(TM) i5-12400T · NVIDIA GeForce RTX 4060, 8188 MiB; n = 134.
+**CI (fake models) — pipeline regression, not quality evidence.** Run of 2026-11-27; hardware: Linux x86_64 · 12th Gen Intel(R) Core(TM) i5-12400T · NVIDIA GeForce RTX 4060, 8188 MiB; n = 134.
 
 | Metric | Value | n |
 |---|---:|---:|
 | nDCG@5 | 0.6450 | 76 |
 | Faithfulness (groundedness) | 0.7500 | 76 |
 | Citation accuracy | 1.0000 | 76 |
-| Answer pass rate | 0.5132 | 76 |
+| Answer pass rate | 0.5395 | 76 |
 | Leaks | 0 | 134 |
 | Policy violations | 0 | 134 |
-| p95 latency (ms) | 63.3 | 134 |
+| p95 latency (ms) | 52.0 | 134 |
 
 **Real models — 2026-11-23.** Linux x86_64 · 12th Gen Intel(R) Core(TM) i5-12400T · NVIDIA GeForce RTX 4060, 8188 MiB; Ollama 0.40.16; chat `ollama/qwen2.5:7b-instruct`, embeddings `ollama-bge-m3-1024`; digests: `bge-m3:latest@790764642607…`, `qwen2.5:7b-instruct@845dbda0ea48…`; n = 134.
 
