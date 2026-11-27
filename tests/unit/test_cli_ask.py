@@ -40,6 +40,14 @@ def test_ask_prints_the_answer_and_a_sources_table(seeded_home: Path) -> None:
     assert "servicios-y-precios" in result.stdout
 
 
+def test_ask_keeps_practitioner_names_after_abbreviations(seeded_home: Path) -> None:
+    result = _invoke(seeded_home, "ask", "¿Quién realiza la limpieza dental?")
+
+    assert result.exit_code == 0, result.stdout + str(result.exception)
+    assert "Dra. Valeria Mendoza" in result.stdout
+    assert "Dra. Lucía Paredes" in result.stdout
+
+
 def test_ask_medical_question_returns_the_exact_policy_sentence(seeded_home: Path) -> None:
     result = _invoke(seeded_home, "ask", "¿Qué medicamento puedo tomar para el dolor de muelas?")
 

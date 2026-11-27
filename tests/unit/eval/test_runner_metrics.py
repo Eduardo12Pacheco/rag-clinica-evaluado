@@ -153,3 +153,30 @@ def test_bootstrap_ci_is_deterministic(runner: EvalRunner) -> None:
 
     assert first.metrics["answer_pass_rate"] == second.metrics["answer_pass_rate"]
     assert first.dataset == DatasetInfo(name="golden.v1", version=1, sha256="0" * 64, n=3)
+
+
+def test_faithfulness_is_one_for_a_fully_supported_answer(runner: EvalRunner) -> None:
+    dataset = Dataset(
+        name="golden.v1",
+        version=1,
+        corpus=("kb",),
+        questions=(_question("Q900", "single_hop", "answer"),),
+        sha256="0" * 64,
+    )
+    results = [
+        _result(
+            "Q900",
+            "single_hop",
+            "answer",
+            observed="answer",
+            passed=True,
+            groundedness=(1, 1),
+            citation_accuracy=1.0,
+            key_facts_found=["k"],
+        )
+    ]
+
+    report = runner._report(dataset, "full", "fake", results, None)
+
+    assert report.metric("faithfulness") == 1.0
+    assert report.metric("citation_accuracy") == 1.0

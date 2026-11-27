@@ -53,6 +53,16 @@ def test_answerable_questions_are_cited(
     assert key_fact in cited_text
 
 
+def test_practitioner_names_are_not_cut_at_abbreviations(harness: GraphHarness) -> None:
+    answer = harness.runner.run("¿Quién realiza la limpieza dental?")
+
+    assert answer.status is AnswerStatus.ANSWERED
+    assert "la Dra. Valeria Mendoza" in answer.text
+    assert "la Dra. Lucía Paredes" in answer.text
+    assert answer.groundedness is not None
+    assert answer.groundedness.supported == answer.groundedness.total
+
+
 def test_multi_hop_question_reports_both_prices(harness: GraphHarness) -> None:
     answer = harness.runner.run("¿Cuánto cuestan la consulta de valoración y la limpieza dental?")
 

@@ -159,3 +159,26 @@ def test_prune_all_unsupported_returns_empty_text() -> None:
     answer = "El blanqueamiento dental se realiza en una sola sesión [2]."
     report = validate(answer, CONTEXT)
     assert prune(answer, report) == ""
+
+
+def test_abbreviations_keep_a_supported_answer_whole() -> None:
+    answer = (
+        "Su primera visita es una consulta de valoración de 30 minutos con examen básico, "
+        "a cargo de la Dra. Valeria Mendoza o del Dr. Mateo Cevallos [1]."
+    )
+    context = [
+        _chunk(
+            "c1",
+            "Su primera visita es una consulta de valoración de 30 minutos con examen básico, "
+            "a cargo de la Dra. Valeria Mendoza o del Dr. Mateo Cevallos.",
+        )
+    ]
+
+    report = validate(answer, context)
+
+    assert len(report.sentences) == 1
+    assert report.valid is True
+    assert report.citation_accuracy == 1.0
+    assert report.sentences[0].supported is True
+    assert report.sentences[0].codes == []
+    assert prune(answer, report) == answer
