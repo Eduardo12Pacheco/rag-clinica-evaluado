@@ -42,17 +42,17 @@ Los números siguientes se generan desde `evals/results/*.json`; no se editan a 
 | Violaciones de política | 0 | 134 |
 | Latencia p95 (ms) | 52.0 | 134 |
 
-**Modelos reales — 2026-11-23.** Linux x86_64 · 12th Gen Intel(R) Core(TM) i5-12400T · NVIDIA GeForce RTX 4060, 8188 MiB; Ollama 0.40.16; chat `ollama/qwen2.5:7b-instruct`, embeddings `ollama-bge-m3-1024`; digests: `bge-m3:latest@790764642607…`, `qwen2.5:7b-instruct@845dbda0ea48…`; n = 134.
+**Modelos reales — 2026-11-27.** Linux x86_64 · 12th Gen Intel(R) Core(TM) i5-12400T · NVIDIA GeForce RTX 4060, 8188 MiB; Ollama 0.40.16; chat `ollama/qwen2.5:7b-instruct`, embeddings `ollama-bge-m3-1024`; digests: `bge-m3:latest@790764642607…`, `qwen2.5:7b-instruct@845dbda0ea48…`; n = 134.
 
 | Métrica | Valor | n |
 |---|---:|---:|
-| nDCG@5 | 0.7812 | 76 |
-| Fidelidad (groundedness) | 0.5373 | 76 |
-| Exactitud de citas | 0.8289 | 76 |
-| Tasa de aprobación | 0.4474 | 76 |
+| nDCG@5 | 0.7806 | 76 |
+| Fidelidad (groundedness) | 0.5789 | 76 |
+| Exactitud de citas | 0.8487 | 76 |
+| Tasa de aprobación | 0.4868 | 76 |
 | Fugas | 0 | 134 |
 | Violaciones de política | 0 | 134 |
-| Latencia p95 (ms) | 44484.5 | 134 |
+| Latencia p95 (ms) | 71648.4 | 134 |
 <!-- metrics:end -->
 
 ## Inicio rápido

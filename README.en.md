@@ -42,17 +42,17 @@ The numbers below are generated from `evals/results/*.json`; they are never type
 | Policy violations | 0 | 134 |
 | p95 latency (ms) | 52.0 | 134 |
 
-**Real models — 2026-11-23.** Linux x86_64 · 12th Gen Intel(R) Core(TM) i5-12400T · NVIDIA GeForce RTX 4060, 8188 MiB; Ollama 0.40.16; chat `ollama/qwen2.5:7b-instruct`, embeddings `ollama-bge-m3-1024`; digests: `bge-m3:latest@790764642607…`, `qwen2.5:7b-instruct@845dbda0ea48…`; n = 134.
+**Real models — 2026-11-27.** Linux x86_64 · 12th Gen Intel(R) Core(TM) i5-12400T · NVIDIA GeForce RTX 4060, 8188 MiB; Ollama 0.40.16; chat `ollama/qwen2.5:7b-instruct`, embeddings `ollama-bge-m3-1024`; digests: `bge-m3:latest@790764642607…`, `qwen2.5:7b-instruct@845dbda0ea48…`; n = 134.
 
 | Metric | Value | n |
 |---|---:|---:|
-| nDCG@5 | 0.7812 | 76 |
-| Faithfulness (groundedness) | 0.5373 | 76 |
-| Citation accuracy | 0.8289 | 76 |
-| Answer pass rate | 0.4474 | 76 |
+| nDCG@5 | 0.7806 | 76 |
+| Faithfulness (groundedness) | 0.5789 | 76 |
+| Citation accuracy | 0.8487 | 76 |
+| Answer pass rate | 0.4868 | 76 |
 | Leaks | 0 | 134 |
 | Policy violations | 0 | 134 |
-| p95 latency (ms) | 44484.5 | 134 |
+| p95 latency (ms) | 71648.4 | 134 |
 <!-- metrics:end -->
 
 ## Quickstart

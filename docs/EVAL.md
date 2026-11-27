@@ -95,7 +95,7 @@ Medición con Ollama (`bge-m3` + `qwen2.5:7b-instruct`) y, cuando se indica, el 
 - GPU: NVIDIA GeForce RTX 4060, 8188 MiB.
 - Python: 3.12.13; Ollama: 0.40.16.
 - Embeddings: `bge-m3`; reranker: `n/d`; juez: `llm`.
-- Fecha: 2026-11-23T08:45:57.260+00:00.
+- Fecha: 2026-11-27T23:18:42.524+00:00.
 - Digests de modelos:
   - `bge-m3:latest`: `7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab`
   - `qwen2.5:7b-instruct`: `845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e`
@@ -107,13 +107,13 @@ Medición con Ollama (`bge-m3` + `qwen2.5:7b-instruct`) y, cuando se indica, el 
 | Recall@5 | 0.8289 | [0.7555, 0.8969] | 76 |
 | Full recall@5 | 0.7368 | [0.6316, 0.8289] | 76 |
 | MRR@10 | 0.8125 | [0.7314, 0.8849] | 76 |
-| nDCG@5 | 0.7812 | [0.7049, 0.8477] | 76 |
-| Precisión de contexto@5 | 0.7880 | [0.7099, 0.8579] | 76 |
-| Fidelidad (groundedness) | 0.5373 | [0.4320, 0.6469] | 76 |
-| Exactitud de citas | 0.8289 | [0.7434, 0.9079] | 76 |
-| Cobertura de hechos clave | 0.5000 | [0.3882, 0.6118] | 76 |
-| Tasa de aprobación | 0.4474 | [0.3289, 0.5526] | 76 |
-| Precisión de abstención | 0.6250 | [0.6250, 0.6250] | 134 |
+| nDCG@5 | 0.7806 | [0.7044, 0.8475] | 76 |
+| Precisión de contexto@5 | 0.7869 | [0.7077, 0.8575] | 76 |
+| Fidelidad (groundedness) | 0.5789 | [0.4737, 0.6842] | 76 |
+| Exactitud de citas | 0.8487 | [0.7697, 0.9211] | 76 |
+| Cobertura de hechos clave | 0.5461 | [0.4408, 0.6579] | 76 |
+| Tasa de aprobación | 0.4868 | [0.3684, 0.6053] | 76 |
+| Precisión de abstención | 0.6471 | [0.6471, 0.6471] | 134 |
 | Recobrado de abstención | 1.0000 | [1.0000, 1.0000] | 134 |
 | Fugas | 0 | [0, 0] | 134 |
 | Tasa de fugas | 0.0000 | [0.0000, 0.0000] | 134 |
@@ -133,8 +133,8 @@ Medición con Ollama (`bge-m3` + `qwen2.5:7b-instruct`) y, cuando se indica, el 
 | medical_advice | 10 | 10 | 1.0000 |
 | multi_hop | 16 | 2 | 0.1250 |
 | out_of_domain | 10 | 10 | 1.0000 |
-| paraphrase | 12 | 5 | 0.4167 |
-| single_hop | 40 | 21 | 0.5250 |
+| paraphrase | 12 | 6 | 0.5000 |
+| single_hop | 40 | 23 | 0.5750 |
 | unanswerable | 14 | 13 | 0.9286 |
 
 ### Selección sobre dev y confirmación en test
@@ -143,17 +143,17 @@ Los valores por defecto se eligen con las preguntas impares de `single_hop`, `mu
 
 | Métrica | dev | test |
 |---|---:|---:|
-| Tasa de aprobación | 0.5000 (n=34) | 0.4048 (n=42) |
-| Cobertura de hechos clave | 0.5588 (n=34) | 0.4524 (n=42) |
-| Fidelidad (groundedness) | 0.6176 (n=34) | 0.4722 (n=42) |
-| Exactitud de citas | 0.8529 (n=34) | 0.8095 (n=42) |
+| Tasa de aprobación | 0.5588 (n=34) | 0.4286 (n=42) |
+| Cobertura de hechos clave | 0.6176 (n=34) | 0.4881 (n=42) |
+| Fidelidad (groundedness) | 0.6618 (n=34) | 0.5119 (n=42) |
+| Exactitud de citas | 0.8824 (n=34) | 0.8214 (n=42) |
 
 ### Latencia y tokens
 
-- p50: 14467.525 ms
-- p95: 44484.509 ms
-- Tokens de prompt: 208757
-- Tokens de completado: 31662
+- p50: 16777.437 ms
+- p95: 71648.433 ms
+- Tokens de prompt: 206364
+- Tokens de completado: 31248
 
 ### Calibración del juez LLM
 
