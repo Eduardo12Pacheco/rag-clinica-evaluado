@@ -34,6 +34,13 @@ def test_changelog_top_entry_matches_package_when_present() -> None:
     assert match.group(1) == clinic_rag.__version__
 
 
+def test_changelog_does_not_claim_an_unpublished_release() -> None:
+    changelog = ROOT / "CHANGELOG.md"
+    text = changelog.read_text(encoding="utf-8")
+    top = text.split("## [0.1.0]", 1)[1].split("\n## ", 1)[0]
+    assert "not published" in top.lower(), "the 0.1.0 entry must state that it is not published"
+
+
 def test_ui_package_version_matches_package_when_present() -> None:
     package_json = ROOT / "ui" / "package.json"
     if not package_json.exists():

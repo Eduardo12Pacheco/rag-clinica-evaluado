@@ -55,6 +55,14 @@ The numbers below are generated from `evals/results/*.json`; they are never type
 | p95 latency (ms) | 71648.4 | 134 |
 <!-- metrics:end -->
 
+> **v0.1.0 release pending.** The install commands in this section point to a release that does not exist yet. Until it is published, install from source:
+
+```bash
+git clone https://github.com/Eduardo12Pacheco/rag-clinica-evaluado && cd rag-clinica-evaluado
+uv sync --all-extras --group dev
+uv run clinic-rag --fake seed && uv run clinic-rag serve
+```
+
 ## Quickstart
 
 ### Linux and macOS (installer)
@@ -137,7 +145,7 @@ flowchart LR
 | ![Experiments light](docs/assets/screenshots/experimentos-light.png) | ![Experiments dark](docs/assets/screenshots/experimentos-dark.png) |
 | ![Evaluation light](docs/assets/screenshots/evaluacion-light.png) | ![Evaluation dark](docs/assets/screenshots/evaluacion-dark.png) |
 
-Captured by `scripts/capture_media.py` from the real app with fake models; final visual review remains with the owner.
+Captured by `scripts/capture_media.py` from the real app with fake models; regenerate them with `pnpm --dir ui capture` (tests tagged `@capture` are not part of `pnpm --dir ui e2e`). Final visual review remains with the owner.
 
 ## Limitations
 
@@ -146,7 +154,7 @@ Captured by `scripts/capture_media.py` from the real app with fake models; final
 - Fake models are heuristics tuned on the same set: their numbers gate pipeline regressions, not product quality.
 - Real-model numbers come from a single machine (RTX 4060 8 GB) on one date; real models are not bundled.
 - BM25 is lexical for Spanish; paraphrases depend on the embedder. The ONNX reranker is optional and downloaded on demand.
-- Windows and macOS bundles are produced in CI; only the Linux x64 bundle was validated locally in this round.
+- The Windows and macOS bundles were never built in this round (no CI runner was available); only the Linux x64 bundle was built and validated locally.
 - **v0.1.0 release pending:** GitHub Actions refuses to start jobs due to an account billing lock, so the three-OS matrix and the release publication could not be verified.
 - The assistant does not serve patient channels: it is the knowledge service that the WhatsApp, voice and email repositories could call.
 

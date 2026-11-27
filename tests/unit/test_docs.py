@@ -136,3 +136,34 @@ def test_docs_do_not_leak_absolute_home_paths_or_secrets() -> None:
         text = path.read_text(encoding="utf-8")
         assert "/home/" not in text, f"{path.relative_to(ROOT)} contains an absolute home path"
         assert not re.search(r"sk-[A-Za-z0-9_-]{16,}", text), f"{path.name} contains a secret"
+
+
+def _lines_before(text: str, heading: str, count: int = 18) -> str:
+    index = text.index(heading)
+    return "\n".join(text[:index].splitlines()[-count:])
+
+
+def test_readme_declares_the_pending_release_above_the_quickstart() -> None:
+    cases = (
+        (README, "## Inicio rápido", "pendiente"),
+        (README_EN, "## Quickstart", "pending"),
+    )
+    for path, heading, pending in cases:
+        text = path.read_text(encoding="utf-8")
+        block = _lines_before(text, heading)
+        assert "v0.1.0" in block, f"{path.name}: the pending release note is missing"
+        assert pending in block.lower(), f"{path.name}: the note must say the release is {pending}"
+        assert "uv sync --all-extras --group dev" in block, (
+            f"{path.name}: the from-source command must be given above the quickstart"
+        )
+
+
+def test_limitations_state_windows_and_macos_bundles_were_never_built() -> None:
+    spanish = README.read_text(encoding="utf-8").split("## Limitaciones", 1)[1]
+    spanish = spanish.split("\n## ", 1)[0]
+    assert "Windows y macOS" in spanish
+    assert "no se construyeron" in spanish
+    english = README_EN.read_text(encoding="utf-8").split("## Limitations", 1)[1]
+    english = english.split("\n## ", 1)[0]
+    assert "Windows and macOS" in english
+    assert "never built" in english

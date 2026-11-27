@@ -55,6 +55,14 @@ Los números siguientes se generan desde `evals/results/*.json`; no se editan a 
 | Latencia p95 (ms) | 71648.4 | 134 |
 <!-- metrics:end -->
 
+> **Release v0.1.0 pendiente.** Los comandos de instalación de esta sección todavía apuntan a un release que no existe. Hasta que se publique, instale desde el código fuente:
+
+```bash
+git clone https://github.com/Eduardo12Pacheco/rag-clinica-evaluado && cd rag-clinica-evaluado
+uv sync --all-extras --group dev
+uv run clinic-rag --fake seed && uv run clinic-rag serve
+```
+
 ## Inicio rápido
 
 ### Linux y macOS (instalador)
@@ -137,7 +145,7 @@ flowchart LR
 | ![Experimentos claro](docs/assets/screenshots/experimentos-light.png) | ![Experimentos oscuro](docs/assets/screenshots/experimentos-dark.png) |
 | ![Evaluación clara](docs/assets/screenshots/evaluacion-light.png) | ![Evaluación oscura](docs/assets/screenshots/evaluacion-dark.png) |
 
-Capturadas por `scripts/capture_media.py` desde la app real con modelos fake; la revisión visual final queda a cargo del propietario.
+Capturadas por `scripts/capture_media.py` desde la app real con modelos fake; se regeneran con `pnpm --dir ui capture` (las pruebas marcadas `@capture` no forman parte de `pnpm --dir ui e2e`). La revisión visual final queda a cargo del propietario.
 
 ## Limitaciones
 
@@ -146,7 +154,7 @@ Capturadas por `scripts/capture_media.py` desde la app real con modelos fake; la
 - Los modelos fake son heurísticos y están ajustados sobre el mismo conjunto: sus cifras miden regresiones del pipeline, no calidad del producto.
 - Las cifras con modelos reales provienen de una sola máquina (RTX 4060 8 GB) y de una fecha concreta; los modelos reales no se incluyen en el paquete.
 - BM25 es léxico para español; las paráfrasis dependen del embedder. El reranker ONNX es opcional y se descarga bajo demanda.
-- Los bundles de Windows y macOS se producen en CI; en esta ronda solo se validó localmente el bundle Linux x64.
+- Los bundles de Windows y macOS no se construyeron en esta ronda (no hubo runner de CI disponible); solo se construyó y validó localmente el bundle Linux x64.
 - **Release v0.1.0 pendiente:** GitHub Actions no inicia jobs por un bloqueo de facturación de la cuenta; la matriz de los tres sistemas y la publicación del release no se pudieron verificar.
 - El asistente no atiende canales de pacientes: es el servicio de conocimiento que los repositorios de WhatsApp, voz y correo podrían consultar.
 

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.1.0] - 2026-11-23
 
+> Status: **not published**. GitHub Actions is blocked by an account billing
+> lock, so the `v0.1.0` tag and the GitHub Release do not exist yet. The entries
+> below describe the intended release content, not a public release.
+
 ### Added
 
 - **domain:** Add errors, fixed messages and identifier helpers
@@ -237,4 +241,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **eval:** Refresh the fake baseline after judge wiring
 - **eval:** Refresh fake baselines after the default change
 
-[0.1.0]: https://github.com/Eduardo12Pacheco/rag-clinica-evaluado/releases/tag/v0.1.0
+[0.1.0]: https://github.com/Eduardo12Pacheco/rag-clinica-evaluado/releases
