@@ -6,6 +6,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      update_visual_baselines:
+        description: "Regenerate the experimentos-detail visual baselines on this runner and upload them as an artifact"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -160,7 +165,20 @@ jobs:
       - name: Install Chromium
         run: pnpm --dir ui exec playwright install --with-deps chromium
       - name: Playwright suite
+        if: ${{ !inputs.update_visual_baselines }}
         run: pnpm --dir ui e2e
+      - name: Regenerate experimentos-detail baselines on this runner
+        if: inputs.update_visual_baselines
+        run: >-
+          pnpm --dir ui exec playwright test --config e2e/playwright.config.ts
+          --project=readonly -g "experimentos detail" --update-snapshots
+      - name: Upload regenerated baselines
+        if: inputs.update_visual_baselines
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: visual-baselines
+          path: ui/e2e/__screenshots__/visual.spec.ts/experimentos-detail-*.png
+          if-no-files-found: error
       - name: Upload Playwright report
         if: failure()
         uses: actions/upload-artifact@v7.0.2
