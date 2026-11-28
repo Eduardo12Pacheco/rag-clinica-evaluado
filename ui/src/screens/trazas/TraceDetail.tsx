@@ -7,6 +7,7 @@ import { ErrorBanner } from "../../components/ui/ErrorBanner";
 import { Skeleton } from "../../components/ui/Skeleton";
 import { Table, type Column } from "../../components/ui/Table";
 import { t } from "../../i18n/es-EC";
+import { channelLabel, llmTaskLabel } from "../../lib/labels";
 import { formatMetric, formatRunDate } from "../formatMetrics";
 
 interface TraceDetailProps {
@@ -68,7 +69,16 @@ export function TraceDetail({ trace, isLoading, error, onRetry }: TraceDetailPro
   const retrievalCalls = trace.data.retrieval?.calls ?? [];
 
   const columns: Column<LlmCallRow>[] = [
-    { key: "task", header: t("trazas.detail.llmTask"), render: (row) => row.task },
+    {
+      key: "task",
+      header: t("trazas.detail.llmTask"),
+      render: (row) => (
+        <span className="flex min-w-0 items-baseline gap-1.5">
+          <span className="truncate">{llmTaskLabel(row.task)}</span>
+          <span className="font-mono text-[11px] text-subtle">{row.task}</span>
+        </span>
+      ),
+    },
     {
       key: "model",
       header: t("trazas.detail.llmModel"),
@@ -101,7 +111,10 @@ export function TraceDetail({ trace, isLoading, error, onRetry }: TraceDetailPro
         <dl className="mt-3 grid grid-cols-2 gap-2 text-xs text-muted sm:grid-cols-4">
           <div>
             <dt>{t("trazas.detail.channel")}</dt>
-            <dd className="font-mono text-fg">{trace.channel}</dd>
+            <dd className="text-fg">
+              {channelLabel(trace.channel)}
+              <span className="ml-1.5 font-mono text-[11px] text-subtle">{trace.channel}</span>
+            </dd>
           </div>
           <div>
             <dt>{t("trazas.detail.duration")}</dt>

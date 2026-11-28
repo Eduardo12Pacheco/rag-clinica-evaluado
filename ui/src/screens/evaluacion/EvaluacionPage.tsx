@@ -19,6 +19,7 @@ import { Skeleton } from "../../components/ui/Skeleton";
 import { useToast } from "../../components/ui/Toast";
 import { t } from "../../i18n/es-EC";
 import { pickPreviousRun } from "./evaluationData";
+import { shortIdentifier } from "../../lib/labels";
 import { ForestPlot } from "./ForestPlot";
 import { HistoryChart } from "./HistoryChart";
 import { RunControls } from "./RunControls";
@@ -140,7 +141,7 @@ export function EvaluacionPage() {
                         onValueChange={setExplicitId}
                         options={(runs.data?.items ?? []).map((run) => ({
                           value: run.id,
-                          label: `${run.kind} · ${run.id}`,
+                          label: `${run.kind === "quick" ? t("evaluacion.run.quick") : t("evaluacion.run.full")} · ${shortIdentifier(run.id)}`,
                         }))}
                       />
                     </div>

@@ -35,6 +35,9 @@ describe("AjustesPage", () => {
     expect(screen.getByLabelText(t("ajustes.retrieval.chunker"))).toHaveValue(
       MOCK_SETTINGS.values.chunker,
     );
+    expect(screen.getByLabelText(t("ajustes.retrieval.analyzer"))).toHaveTextContent(
+      t("ajustes.retrieval.analyzer.fold_stem"),
+    );
     expect(screen.getByText(MOCK_SETTINGS.values.home as string)).toBeInTheDocument();
     expect(screen.getByText(t("ajustes.policies.readOnly"))).toBeInTheDocument();
     expect(screen.getByText(t("ajustes.about.disclaimer"))).toBeInTheDocument();

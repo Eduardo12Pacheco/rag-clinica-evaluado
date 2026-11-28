@@ -7,9 +7,11 @@ import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
 import { Input } from "../../components/ui/Input";
 import { PageHeader } from "../../components/ui/PageHeader";
+import { ShortId } from "../../components/ui/ShortId";
 import { Table, type Column } from "../../components/ui/Table";
 import { useToast } from "../../components/ui/Toast";
 import { t } from "../../i18n/es-EC";
+import { actorLabel, auditEventLabel } from "../../lib/labels";
 import { formatRunDate } from "../formatMetrics";
 import { ChainStatusCard } from "./ChainStatusCard";
 
@@ -20,10 +22,6 @@ interface AuditRow {
   event: string;
   subject: string | null;
   hash: string;
-}
-
-function shortHash(value: string): string {
-  return value.length > 12 ? `${value.slice(0, 12)}…` : value;
 }
 
 /** Auditoria screen: chain status, filters, table and CSV export (S53). */
@@ -65,12 +63,22 @@ export function AuditoriaPage() {
     {
       key: "actor",
       header: t("auditoria.table.actor"),
-      render: (row) => <span className="font-mono text-xs">{row.actor}</span>,
+      render: (row) => (
+        <span className="flex min-w-0 items-baseline gap-1.5">
+          <span>{actorLabel(row.actor)}</span>
+          <span className="font-mono text-[11px] text-subtle">{row.actor}</span>
+        </span>
+      ),
     },
     {
       key: "event",
       header: t("auditoria.table.event"),
-      render: (row) => <span className="font-mono text-xs">{row.event}</span>,
+      render: (row) => (
+        <span className="flex min-w-0 items-baseline gap-1.5">
+          <span className="truncate">{auditEventLabel(row.event)}</span>
+          <span className="font-mono text-[11px] text-subtle">{row.event}</span>
+        </span>
+      ),
     },
     {
       key: "subject",
@@ -81,9 +89,10 @@ export function AuditoriaPage() {
       key: "hash",
       header: t("auditoria.table.hash"),
       render: (row) => (
-        <span className="font-mono text-xs text-muted" title={row.hash}>
-          {shortHash(row.hash)}
-        </span>
+        <ShortId
+          value={row.hash}
+          label={t("auditoria.table.copyHash", { seq: row.seq })}
+        />
       ),
     },
   ];

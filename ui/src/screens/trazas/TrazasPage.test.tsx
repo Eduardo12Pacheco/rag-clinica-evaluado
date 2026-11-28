@@ -16,6 +16,9 @@ describe("TrazasPage", () => {
     expect(within(detail).getByText("guard_input")).toBeInTheDocument();
     expect(within(detail).getByText("finalize")).toBeInTheDocument();
     expect(within(detail).getByText(t("trazas.detail.llmCalls"))).toBeInTheDocument();
+    expect(within(detail).getByText(t("traza.node.guard_input"))).toBeInTheDocument();
+    expect(within(detail).getByText(t("traza.channel.api"))).toBeInTheDocument();
+    expect(within(detail).getAllByText(t("traza.task.generate")).length).toBeGreaterThan(0);
     expect(within(detail).getAllByText("generate").length).toBeGreaterThan(0);
     expect(within(detail).getByText(t("trazas.detail.retrievalCalls", { count: 1 }))).toBeInTheDocument();
   });

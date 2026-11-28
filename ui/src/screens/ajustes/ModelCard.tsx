@@ -10,6 +10,7 @@ import { Input } from "../../components/ui/Input";
 import { Select } from "../../components/ui/Select";
 import { useToast } from "../../components/ui/Toast";
 import { t } from "../../i18n/es-EC";
+import { providerLabel } from "../../lib/labels";
 
 interface ModelCardProps {
   settings: SettingsPayload;
@@ -18,9 +19,9 @@ interface ModelCardProps {
 }
 
 const PROVIDERS = [
-  { value: "ollama", label: "Ollama" },
-  { value: "openai", label: "OpenAI" },
-  { value: "fake", label: "Fake" },
+  { value: "ollama", label: providerLabel("ollama") },
+  { value: "openai", label: providerLabel("openai") },
+  { value: "fake", label: providerLabel("fake") },
 ];
 
 /** Model card: providers, models, connection probe and write-only OpenAI key (S52). */
@@ -133,7 +134,7 @@ export function ModelCard({ settings, models, isAdmin }: ModelCardProps) {
         </Button>
         {models ? (
           <span className="text-xs text-muted" data-volatile>
-            {models.chat.provider} · {models.chat.model}
+            {providerLabel(models.chat.provider)} · {models.chat.model}
           </span>
         ) : null}
       </div>

@@ -31,6 +31,9 @@ describe("AuditoriaPage", () => {
     const table = await screen.findByTestId("audit-table");
     expect(within(table).getAllByRole("row").slice(1)).toHaveLength(3);
     expect(within(table).getByText("ingest.document")).toBeInTheDocument();
+    expect(within(table).getByText(t("audit.event.ingest.document"))).toBeInTheDocument();
+    expect(within(table).getByText(t("audit.actor.ingest"))).toBeInTheDocument();
+    expect(within(table).getAllByTestId("short-id")).toHaveLength(3);
   });
 
   it("shows a broken chain at the reported sequence", async () => {

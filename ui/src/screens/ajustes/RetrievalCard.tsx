@@ -26,8 +26,8 @@ const MODES = [
 ];
 
 const ANALYZERS = [
-  { value: "fold_stem", label: "fold_stem" },
-  { value: "fold", label: "fold" },
+  { value: "fold_stem", label: t("ajustes.retrieval.analyzer.fold_stem") },
+  { value: "fold", label: t("ajustes.retrieval.analyzer.fold") },
 ];
 
 const JUDGES = [

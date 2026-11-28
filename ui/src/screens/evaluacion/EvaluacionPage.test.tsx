@@ -64,6 +64,15 @@ describe("EvaluacionPage", () => {
     expect(within(cards).getByText(t("evaluacion.stat.p95"))).toBeInTheDocument();
   });
 
+  it("labels the run selector in Spanish with a short identifier", async () => {
+    renderPage();
+    await screen.findByTestId("eval-stat-cards");
+    const select = screen.getByLabelText(t("evaluacion.run.select"));
+    expect(select).toHaveTextContent(t("evaluacion.run.quick"));
+    expect(select).toHaveTextContent("job-eval…");
+    expect(select).not.toHaveTextContent("quick · job-eval-1");
+  });
+
   it("renders the p95 latency with its unit", async () => {
     renderPage();
     const cards = await screen.findByTestId("eval-stat-cards");

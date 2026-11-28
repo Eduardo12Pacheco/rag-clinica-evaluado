@@ -2,6 +2,7 @@ import { ChevronRight } from "lucide-react";
 import { useState } from "react";
 
 import { t } from "../../i18n/es-EC";
+import { traceNodeLabel } from "../../lib/labels";
 
 export interface TraceStep {
   node: string;
@@ -42,7 +43,10 @@ export function TraceTimeline({ steps, title }: TraceTimelineProps) {
                 aria-hidden="true"
                 className={`shrink-0 text-muted transition-transform ${isOpen ? "rotate-90" : ""}`}
               />
-              <span className="w-40 shrink-0 truncate font-mono text-[13px] text-fg">{step.node}</span>
+              <span className="w-44 shrink-0">
+                <span className="block truncate text-[13px] text-fg">{traceNodeLabel(step.node)}</span>
+                <span className="block truncate font-mono text-[10px] text-subtle">{step.node}</span>
+              </span>
               <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-2">
                 <span
                   className="block h-full rounded-full bg-accent"
