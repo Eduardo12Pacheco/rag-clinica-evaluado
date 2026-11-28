@@ -14,6 +14,7 @@ import { deltaTone, formatMetric, formatSignedDelta } from "../formatMetrics";
 import { CompareView } from "./CompareView";
 import { ComparisonTable } from "./ComparisonTable";
 import { FactorCharts } from "./FactorCharts";
+import { retrievalLabel } from "../../lib/labels";
 
 interface RunDetailProps {
   result: ExperimentResult | undefined;
@@ -136,6 +137,7 @@ export function RunDetail({ result, isLoading, error, running, onRetry }: RunDet
         />
         <StatCard
           label={t("experimentos.stat.delta")}
+          labelClassName="whitespace-nowrap"
           value={formatSignedDelta(delta)}
           hint={t("experimentos.stat.deltaHint")}
           emphasis={deltaTone(delta) === "danger" ? "danger" : "success"}
@@ -166,7 +168,15 @@ export function RunDetail({ result, isLoading, error, running, onRetry }: RunDet
               className="w-56"
               options={result.runs
                 .filter((run) => run.id !== best.id)
-                .map((run) => ({ value: run.id, label: run.id }))}
+                .map((run) => ({
+                  value: run.id,
+                  label: t("experimentos.comparison.runOption", {
+                    chunking: run.chunking,
+                    retrieval: retrievalLabel(run.retrieval),
+                    rerank: run.rerank ? t("common.yes") : t("common.no"),
+                    k: run.k,
+                  }),
+                }))}
             />
             {compareId !== "" ? (
               <Button variant="ghost" size="sm" onClick={() => setCompareId("")}>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { MOCK_EXPERIMENT_RESULT } from "../../test/fixtures";
-import { factorAxisDomain, factorChartData } from "./factorData";
+import { factorAxisDomain, factorChartData, factorComparisons } from "./factorData";
 
 describe("factorChartData", () => {
   it("plots mean nDCG per chunking level at the reference depth with a 95% CI", () => {
@@ -39,6 +39,43 @@ describe("factorChartData", () => {
     expect(points[0]?.level).toBe("0");
     expect(points[0]?.ciLow).toBeCloseTo(points[0]?.value ?? 0, 6);
     expect(points[0]?.ciHigh).toBeCloseTo(points[0]?.value ?? 0, 6);
+  });
+});
+
+describe("factorComparisons", () => {
+  it("compares every chunking level with the default markdown_600 reference", () => {
+    const set = factorComparisons(MOCK_EXPERIMENT_RESULT, "chunking");
+    expect(set).not.toBeNull();
+    expect(set?.baseline.level).toBe("markdown_600");
+    const byLevel = Object.fromEntries(set?.comparisons.map((point) => [point.level, point]) ?? []);
+    expect(byLevel.markdown_600?.isBaseline).toBe(true);
+    expect(byLevel.markdown_600?.delta).toBeCloseTo(0, 6);
+    expect(byLevel.fixed_400_80?.delta).toBeCloseTo(-0.16, 6);
+    expect(byLevel.fixed_400_80?.overlapsBaseline).toBe(false);
+    // The best mean is listed first so the reader sees it without scanning.
+    expect(set?.comparisons.map((point) => point.level)).toEqual([
+      "markdown_600",
+      "fixed_400_80",
+    ]);
+  });
+
+  it("marks overlapping intervals and uses the highest mean when the default is absent", () => {
+    const withoutHybrid = {
+      ...MOCK_EXPERIMENT_RESULT,
+      runs: MOCK_EXPERIMENT_RESULT.runs.filter((run) => run.retrieval !== "hybrid"),
+    };
+    const set = factorComparisons(withoutHybrid, "retrieval");
+    expect(set?.baseline.level).toBe("bm25");
+    expect(set?.baseline.isBaseline).toBe(true);
+    expect(set?.comparisons).toHaveLength(1);
+  });
+
+  it("falls back to a zero delta for single-observation factors", () => {
+    const single = { ...MOCK_EXPERIMENT_RESULT, runs: [MOCK_EXPERIMENT_RESULT.runs[0]!] };
+    const set = factorComparisons(single, "rerank");
+    expect(set?.baseline.level).toBe("0");
+    expect(set?.comparisons[0]?.delta).toBeCloseTo(0, 6);
+    expect(set?.comparisons[0]?.overlapsBaseline).toBe(true);
   });
 });
 

@@ -10,6 +10,7 @@ interface StatCardProps {
   action?: ReactNode;
   emphasis?: "default" | "success" | "warning" | "danger";
   className?: string;
+  labelClassName?: string;
   dense?: boolean;
   volatile?: boolean;
 }
@@ -29,13 +30,21 @@ export function StatCard({
   action,
   emphasis = "default",
   className,
+  labelClassName,
   dense = false,
   volatile = false,
 }: StatCardProps) {
   return (
     <Card className={cn("min-w-0", className)} bodyClassName="p-4">
       <div className="flex items-start justify-between gap-2">
-        <p className="text-xs font-medium uppercase tracking-[0.04em] text-muted">{label}</p>
+        <p
+          className={cn(
+            "text-xs font-medium uppercase tracking-[0.04em] text-muted",
+            labelClassName,
+          )}
+        >
+          {label}
+        </p>
         {action}
       </div>
       <p

@@ -89,3 +89,71 @@ export function factorAxisDomain(points: FactorPoint[]): [number, number] {
   const bound = Math.ceil((maxAbs + 0.05) * 100) / 100;
   return [-bound, bound];
 }
+
+export interface FactorComparison extends FactorPoint {
+  /** Difference of the level mean against the reference level mean. */
+  delta: number;
+  /** True when the 95 % intervals of the level and the reference overlap. */
+  overlapsBaseline: boolean;
+  isBaseline: boolean;
+}
+
+export interface FactorComparisonSet {
+  baseline: FactorComparison;
+  comparisons: FactorComparison[];
+}
+
+const DEFAULT_LEVELS: Record<FactorName, string> = {
+  chunking: "markdown_600",
+  analyzer: "fold_stem",
+  retrieval: "hybrid",
+  rerank: "0",
+  k: "5",
+};
+
+function referenceLevel(result: ExperimentResult, factor: FactorName): string {
+  if (factor === "k") {
+    return String(result.spec.reference_k);
+  }
+  return DEFAULT_LEVELS[factor];
+}
+
+/**
+ * Compare every factor level with the reference level of the default config.
+ *
+ * The dot plot needs a delta and an overlap verdict per level so a reader can
+ * see at a glance whether a better mean is backed by non-overlapping intervals
+ * (e.g. "markdown_600 vs fixed_400, +0.16, CIs do not overlap").
+ */
+export function factorComparisons(
+  result: ExperimentResult,
+  factor: FactorName,
+): FactorComparisonSet | null {
+  const points = factorChartData(result, factor);
+  if (points.length === 0) {
+    return null;
+  }
+  const wanted = referenceLevel(result, factor);
+  const baselinePoint =
+    points.find((point) => point.level === wanted) ??
+    points.reduce((best, point) => (point.value > best.value ? point : best), points[0]!);
+  const baseline: FactorComparison = {
+    ...baselinePoint,
+    delta: 0,
+    overlapsBaseline: true,
+    isBaseline: true,
+  };
+  const comparisons = points
+    .map((point): FactorComparison => {
+      const overlaps =
+        point.ciHigh >= baseline.ciLow && point.ciLow <= baseline.ciHigh;
+      return {
+        ...point,
+        delta: point.value - baseline.value,
+        overlapsBaseline: overlaps,
+        isBaseline: point.level === baseline.level,
+      };
+    })
+    .sort((left, right) => right.value - left.value || left.level.localeCompare(right.level));
+  return { baseline, comparisons };
+}

@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
 
-import { API_BASE } from "../../api/types";
+import { API_BASE, type ExperimentRunCell } from "../../api/types";
 import { t } from "../../i18n/es-EC";
 import { MOCK_EXPERIMENT_ITEM, MOCK_EXPERIMENT_RESULT } from "../../test/fixtures";
 import { renderScreen } from "../../test/render";
@@ -12,6 +12,21 @@ import { ExperimentosPage } from "./ExperimentosPage";
 
 function renderPage() {
   return renderScreen(<ExperimentosPage />, "/experimentos");
+}
+
+function optionLabel(run: ExperimentRunCell): string {
+  const retrievalKey =
+    run.retrieval === "hybrid"
+      ? "playground.options.mode.hybrid"
+      : run.retrieval === "vector"
+        ? "playground.options.mode.vector"
+        : "playground.options.mode.bm25";
+  return t("experimentos.comparison.runOption", {
+    chunking: run.chunking,
+    retrieval: t(retrievalKey),
+    rerank: run.rerank ? t("common.yes") : t("common.no"),
+    k: run.k,
+  });
 }
 
 describe("ExperimentosPage", () => {
@@ -42,7 +57,7 @@ describe("ExperimentosPage", () => {
     await userEvent.click(within(comparison).getByRole("button", { name: /nDCG@5/ }));
     const reordered = within(comparison).getAllByRole("row").slice(1);
     expect(reordered[0]).toHaveTextContent("fixed_400_80");
-    expect(reordered[0]).toHaveTextContent("hybrid");
+    expect(reordered[0]).toHaveTextContent(t("playground.options.mode.hybrid"));
   });
 
   it("shows A | B | delta when comparing with another run", async () => {
@@ -50,7 +65,7 @@ describe("ExperimentosPage", () => {
     await screen.findByTestId("experiment-detail");
     await userEvent.click(screen.getByRole("combobox", { name: t("experimentos.comparison.compareWith") }));
     const answer = MOCK_EXPERIMENT_RESULT.runs[1];
-    await userEvent.click(await screen.findByRole("option", { name: answer?.id ?? "" }));
+    await userEvent.click(await screen.findByRole("option", { name: optionLabel(answer!) }));
     const compare = await screen.findByTestId("experiment-compare-view");
     expect(within(compare).getByText(t("experimentos.compare.delta"))).toBeInTheDocument();
     expect(within(compare).getAllByText(/^[+-]/).length).toBeGreaterThan(0);
@@ -62,6 +77,19 @@ describe("ExperimentosPage", () => {
     expect(screen.getByTestId("factor-chart-chunking")).toBeInTheDocument();
     expect(screen.getByTestId("factor-chart-retrieval")).toBeInTheDocument();
     expect(screen.getByTestId("factor-chart-k")).toBeInTheDocument();
+  });
+
+  it("renders factor dot plots with CI overlap verdicts and a non-wrapping delta label", async () => {
+    renderPage();
+    await screen.findByTestId("experiment-detail");
+    const chunking = screen.getByTestId("factor-plot-chunking");
+    expect(chunking).toHaveTextContent("markdown_600");
+    expect(chunking).toHaveTextContent("fixed_400_80");
+    expect(chunking).toHaveTextContent(t("experimentos.charts.noOverlap"));
+    expect(
+      screen.getByText(t("experimentos.charts.reference", { level: "markdown_600" })),
+    ).toBeInTheDocument();
+    expect(screen.getByText(t("experimentos.stat.delta"))).toHaveClass("whitespace-nowrap");
   });
 
   it("renders the best configuration as short chips instead of an overflowing id", async () => {
@@ -83,7 +111,7 @@ describe("ExperimentosPage", () => {
     expect(select).toHaveTextContent(t("experimentos.comparison.placeholder"));
     await userEvent.click(select);
     const answer = MOCK_EXPERIMENT_RESULT.runs[1];
-    await userEvent.click(await screen.findByRole("option", { name: answer?.id ?? "" }));
+    await userEvent.click(await screen.findByRole("option", { name: optionLabel(answer!) }));
     expect(await screen.findByTestId("experiment-compare-view")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: t("experimentos.comparison.clear") }));
     expect(screen.queryByTestId("experiment-compare-view")).not.toBeInTheDocument();
