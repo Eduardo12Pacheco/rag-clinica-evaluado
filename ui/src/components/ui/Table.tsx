@@ -25,6 +25,7 @@ interface TableProps<T> {
   onRowClick?: (row: T) => void;
   rowClassName?: (row: T) => string | undefined;
   pageSize?: number;
+  dense?: boolean;
 }
 
 /** Data table with sticky caption header, 44 px rows and in-frame states. */
@@ -40,6 +41,7 @@ export function Table<T>({
   onRowClick,
   rowClassName,
   pageSize = 50,
+  dense = false,
 }: TableProps<T>) {
   const [page, setPage] = useState(0);
   const pages = Math.max(1, Math.ceil(rows.length / pageSize));
@@ -67,7 +69,8 @@ export function Table<T>({
                   key={column.key}
                   scope="col"
                   className={cn(
-                    "bg-surface px-4 py-2 text-xs font-medium uppercase tracking-[0.04em] text-muted",
+                    "bg-surface py-2 text-xs font-medium uppercase tracking-[0.04em] text-muted",
+                    dense ? "px-2" : "px-4",
                     column.align === "right" ? "text-right" : "text-left",
                     column.className,
                   )}
@@ -122,7 +125,8 @@ export function Table<T>({
                       <td
                         key={column.key}
                         className={cn(
-                          "px-4 py-2 text-fg",
+                          "py-2 text-fg",
+                          dense ? "px-2" : "px-4",
                           column.align === "right" && "text-right tabular-nums",
                           column.className,
                         )}

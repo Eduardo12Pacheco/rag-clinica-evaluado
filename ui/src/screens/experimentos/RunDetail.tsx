@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { ExperimentResult, ExperimentRunCell } from "../../api/types";
 import { StatCard } from "../../components/domain/StatCard";
 import { Badge } from "../../components/ui/Badge";
+import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
 import { ErrorBanner } from "../../components/ui/ErrorBanner";
 import { Select } from "../../components/ui/Select";
@@ -89,12 +90,42 @@ export function RunDetail({ result, isLoading, error, running, onRetry }: RunDet
   return (
     <div className="space-y-4 overflow-y-auto p-6" data-testid="experiment-detail">
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
-        <StatCard
-          label={t("experimentos.stat.best")}
-          value={best.id}
-          hint={result.spec.name}
-          className="col-span-2 xl:col-span-1"
-        />
+        <Card className="col-span-2 min-w-0 xl:col-span-1" bodyClassName="p-4">
+          <p className="text-xs font-medium uppercase tracking-[0.04em] text-muted">
+            {t("experimentos.stat.best")}
+          </p>
+          <div
+            data-testid="best-config-chips"
+            className="mt-2 flex min-w-0 flex-wrap gap-1.5"
+          >
+            <Badge tone="accent" className="min-w-0 max-w-full">
+              <span className="min-w-0 truncate" title={best.chunking}>
+                {best.chunking}
+              </span>
+            </Badge>
+            <Badge tone="neutral" className="min-w-0 max-w-full">
+              <span className="min-w-0 truncate" title={best.retrieval}>
+                {best.retrieval}
+              </span>
+            </Badge>
+            <Badge
+              tone="neutral"
+              title={t("experimentos.chips.rerank", {
+                value: best.rerank ? t("common.yes") : t("common.no"),
+              })}
+            >
+              {t("experimentos.chips.rerank", {
+                value: best.rerank ? t("common.yes") : t("common.no"),
+              })}
+            </Badge>
+            <Badge tone="neutral" title={t("experimentos.chips.k", { k: best.k })}>
+              {t("experimentos.chips.k", { k: best.k })}
+            </Badge>
+          </div>
+          <p className="mt-1 truncate text-xs text-subtle" title={result.spec.name}>
+            {result.spec.name}
+          </p>
+        </Card>
         <StatCard
           label={t("experimentos.stat.ndcg", { k: result.spec.reference_k })}
           value={formatMetric(bestSummary.mean)}
@@ -119,18 +150,30 @@ export function RunDetail({ result, isLoading, error, running, onRetry }: RunDet
       <Card
         title={t("experimentos.comparison.title")}
         action={
-          <Select
-            ariaLabel={t("experimentos.comparison.compareWith")}
-            value={compareId}
-            onValueChange={setCompareId}
-            className="w-56"
-            options={[
-              { value: "", label: t("experimentos.comparison.none") },
-              ...result.runs
+          <div className="flex items-center gap-2">
+            <label
+              htmlFor="experiment-compare"
+              className="whitespace-nowrap text-xs text-muted"
+            >
+              {t("experimentos.comparison.compareWith")}
+            </label>
+            <Select
+              id="experiment-compare"
+              ariaLabel={t("experimentos.comparison.compareWith")}
+              value={compareId}
+              placeholder={t("experimentos.comparison.placeholder")}
+              onValueChange={setCompareId}
+              className="w-56"
+              options={result.runs
                 .filter((run) => run.id !== best.id)
-                .map((run) => ({ value: run.id, label: run.id })),
-            ]}
-          />
+                .map((run) => ({ value: run.id, label: run.id }))}
+            />
+            {compareId !== "" ? (
+              <Button variant="ghost" size="sm" onClick={() => setCompareId("")}>
+                {t("experimentos.comparison.clear")}
+              </Button>
+            ) : null}
+          </div>
         }
         bodyClassName="p-0"
       >

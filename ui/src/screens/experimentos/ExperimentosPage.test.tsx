@@ -64,6 +64,56 @@ describe("ExperimentosPage", () => {
     expect(screen.getByTestId("factor-chart-k")).toBeInTheDocument();
   });
 
+  it("renders the best configuration as short chips instead of an overflowing id", async () => {
+    renderPage();
+    await screen.findByTestId("experiment-detail");
+    const chips = screen.getByTestId("best-config-chips");
+    expect(chips).toHaveTextContent("markdown_600");
+    expect(chips).toHaveTextContent("bm25");
+    expect(chips).toHaveTextContent(t("common.no"));
+    expect(chips).toHaveTextContent("k=5");
+    expect(chips).not.toHaveTextContent(MOCK_EXPERIMENT_RESULT.best.run_id);
+    expect(within(chips).getAllByTitle(/./).length).toBeGreaterThanOrEqual(4);
+  });
+
+  it("labels the comparison select with a visible placeholder and can clear it", async () => {
+    renderPage();
+    await screen.findByTestId("experiment-detail");
+    const select = screen.getByLabelText(t("experimentos.comparison.compareWith"));
+    expect(select).toHaveTextContent(t("experimentos.comparison.placeholder"));
+    await userEvent.click(select);
+    const answer = MOCK_EXPERIMENT_RESULT.runs[1];
+    await userEvent.click(await screen.findByRole("option", { name: answer?.id ?? "" }));
+    expect(await screen.findByTestId("experiment-compare-view")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: t("experimentos.comparison.clear") }));
+    expect(screen.queryByTestId("experiment-compare-view")).not.toBeInTheDocument();
+    expect(select).toHaveTextContent(t("experimentos.comparison.placeholder"));
+  });
+
+  it("keeps secondary metric columns behind a toggle and renders CI bars", async () => {
+    renderPage();
+    const comparison = await screen.findByTestId("experiment-comparison");
+    expect(within(comparison).queryByText(t("experimentos.comparison.recall", { k: 5 }))).toBeNull();
+    expect(within(comparison).getAllByTestId("ci-bar")).toHaveLength(4);
+    expect(within(comparison).getAllByLabelText(/IC 95%/)).toHaveLength(4);
+
+    await userEvent.click(
+      within(comparison).getByRole("button", { name: t("experimentos.comparison.showMore") }),
+    );
+    expect(
+      within(comparison).getAllByText(t("experimentos.comparison.recall", { k: 5 })),
+    ).toHaveLength(4);
+    expect(within(comparison).getAllByText(t("experimentos.comparison.mrr"))).toHaveLength(4);
+    expect(
+      within(comparison).getAllByText(t("experimentos.comparison.precision", { k: 5 })),
+    ).toHaveLength(4);
+
+    await userEvent.click(
+      within(comparison).getByRole("button", { name: t("experimentos.comparison.showLess") }),
+    );
+    expect(within(comparison).queryByText(t("experimentos.comparison.mrr"))).toBeNull();
+  });
+
   it("starts a new run from the dialog", async () => {
     let posts = 0;
     server.use(

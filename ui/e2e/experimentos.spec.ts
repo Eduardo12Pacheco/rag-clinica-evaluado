@@ -36,6 +36,18 @@ test.describe("experimentos", () => {
     await expect(compare).toBeVisible();
     await expect(compare.getByText("Δ (A − B)")).toBeVisible();
 
+    const region = comparison.getByRole("region").first();
+    const overflows = await region.evaluate(
+      (element) => element.scrollWidth > element.clientWidth + 1,
+    );
+    expect(overflows).toBe(false);
+
+    await comparison.getByRole("button", { name: "Más métricas" }).click();
+    const expandedOverflows = await region.evaluate(
+      (element) => element.scrollWidth > element.clientWidth + 1,
+    );
+    expect(expandedOverflows).toBe(false);
+
     await expectNoHorizontalScroll(page);
     expect(errors).toEqual([]);
   });
