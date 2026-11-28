@@ -35,10 +35,16 @@ test.describe("playground", () => {
     await expect(debug.getByText("Vector", { exact: true })).toBeVisible();
     await expect(debug.getByText("RRF", { exact: true })).toBeVisible();
 
+    await expect(page.getByTestId("source-panel")).toHaveCount(0);
     await page.getByRole("button", { name: "Fuente 1: Servicios y precios" }).click();
     const source = page.getByTestId("source-panel");
     await expect(source).toContainText("Servicios y precios");
     await expect(source.locator("mark")).toContainText("Limpieza dental (profilaxis)");
+    await expect(source).toContainText("Rango 1");
+    await expect(source.getByTestId("source-scores")).toContainText("RRF");
+
+    await page.getByRole("button", { name: "Cerrar panel" }).click();
+    await expect(page.getByTestId("source-panel")).toHaveCount(0);
 
     await expectNoHorizontalScroll(page);
     expect(errors).toEqual([]);

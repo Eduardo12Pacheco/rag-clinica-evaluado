@@ -5,11 +5,11 @@ import { useSearchParams } from "react-router";
 import { useModelStatus, useReady } from "../../api/hooks";
 import type { Citation, Role } from "../../api/types";
 import { Button } from "../../components/ui/Button";
+import { Drawer } from "../../components/ui/Drawer";
 import { ErrorBanner } from "../../components/ui/ErrorBanner";
 import { OfflineBanner } from "../../components/ui/OfflineBanner";
 import { PageHeader } from "../../components/ui/PageHeader";
 import { Select } from "../../components/ui/Select";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../components/ui/Tabs";
 import { t } from "../../i18n/es-EC";
 import { AnswerCard } from "./AnswerCard";
 import {
@@ -24,9 +24,7 @@ import { RetrievalTable } from "./RetrievalTable";
 import { SourcePanel } from "./SourcePanel";
 import { useQueryStream } from "./useQueryStream";
 
-type RightTab = "source" | "options";
-
-/** Playground screen: query, answer with citations, retrieval debug and source panel (S48). */
+/** Playground screen: query, answer with citations, retrieval debug and source drawer (S48). */
 export function PlaygroundPage() {
   const { state, ask } = useQueryStream();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -36,7 +34,7 @@ export function PlaygroundPage() {
   const [question, setQuestion] = useState(initialQuery);
   const [role, setRole] = useState<Role>("patient");
   const [options, setOptions] = useState<PlaygroundOptions>(() => loadOptions());
-  const [rightTab, setRightTab] = useState<RightTab>("source");
+  const [optionsOpen, setOptionsOpen] = useState(false);
   const [selectedChunkId, setSelectedChunkId] = useState<string | null>(null);
   const [selectedQuote, setSelectedQuote] = useState<string | null>(null);
 
@@ -71,13 +69,14 @@ export function PlaygroundPage() {
     }
     setSelectedChunkId(null);
     setSelectedQuote(null);
+    setOptionsOpen(false);
     void ask(trimmed, role, toRunOptions(options));
   }, [ask, isStreaming, options, question, role]);
 
   const selectCitation = useCallback((citation: Citation) => {
     setSelectedChunkId(citation.chunk_id);
     setSelectedQuote(citation.quote);
-    setRightTab("source");
+    setOptionsOpen(false);
   }, []);
 
   const selectRow = useCallback(
@@ -85,10 +84,15 @@ export function PlaygroundPage() {
       const citation = state.answer?.citations.find((item) => item.chunk_id === chunkId);
       setSelectedChunkId(chunkId);
       setSelectedQuote(citation?.quote ?? null);
-      setRightTab("source");
+      setOptionsOpen(false);
     },
     [state.answer],
   );
+
+  const clearSource = useCallback(() => {
+    setSelectedChunkId(null);
+    setSelectedQuote(null);
+  }, []);
 
   return (
     <div className="flex min-h-full flex-col" data-testid="playground-page">
@@ -112,70 +116,58 @@ export function PlaygroundPage() {
               iconOnly
               icon={<SlidersHorizontal size={16} aria-hidden="true" />}
               aria-label={t("playground.optionsButton")}
-              onClick={() => setRightTab((current) => (current === "options" ? "source" : "options"))}
+              aria-expanded={optionsOpen}
+              onClick={() => setOptionsOpen(true)}
             />
           </div>
         }
       />
 
-      <div className="grid min-h-0 flex-1 grid-cols-1 xl:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="min-w-0 overflow-y-auto p-6">
-          <div className="mx-auto w-full max-w-[880px] space-y-6">
-            {offline ? <OfflineBanner /> : null}
-            {state.status === "error" ? (
-              <ErrorBanner message={state.error ?? t("playground.error")} onRetry={submit} />
-            ) : null}
-            <QueryCard
-              question={question}
-              onQuestionChange={setQuestion}
-              onSubmit={submit}
-              isStreaming={isStreaming}
-            />
-            <AnswerCard
-              answer={state.answer}
-              isStreaming={isStreaming}
-              trace={state.trace}
-              rounds={state.rounds}
-              onSelectCitation={selectCitation}
-            />
-            <RetrievalTable
-              rows={state.rows}
-              contextRows={state.contextRows}
-              subQueries={state.answer?.sub_queries ?? []}
-              selectedChunkId={selectedChunkId}
-              onSelect={selectRow}
-              isStreaming={isStreaming}
-            />
-          </div>
+      <div className="min-h-0 flex-1 overflow-y-auto p-6">
+        <div className="mx-auto w-full max-w-[1000px] space-y-6">
+          {offline ? <OfflineBanner /> : null}
+          {state.status === "error" ? (
+            <ErrorBanner message={state.error ?? t("playground.error")} onRetry={submit} />
+          ) : null}
+          <QueryCard
+            question={question}
+            onQuestionChange={setQuestion}
+            onSubmit={submit}
+            isStreaming={isStreaming}
+          />
+          <AnswerCard
+            answer={state.answer}
+            isStreaming={isStreaming}
+            trace={state.trace}
+            rounds={state.rounds}
+            onSelectCitation={selectCitation}
+          />
+          <RetrievalTable
+            rows={state.rows}
+            contextRows={state.contextRows}
+            subQueries={state.answer?.sub_queries ?? []}
+            selectedChunkId={selectedChunkId}
+            onSelect={selectRow}
+            isStreaming={isStreaming}
+          />
         </div>
-
-        <aside className="hidden min-h-0 border-l border-border bg-surface xl:flex xl:flex-col">
-          <Tabs
-            value={rightTab}
-            onValueChange={(value) => setRightTab(value as RightTab)}
-            className="flex min-h-0 flex-1 flex-col"
-          >
-            <div className="flex h-14 shrink-0 items-center border-b border-border px-4">
-              <TabsList ariaLabel={t("playground.title")}>
-                <TabsTrigger value="source">{t("playground.source.title")}</TabsTrigger>
-                <TabsTrigger value="options">{t("playground.options.title")}</TabsTrigger>
-              </TabsList>
-            </div>
-            <div className="min-h-0 flex-1 overflow-y-auto p-4">
-              <TabsContent value="source">
-                <SourcePanel chunk={selectedChunk} quote={selectedQuote} />
-              </TabsContent>
-              <TabsContent value="options">
-                <OptionsPanel
-                  options={options}
-                  onChange={setOptions}
-                  rerankerReady={rerankerReady}
-                />
-              </TabsContent>
-            </div>
-          </Tabs>
-        </aside>
       </div>
+
+      <Drawer
+        open={selectedChunk != null}
+        onOpenChange={(open) => {
+          if (!open) {
+            clearSource();
+          }
+        }}
+        title={t("playground.source.title")}
+      >
+        <SourcePanel chunk={selectedChunk} quote={selectedQuote} />
+      </Drawer>
+
+      <Drawer open={optionsOpen} onOpenChange={setOptionsOpen} title={t("playground.options.title")}>
+        <OptionsPanel options={options} onChange={setOptions} rerankerReady={rerankerReady} />
+      </Drawer>
     </div>
   );
 }

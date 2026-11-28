@@ -99,6 +99,7 @@ describe("PlaygroundPage", () => {
     renderPage();
     expect(await screen.findByText(t("playground.answer.empty"))).toBeInTheDocument();
     expect(screen.getByTestId("retrieval-debug")).toHaveTextContent(t("playground.retrieval.empty"));
+    expect(screen.queryByTestId("source-panel")).not.toBeInTheDocument();
   });
 
   it("shows the offline model banner when chat is unavailable", async () => {
@@ -161,6 +162,49 @@ describe("PlaygroundPage", () => {
     const panel = screen.getByTestId("source-panel");
     expect(panel).toHaveTextContent("Servicios y precios");
     expect(panel.querySelector("mark")).toHaveTextContent("Limpieza dental (profilaxis)");
+    expect(panel).toHaveTextContent(t("playground.source.rank", { rank: "1" }));
+    expect(panel).toHaveTextContent(t("playground.retrieval.bm25"));
+    expect(panel).toHaveTextContent("-1.250");
+    expect(panel).toHaveTextContent("0.0312");
+
+    await userEvent.click(screen.getByRole("button", { name: t("drawer.close") }));
+    await waitFor(() => expect(screen.queryByTestId("source-panel")).not.toBeInTheDocument());
+  });
+
+  it("highlights only the quoted span inside a longer source", async () => {
+    const chunk = retrievedChunk({
+      text: "Antes de la cita. Limpieza dental (profilaxis): 45 minutos, $40.00. Después de la cita.",
+    });
+    const answer = answeredAnswer({
+      citations: [
+        {
+          n: 1,
+          chunk_id: chunk.chunk_id,
+          doc_id: chunk.doc_id,
+          doc_title: chunk.doc_title,
+          heading_path: chunk.heading_path,
+          quote: "Limpieza dental (profilaxis): 45 minutos, $40.00.",
+        },
+      ],
+      context: [chunk],
+      retrieved: [chunk],
+    });
+    server.use(
+      http.post(`${API_BASE}/query/stream`, () =>
+        HttpResponse.text(streamEvents(answer), { headers: { "Content-Type": "text/event-stream" } }),
+      ),
+    );
+    renderPage();
+    await ask();
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Fuente 1: Servicios y precios" }),
+    );
+    const sourceText = screen.getByTestId("source-text");
+    expect(sourceText).toHaveTextContent("Antes de la cita.");
+    expect(sourceText.querySelector("mark")).toHaveTextContent(
+      "Limpieza dental (profilaxis): 45 minutos, $40.00.",
+    );
+    expect(sourceText).toHaveTextContent("Después de la cita.");
   });
 
   it("renders script payloads as text nodes, never as HTML", async () => {
