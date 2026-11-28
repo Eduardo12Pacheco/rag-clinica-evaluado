@@ -29,6 +29,11 @@ def _vector(*values: float) -> tuple[float, ...]:
     return tuple(float(value) for value in array)
 
 
+def _require_vec(engine: Engine) -> None:
+    if not engine.info["vec_available"]:
+        pytest.skip("interpreter cannot load SQLite extensions; SqliteVecIndex needs vec0")
+
+
 def _seed_chunks(engine: Engine, count: int, *, internal: set[int] | None = None) -> list[int]:
     internal = internal or set()
     rowids: list[int] = []
@@ -75,6 +80,7 @@ def _seed_chunks(engine: Engine, count: int, *, internal: set[int] | None = None
 
 
 def test_ensure_registers_profile_and_creates_vec_table(storage_engine: Engine) -> None:
+    _require_vec(storage_engine)
     index = SqliteVecIndex(storage_engine)
     index.ensure(PROFILE)
 
@@ -88,6 +94,7 @@ def test_ensure_registers_profile_and_creates_vec_table(storage_engine: Engine) 
 
 
 def test_upsert_and_search_nearest_neighbour(storage_engine: Engine) -> None:
+    _require_vec(storage_engine)
     rowids = _seed_chunks(storage_engine, 3)
     index = SqliteVecIndex(storage_engine)
     vectors = [_vector(1, 0), _vector(0, 1), _vector(1, 1)]
@@ -106,6 +113,7 @@ def test_upsert_and_search_nearest_neighbour(storage_engine: Engine) -> None:
 
 
 def test_clearance_filter_applies_in_vec_sql(storage_engine: Engine) -> None:
+    _require_vec(storage_engine)
     rowids = _seed_chunks(storage_engine, 2, internal={1})
     index = SqliteVecIndex(storage_engine)
     index.upsert(
@@ -124,6 +132,7 @@ def test_clearance_filter_applies_in_vec_sql(storage_engine: Engine) -> None:
 
 
 def test_delete_and_rebuild(storage_engine: Engine) -> None:
+    _require_vec(storage_engine)
     rowids = _seed_chunks(storage_engine, 2)
     index = SqliteVecIndex(storage_engine)
     index.upsert(

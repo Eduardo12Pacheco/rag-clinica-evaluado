@@ -22,6 +22,20 @@ def _ingest_all(harness) -> tuple[int, int]:
     return public.added + internal.added, public.quarantined + internal.quarantined
 
 
+def _indexed_vectors(harness) -> int:
+    """Count vectors in the active derived index: vec0 when loadable, else brute-force rows."""
+    profile = harness.embeddings.profile
+    with harness.engine.connect() as conn:
+        if harness.engine.info["vec_available"]:
+            table = vec_table_name(profile)
+            return int(conn.exec_driver_sql(f"SELECT count(*) FROM {table}").scalar_one())  # noqa: S608
+        return int(
+            conn.exec_driver_sql(
+                "SELECT count(*) FROM chunk_embeddings WHERE profile_id = ?", (profile.id,)
+            ).scalar_one()
+        )
+
+
 def test_bundled_kb_ingests_sixteen_documents(ingest_harness) -> None:
     harness = ingest_harness
     added, quarantined = _ingest_all(harness)
@@ -82,10 +96,7 @@ def test_edit_creates_a_new_version_and_replaces_indexes(ingest_harness, tmp_pat
     for old_id in original_ids:
         assert harness.store.get_chunk(old_id) is None
     assert harness.lexical.count() == len(new_chunks)
-    with harness.engine.connect() as conn:
-        table = vec_table_name(harness.embeddings.profile)
-        count = conn.exec_driver_sql(f"SELECT count(*) FROM {table}").scalar_one()  # noqa: S608
-        assert count == len(new_chunks)
+    assert _indexed_vectors(harness) == len(new_chunks)
 
 
 def test_delete_keeps_versions_and_reingest_reactivates(ingest_harness, tmp_path: Path) -> None:
@@ -108,10 +119,7 @@ def test_delete_keeps_versions_and_reingest_reactivates(ingest_harness, tmp_path
     assert document.status == "deleted"
     assert harness.store.list_chunks("demo-doc") == []
     assert harness.lexical.count() == 0
-    with harness.engine.connect() as conn:
-        table = vec_table_name(harness.embeddings.profile)
-        count = conn.exec_driver_sql(f"SELECT count(*) FROM {table}").scalar_one()  # noqa: S608
-        assert count == 0
+    assert _indexed_vectors(harness) == 0
     assert len(harness.store.list_versions("demo-doc")) == 2
     assert {event.event for event in harness.audit.list()} >= {"doc.delete", "ingest.document"}
 
