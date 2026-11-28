@@ -90,20 +90,6 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Install dependencies
         run: uv sync --frozen --all-extras --group dev
-      - name: Diagnose sqlite-vec loading (temporary)
-        if: matrix.os == 'macos-15'
-        run: |
-          uv run python -c "
-          import os, sqlite3, sys, tempfile
-          from pathlib import Path
-          import sqlite_vec
-          from clinic_rag.adapters.storage.engine import make_engine
-          print('python', sys.version)
-          print('sqlite', sqlite3.sqlite_version, 'enable_load_extension', hasattr(sqlite3.Connection, 'enable_load_extension'))
-          print('sqlite_vec files', sorted(os.listdir(os.path.dirname(sqlite_vec.__file__))))
-          engine = make_engine(Path(tempfile.mkdtemp()) / 'probe.db')
-          print('engine.info', engine.info)
-          "
       - name: Run tests with coverage
         if: matrix.os == 'ubuntu-24.04' && matrix.python == '3.12'
         run: uv run pytest -m "not e2e and not docker and not model" -q --cov --cov-report=term --cov-fail-under=85
