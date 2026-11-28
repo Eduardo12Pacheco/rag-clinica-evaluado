@@ -163,6 +163,28 @@ def test_sentences_keeps_spanish_abbreviations_inside_sentences(
     assert sentences(text) == expected
 
 
+def test_sentences_treats_no_and_etc_as_final_when_context_says_so() -> None:
+    # "No." as a one-word answer closes the sentence; it stays an abbreviation
+    # only when a number follows ("No. 12").
+    assert sentences("¿Abren el domingo? No. Solo de lunes a viernes.") == [
+        "¿Abren el domingo?",
+        "No.",
+        "Solo de lunes a viernes.",
+    ]
+    assert sentences("El expediente No. 12 está listo.") == [
+        "El expediente No. 12 está listo.",
+    ]
+    # "etc." closes the sentence before an uppercase word, but stays inside the
+    # sentence when the list continues in lowercase.
+    assert sentences("Traiga cédula, historial, etc. Gracias.") == [
+        "Traiga cédula, historial, etc.",
+        "Gracias.",
+    ]
+    assert sentences("Traiga cédula, historial, etc. y sus medicamentos.") == [
+        "Traiga cédula, historial, etc. y sus medicamentos.",
+    ]
+
+
 def test_sentences_keeps_single_capital_initials_inside_sentences() -> None:
     text = "La cita es con V. Mendoza y A. Salazar. Llegue temprano."
 

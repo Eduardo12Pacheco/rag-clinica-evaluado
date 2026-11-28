@@ -123,17 +123,27 @@ def _keeps_sentence_together(line: str, boundary: int) -> bool:
     """
     if line[boundary - 1] != ".":
         return False
-    if boundary >= _DECIMAL_LOOKBACK and line[boundary - 2].isdigit():
-        remainder = line[boundary:].lstrip()
-        if remainder[:1].isdigit() or remainder[:1] in _ORDINAL_MARKS:
-            return True
+    remainder = line[boundary:].lstrip()
+    if (
+        boundary >= _DECIMAL_LOOKBACK
+        and line[boundary - 2].isdigit()
+        and (remainder[:1].isdigit() or remainder[:1] in _ORDINAL_MARKS)
+    ):
+        return True
     match = _WORD_BEFORE_DOT.search(line[:boundary])
-    if match is None:
-        return False
-    token = match.group(1)
+    token = match.group(1) if match is not None else ""
     if len(token) == 1 and token.isupper():
         return True
-    return token.lower() in ABBREVIATIONS
+    lower = token.lower()
+    if lower == "no":
+        # "No." is an abbreviation only before a number ("No. 12"); as a
+        # one-word answer it closes the sentence ("No. Solo de lunes…").
+        return remainder[:1].isdigit()
+    if lower == "etc":
+        # "etc." stays inside a list that continues in lowercase but is
+        # sentence-final before a capitalised word ("etc. Gracias.").
+        return not remainder[:1].isupper()
+    return lower in ABBREVIATIONS
 
 
 def _split_line(line: str) -> list[str]:
