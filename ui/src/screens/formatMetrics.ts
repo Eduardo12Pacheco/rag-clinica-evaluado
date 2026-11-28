@@ -32,11 +32,11 @@ export function formatCi(low: number, high: number, digits = 4): string {
   return `${low.toFixed(digits)} – ${high.toFixed(digits)}`;
 }
 
-export function formatMilliseconds(value: number | undefined): string {
+export function formatMilliseconds(value: number | undefined, digits = 1): string {
   if (value == null || Number.isNaN(value)) {
     return "—";
   }
-  return `${value.toFixed(1)} ms`;
+  return `${value.toFixed(digits)} ms`;
 }
 
 export function formatRunDate(value: string): string {

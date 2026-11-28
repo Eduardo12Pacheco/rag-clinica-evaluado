@@ -31,6 +31,15 @@ describe("EvaluacionPage", () => {
     expect(within(cards).getByText(t("evaluacion.stat.p95"))).toBeInTheDocument();
   });
 
+  it("renders the p95 latency with its unit", async () => {
+    renderPage();
+    const cards = await screen.findByTestId("eval-stat-cards");
+    const p95 = within(cards).getByText(t("evaluacion.stat.p95")).closest("section");
+    expect(p95).toHaveTextContent("55 ms");
+    expect(p95).not.toHaveTextContent("55.3");
+    expect(p95).toHaveTextContent("p50 26 ms");
+  });
+
   it("shows zero leaks and the metrics grid", async () => {
     renderPage();
     const cards = await screen.findByTestId("eval-stat-cards");

@@ -1,7 +1,7 @@
 import type { EvalReport } from "../../api/types";
 import { StatCard } from "../../components/domain/StatCard";
 import { t } from "../../i18n/es-EC";
-import { formatMetric, formatPercent } from "../formatMetrics";
+import { formatMetric, formatMilliseconds, formatPercent } from "../formatMetrics";
 
 interface StatCardsProps {
   report: EvalReport;
@@ -32,8 +32,8 @@ export function StatCards({ report }: StatCardsProps) {
       />
       <StatCard
         label={t("evaluacion.stat.p95")}
-        value={formatMetric(report.latency_ms.p95, 1)}
-        hint={t("evaluacion.stat.p95Hint", { value: formatMetric(report.latency_ms.p50, 1) })}
+        value={formatMilliseconds(report.latency_ms.p95, 0)}
+        hint={t("evaluacion.stat.p95Hint", { value: formatMilliseconds(report.latency_ms.p50, 0) })}
       />
     </div>
   );
