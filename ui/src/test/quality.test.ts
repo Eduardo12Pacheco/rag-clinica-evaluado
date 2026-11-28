@@ -42,6 +42,13 @@ describe("UI source rules", () => {
     expect(offenders).toEqual([]);
   });
 
+  it("routes numeric formatting through the shared format module", () => {
+    const offenders = sourceFiles.filter(
+      (file) => !file.endsWith("/lib/format.ts") && readFileSync(file, "utf8").includes("toFixed("),
+    );
+    expect(offenders).toEqual([]);
+  });
+
   it("has no raw hex colours outside tokens.css", () => {
     const offenders: string[] = [];
     for (const file of sourceFiles) {
