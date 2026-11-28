@@ -32,9 +32,12 @@ describe("AjustesPage", () => {
     expect(screen.getByText(t("ajustes.policies.title"))).toBeInTheDocument();
     expect(screen.getByText(t("ajustes.data.title"))).toBeInTheDocument();
     expect(screen.getByText(t("ajustes.about.title"))).toBeInTheDocument();
-    expect(screen.getByLabelText(t("ajustes.retrieval.chunker"))).toHaveValue(
-      MOCK_SETTINGS.values.chunker,
+    expect(screen.getByLabelText(t("ajustes.retrieval.chunker"))).toHaveTextContent(
+      "Markdown · 600",
     );
+    expect(screen.queryByText(MOCK_SETTINGS.values.chunker)).not.toBeInTheDocument();
+    expect(screen.getByText("Modelo demo · determinista")).toBeInTheDocument();
+    expect(screen.queryByText(/heuristic/)).not.toBeInTheDocument();
     expect(screen.getByLabelText(t("ajustes.retrieval.analyzer"))).toHaveTextContent(
       t("ajustes.retrieval.analyzer.fold_stem"),
     );

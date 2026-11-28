@@ -14,6 +14,7 @@ import { Switch } from "../../components/ui/Switch";
 import { useToast } from "../../components/ui/Toast";
 import { t } from "../../i18n/es-EC";
 import { formatPercent } from "../../lib/format";
+import { chunkingLabel } from "../../lib/labels";
 
 interface RetrievalCardProps {
   settings: SettingsPayload;
@@ -30,6 +31,10 @@ const ANALYZERS = [
   { value: "fold_stem", label: t("ajustes.retrieval.analyzer.fold_stem") },
   { value: "fold", label: t("ajustes.retrieval.analyzer.fold") },
 ];
+
+const CHUNKERS = ["markdown_600", "fixed_400_80", "recursive_400_80", "markdown_300"].map(
+  (value) => ({ value, label: chunkingLabel(value) }),
+);
 
 const JUDGES = [
   { value: "off", label: t("playground.options.judge.off") },
@@ -136,11 +141,13 @@ export function RetrievalCard({ settings, isAdmin }: RetrievalCardProps) {
           />
         </Field>
         <Field label={t("ajustes.retrieval.chunker")} htmlFor="retrieval-chunker">
-          <Input
+          <Select
             id="retrieval-chunker"
+            ariaLabel={t("ajustes.retrieval.chunker")}
             value={chunker}
+            onValueChange={setChunker}
+            options={CHUNKERS}
             disabled={!isAdmin}
-            onChange={(event) => setChunker(event.target.value)}
           />
         </Field>
         <Field label={t("ajustes.retrieval.analyzer")} htmlFor="retrieval-analyzer">

@@ -7,7 +7,7 @@ import { Skeleton } from "../../components/ui/Skeleton";
 import { t } from "../../i18n/es-EC";
 import { cn } from "../../components/ui/utils";
 import { formatMetric, formatDate } from "../../lib/format";
-import { metricLabel } from "../../lib/labels";
+import { experimentNameLabel, metricLabel } from "../../lib/labels";
 
 interface RunListProps {
   runs: ExperimentListItem[];
@@ -61,7 +61,7 @@ export function RunList({
                 )}
               >
                 <span className="flex items-center justify-between gap-2">
-                  <span className="min-w-0 truncate text-sm font-medium text-fg">{run.name}</span>
+                  <span className="min-w-0 truncate text-sm font-medium text-fg">{experimentNameLabel(run.name)}</span>
                   <StatusBadge status={run.status} />
                 </span>
                 <span

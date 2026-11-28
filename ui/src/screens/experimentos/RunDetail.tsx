@@ -9,6 +9,7 @@ import { ErrorBanner } from "../../components/ui/ErrorBanner";
 import { Select } from "../../components/ui/Select";
 import { Skeleton } from "../../components/ui/Skeleton";
 import { t } from "../../i18n/es-EC";
+import { experimentNameLabel } from "../../lib/labels";
 import { cn } from "../../components/ui/utils";
 import { deltaTone, formatCi, formatMetric, formatSignedDelta } from "../../lib/format";
 import { CompareView } from "./CompareView";
@@ -124,7 +125,7 @@ export function RunDetail({ result, isLoading, error, running, onRetry }: RunDet
             </Badge>
           </div>
           <p className="mt-1 truncate text-xs text-subtle" title={result.spec.name}>
-            {result.spec.name}
+            {experimentNameLabel(result.spec.name)}
           </p>
         </Card>
         <StatCard

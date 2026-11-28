@@ -6,6 +6,7 @@ import { ClassificationBadge } from "../../components/domain/ClassificationBadge
 import { Badge } from "../../components/ui/Badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../components/ui/Tabs";
 import { t } from "../../i18n/es-EC";
+import { ShortId } from "../../components/ui/ShortId";
 import { formatMetric } from "../../lib/format";
 import type { ContextRow, RetrievalRow } from "./useQueryStream";
 import { cn } from "../../components/ui/utils";
@@ -149,7 +150,7 @@ export function RetrievalTable({
                         <td className="px-2 py-2 tabular-nums text-fg">{row.rank}</td>
                         <td className="max-w-[260px] px-2 py-2">
                           <span className="block truncate text-fg">{row.doc_title}</span>
-                          <span className="block truncate font-mono text-xs text-muted">{row.doc_id}</span>
+                          <ShortId value={row.doc_id} label={t("common.copy")} className="max-w-full" />
                         </td>
                         <td className="px-2 py-2">
                           <ClassificationBadge classification={row.classification} compact />

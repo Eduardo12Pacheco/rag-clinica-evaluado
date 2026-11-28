@@ -187,6 +187,8 @@ describe("PlaygroundPage", () => {
     expect(table.getByText("BM25")).toBeInTheDocument();
     expect(table.getByText("RRF")).toBeInTheDocument();
     expect(table.getByText("Servicios y precios")).toBeInTheDocument();
+    expect(table.getAllByTestId("short-id").length).toBeGreaterThan(0);
+    expect(table.queryByText("servicios-y-precios")).not.toBeInTheDocument();
 
     await userEvent.click(screen.getByRole("button", { name: "Fuente 1: Servicios y precios" }));
     const panel = screen.getByTestId("source-panel");

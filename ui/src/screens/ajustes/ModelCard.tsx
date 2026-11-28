@@ -10,7 +10,7 @@ import { Input } from "../../components/ui/Input";
 import { Select } from "../../components/ui/Select";
 import { useToast } from "../../components/ui/Toast";
 import { t } from "../../i18n/es-EC";
-import { providerLabel } from "../../lib/labels";
+import { modelStatusLabel, providerLabel } from "../../lib/labels";
 
 interface ModelCardProps {
   settings: SettingsPayload;
@@ -134,7 +134,7 @@ export function ModelCard({ settings, models, isAdmin }: ModelCardProps) {
         </Button>
         {models ? (
           <span className="text-xs text-muted" data-volatile>
-            {providerLabel(models.chat.provider)} · {models.chat.model}
+            {modelStatusLabel(models.chat.provider, models.chat.model)}
           </span>
         ) : null}
       </div>
