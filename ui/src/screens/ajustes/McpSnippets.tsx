@@ -8,7 +8,7 @@ import { Select } from "../../components/ui/Select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../components/ui/Tabs";
 import { useToast } from "../../components/ui/Toast";
 import { t } from "../../i18n/es-EC";
-import { copyText } from "./copy";
+import { copyText } from "../../lib/clipboard";
 
 const CLIENTS = [
   { value: "claude-desktop", label: "Claude Desktop" },

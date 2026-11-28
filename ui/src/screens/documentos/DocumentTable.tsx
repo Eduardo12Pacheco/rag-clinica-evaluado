@@ -1,6 +1,7 @@
 import type { DocumentSummary } from "../../api/types";
 import { ClassificationBadge } from "../../components/domain/ClassificationBadge";
 import { StatusBadge } from "../../components/domain/StatusBadge";
+import { ShortId } from "../../components/ui/ShortId";
 import { Table, type Column } from "../../components/ui/Table";
 import { t } from "../../i18n/es-EC";
 import { formatDateTime } from "./format";
@@ -13,7 +14,7 @@ interface DocumentTableProps {
   onRowClick: (document: DocumentSummary) => void;
 }
 
-/** Documents table: title + id, type, classification, version, chunks, status (S49). */
+/** Documents table: title + one meta line (id, class, type, version, status) and activity (S49). */
 export function DocumentTable({
   documents,
   isLoading,
@@ -27,26 +28,27 @@ export function DocumentTable({
       header: t("documentos.table.title"),
       render: (row) => (
         <div className="min-w-0">
-          <span className="block truncate text-fg">{row.title}</span>
-          <span className="block truncate font-mono text-xs text-muted">{row.id}</span>
+          <span className="block truncate text-fg" title={row.title}>
+            {row.title}
+          </span>
+          <span
+            data-testid="document-meta"
+            className="mt-0.5 flex min-w-0 items-center gap-2 overflow-hidden whitespace-nowrap text-xs text-muted"
+          >
+            <ShortId value={row.id} label={t("documentos.table.copyId", { id: row.id })} />
+            <span aria-hidden="true">·</span>
+            <ClassificationBadge classification={row.classification} compact />
+            <span aria-hidden="true">·</span>
+            <span>{row.source_type}</span>
+            <span aria-hidden="true">·</span>
+            <span className="tabular-nums">
+              {t("documentos.table.versionShort", { version: row.version })}
+            </span>
+            <span aria-hidden="true">·</span>
+            <StatusBadge status={row.status} />
+          </span>
         </div>
       ),
-    },
-    {
-      key: "type",
-      header: t("documentos.table.type"),
-      render: (row) => <span className="text-muted">{row.source_type}</span>,
-    },
-    {
-      key: "classification",
-      header: t("documentos.table.classification"),
-      render: (row) => <ClassificationBadge classification={row.classification} compact />,
-    },
-    {
-      key: "version",
-      header: t("documentos.table.version"),
-      align: "right",
-      render: (row) => row.version,
     },
     {
       key: "chunks",
@@ -62,11 +64,6 @@ export function DocumentTable({
           {formatDateTime(row.updated_at)}
         </span>
       ),
-    },
-    {
-      key: "status",
-      header: t("documentos.table.status"),
-      render: (row) => <StatusBadge status={row.status} />,
     },
   ];
 

@@ -10,6 +10,7 @@ import { ErrorBanner } from "../../components/ui/ErrorBanner";
 import { OfflineBanner } from "../../components/ui/OfflineBanner";
 import { PageHeader } from "../../components/ui/PageHeader";
 import { Select } from "../../components/ui/Select";
+import { Tooltip } from "../../components/ui/Tooltip";
 import { t } from "../../i18n/es-EC";
 import { AnswerCard } from "./AnswerCard";
 import {
@@ -111,14 +112,16 @@ export function PlaygroundPage() {
                 ]}
               />
             </div>
-            <Button
-              variant="ghost"
-              iconOnly
-              icon={<SlidersHorizontal size={16} aria-hidden="true" />}
-              aria-label={t("playground.optionsButton")}
-              aria-expanded={optionsOpen}
-              onClick={() => setOptionsOpen(true)}
-            />
+            <Tooltip label={t("playground.optionsButton")}>
+              <Button
+                variant="ghost"
+                iconOnly
+                icon={<SlidersHorizontal size={16} aria-hidden="true" />}
+                aria-label={t("playground.optionsButton")}
+                aria-expanded={optionsOpen}
+                onClick={() => setOptionsOpen(true)}
+              />
+            </Tooltip>
           </div>
         }
       />

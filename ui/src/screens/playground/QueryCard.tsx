@@ -1,4 +1,5 @@
-import { Send } from "lucide-react";
+import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
+import { ChevronDown, Send } from "lucide-react";
 import { useRef, type FormEvent, type KeyboardEvent } from "react";
 
 import { Button } from "../../components/ui/Button";
@@ -15,6 +16,8 @@ const EXAMPLES: TranslationKey[] = [
   "playground.example.5",
   "playground.example.6",
 ];
+
+const VISIBLE_EXAMPLES = 3;
 
 interface QueryCardProps {
   question: string;
@@ -42,6 +45,14 @@ export function QueryCard({ question, onQuestionChange, onSubmit, isStreaming }:
     }
   }
 
+  function chooseExample(key: TranslationKey) {
+    onQuestionChange(t(key));
+    textareaRef.current?.focus();
+  }
+
+  const visible = EXAMPLES.slice(0, VISIBLE_EXAMPLES);
+  const overflow = EXAMPLES.slice(VISIBLE_EXAMPLES);
+
   return (
     <Card>
       <form className="space-y-3" onSubmit={submit} noValidate>
@@ -64,20 +75,50 @@ export function QueryCard({ question, onQuestionChange, onSubmit, isStreaming }:
             <span className="text-xs font-medium uppercase tracking-[0.04em] text-muted">
               {t("playground.examples")}
             </span>
-            {EXAMPLES.map((key) => (
+            {visible.map((key) => (
               <Button
                 key={key}
                 variant="ghost"
                 size="sm"
                 className="max-w-full justify-start truncate"
-                onClick={() => {
-                  onQuestionChange(t(key));
-                  textareaRef.current?.focus();
-                }}
+                onClick={() => chooseExample(key)}
               >
                 {t(key)}
               </Button>
             ))}
+            {overflow.length > 0 ? (
+              <DropdownMenu.Root>
+                <DropdownMenu.Trigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    aria-label={t("playground.examples.more")}
+                    icon={
+                      <ChevronDown size={14} aria-hidden="true" className="order-2 text-muted" />
+                    }
+                  >
+                    {t("playground.examples.more")}
+                  </Button>
+                </DropdownMenu.Trigger>
+                <DropdownMenu.Portal>
+                  <DropdownMenu.Content
+                    align="start"
+                    sideOffset={4}
+                    className="z-50 min-w-[260px] rounded-[var(--radius-sm)] border border-border bg-surface p-1 shadow-[var(--shadow-2)]"
+                  >
+                    {overflow.map((key) => (
+                      <DropdownMenu.Item
+                        key={key}
+                        onSelect={() => chooseExample(key)}
+                        className="cursor-pointer select-none rounded px-2 py-1.5 text-sm text-fg outline-none data-[highlighted]:bg-surface-2"
+                      >
+                        {t(key)}
+                      </DropdownMenu.Item>
+                    ))}
+                  </DropdownMenu.Content>
+                </DropdownMenu.Portal>
+              </DropdownMenu.Root>
+            ) : null}
           </div>
           <div className="flex items-center gap-2">
             <span className="hidden text-xs text-subtle sm:inline">{t("playground.submitHint")}</span>

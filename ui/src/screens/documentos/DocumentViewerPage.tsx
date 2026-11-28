@@ -12,6 +12,7 @@ import { Select } from "../../components/ui/Select";
 import { Skeleton } from "../../components/ui/Skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../components/ui/Tabs";
 import { t } from "../../i18n/es-EC";
+import { shortIdentifier } from "../../lib/labels";
 import { ChunkList } from "./ChunkList";
 import { formatDateTime, formatInteger, shortHash } from "./format";
 import { TextWithSpans } from "./TextWithSpans";
@@ -65,7 +66,7 @@ export function DocumentViewerPage() {
     <div className="flex min-h-full flex-col" data-testid="document-viewer">
       <PageHeader
         title={record.title}
-        subtitle={t("documentos.viewer.breadcrumb", { id: record.id })}
+        subtitle={t("documentos.viewer.breadcrumb", { id: shortIdentifier(record.id) })}
         actions={
           <div className="flex items-center gap-2">
             <div className="w-28">

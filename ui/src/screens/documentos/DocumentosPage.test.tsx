@@ -3,7 +3,7 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { API_BASE } from "../../api/types";
 import { ToastProvider } from "../../components/ui/Toast";
@@ -95,6 +95,31 @@ describe("DocumentosPage", () => {
     expect(within(table).getByText(INTERNAL_DOCUMENT.title)).toBeInTheDocument();
   });
 
+  it("merges low-information columns into one meta line with a short copiable id", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+    renderPage();
+    const table = await screen.findByTestId("document-table");
+    await within(table).findByText(PUBLIC_DOCUMENT.title);
+    const row = within(table).getAllByRole("row")[1] as HTMLElement;
+    const meta = within(row).getByTestId("document-meta");
+    expect(meta).toHaveTextContent(t("badge.classification.public"));
+    expect(meta).toHaveTextContent("markdown");
+    expect(meta).toHaveTextContent(t("documentos.table.versionShort", { version: PUBLIC_DOCUMENT.version }));
+    expect(meta).toHaveTextContent(t("badge.status.active"));
+    expect(meta).toHaveTextContent("servicio…");
+    expect(within(row).queryByText(t("documentos.table.type"))).not.toBeInTheDocument();
+    await userEvent.click(
+      within(row).getByRole("button", {
+        name: t("documentos.table.copyId", { id: PUBLIC_DOCUMENT.id }),
+      }),
+    );
+    expect(writeText).toHaveBeenCalledWith(PUBLIC_DOCUMENT.id);
+  });
+
   it("shows the offline model banner when chat is unavailable", async () => {
     server.use(
       http.get(`${API_BASE}/ready`, () =>
@@ -149,7 +174,14 @@ describe("DocumentosPage", () => {
     const table = await screen.findByTestId("document-table");
     await userEvent.click(await within(table).findByText(PUBLIC_DOCUMENT.title));
     const drawer = await screen.findByTestId("document-drawer");
-    expect(drawer).toHaveTextContent(PUBLIC_DOCUMENT.id);
+    const shortId = within(drawer).getByTestId("short-id");
+    expect(shortId).toHaveAttribute("title", PUBLIC_DOCUMENT.id);
+    expect(shortId).toHaveTextContent("servicio…");
+    expect(
+      within(drawer).getByRole("button", {
+        name: t("documentos.table.copyId", { id: PUBLIC_DOCUMENT.id }),
+      }),
+    ).toBeInTheDocument();
     expect(within(drawer).getByRole("button", { name: t("documentos.drawer.open") })).toBeInTheDocument();
   });
 

@@ -14,7 +14,7 @@ import { Table, type Column } from "../../components/ui/Table";
 import { useToast } from "../../components/ui/Toast";
 import { t } from "../../i18n/es-EC";
 import { formatRunDate } from "../formatMetrics";
-import { copyText } from "./copy";
+import { copyText } from "../../lib/clipboard";
 import { McpSnippets } from "./McpSnippets";
 
 const ROLES = [

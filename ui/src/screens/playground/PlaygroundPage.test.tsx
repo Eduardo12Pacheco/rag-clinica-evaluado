@@ -95,6 +95,28 @@ describe("PlaygroundPage", () => {
     expect(await screen.findByTestId("answer-loading")).toBeInTheDocument();
   });
 
+  it("shows three example chips and keeps the rest in a Más menu", async () => {
+    renderPage();
+    const user = userEvent.setup();
+    for (const key of ["playground.example.1", "playground.example.2", "playground.example.3"] as const) {
+      expect(screen.getByRole("button", { name: t(key) })).toBeInTheDocument();
+    }
+    expect(screen.queryByRole("button", { name: t("playground.example.4") })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: t("playground.examples.more") }));
+    await user.click(await screen.findByRole("menuitem", { name: t("playground.example.4") }));
+    expect(screen.getByLabelText(t("playground.question"))).toHaveValue(t("playground.example.4"));
+  });
+
+  it("gives the options icon a tooltip, an accessible name and a 36 px hit area", async () => {
+    renderPage();
+    const user = userEvent.setup();
+    const button = screen.getByRole("button", { name: t("playground.optionsButton") });
+    expect(button).toHaveClass("h-9", "w-9");
+    await user.hover(button);
+    expect(await screen.findByRole("tooltip")).toHaveTextContent(t("playground.optionsButton"));
+  });
+
   it("renders the initial empty state and the empty retrieval table", async () => {
     renderPage();
     expect(await screen.findByText(t("playground.answer.empty"))).toBeInTheDocument();
@@ -152,6 +174,13 @@ describe("PlaygroundPage", () => {
 
     const answerText = await screen.findByTestId("answer-text");
     expect(answerText).toHaveTextContent("La limpieza dental cuesta $40.00");
+    expect(
+      screen.getByText(
+        t("playground.answer.judge", {
+          judge: t("playground.options.judge.deterministic"),
+        }),
+      ),
+    ).toBeInTheDocument();
     expect(answerText).toHaveTextContent("[1]");
     const table = within(screen.getByTestId("retrieval-table"));
     expect(table.getByText("BM25")).toBeInTheDocument();

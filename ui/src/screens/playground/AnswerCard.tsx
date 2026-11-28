@@ -6,10 +6,21 @@ import { Badge } from "../../components/ui/Badge";
 import { Card } from "../../components/ui/Card";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { Skeleton } from "../../components/ui/Skeleton";
-import { t } from "../../i18n/es-EC";
+import { t, type TranslationKey } from "../../i18n/es-EC";
 import type { TraceStep } from "../../components/domain/TraceTimeline";
 import { AgentSteps } from "./AgentSteps";
 import { AnswerText } from "./CitationChip";
+
+const JUDGE_LABELS: Record<string, TranslationKey> = {
+  off: "playground.options.judge.off",
+  deterministic: "playground.options.judge.deterministic",
+  llm: "playground.options.judge.llm",
+};
+
+function judgeLabel(judge: string): string {
+  const key = JUDGE_LABELS[judge];
+  return key != null ? t(key) : judge;
+}
 
 interface AnswerCardProps {
   answer: Answer | null;
@@ -85,7 +96,7 @@ export function AnswerCard({ answer, isStreaming, trace, rounds, onSelectCitatio
               <span>{t("playground.answer.noVerification")}</span>
             )}
             {groundedness ? (
-              <span>{t("playground.answer.judge", { judge: groundedness.judge })}</span>
+              <span>{t("playground.answer.judge", { judge: judgeLabel(groundedness.judge) })}</span>
             ) : null}
           </div>
 

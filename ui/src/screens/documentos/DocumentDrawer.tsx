@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 import type { DocumentSummary } from "../../api/types";
 import {
@@ -12,6 +12,7 @@ import { Button } from "../../components/ui/Button";
 import { Dialog } from "../../components/ui/Dialog";
 import { Drawer } from "../../components/ui/Drawer";
 import { ErrorBanner } from "../../components/ui/ErrorBanner";
+import { ShortId } from "../../components/ui/ShortId";
 import { useToast } from "../../components/ui/Toast";
 import { t } from "../../i18n/es-EC";
 import { formatDateTime, formatInteger, shortHash } from "./format";
@@ -24,7 +25,7 @@ interface DocumentDrawerProps {
   onOpenViewer: () => void;
 }
 
-function MetadataRow({ label, value }: { label: string; value: string }) {
+function MetadataRow({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div className="grid grid-cols-[140px_minmax(0,1fr)] gap-2 border-b border-border py-2 text-sm last:border-b-0">
       <dt className="text-muted">{label}</dt>
@@ -100,7 +101,15 @@ export function DocumentDrawer({
           ) : null}
 
           <dl>
-            <MetadataRow label={t("documentos.drawer.id")} value={document.id} />
+            <MetadataRow
+              label={t("documentos.drawer.id")}
+              value={
+                <ShortId
+                  value={document.id}
+                  label={t("documentos.table.copyId", { id: document.id })}
+                />
+              }
+            />
             <MetadataRow label={t("documentos.table.type")} value={document.source_type} />
             <MetadataRow label={t("documentos.table.version")} value={String(document.version)} />
             <MetadataRow
