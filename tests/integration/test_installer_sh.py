@@ -23,6 +23,11 @@ pytestmark = [
 ]
 
 
+def _is_root() -> bool:
+    # os.geteuid is POSIX-only and this module is collected on every platform.
+    return hasattr(os, "geteuid") and os.geteuid() == 0
+
+
 def _make_release(tmp_path: Path) -> Path:
     release = tmp_path / "release"
     bundle = release / "clinic-rag"
@@ -113,7 +118,7 @@ def test_tampered_archive_is_rejected(tmp_path: Path) -> None:
     assert "checksum" in (result.stdout + result.stderr).lower()
 
 
-@pytest.mark.skipif(os.geteuid() == 0, reason="root can write to a read-only prefix")
+@pytest.mark.skipif(_is_root(), reason="root can write to a read-only prefix")
 def test_check_fails_when_prefix_is_unwritable(tmp_path: Path) -> None:
     release = _make_release(tmp_path)
     home = tmp_path / "home"
