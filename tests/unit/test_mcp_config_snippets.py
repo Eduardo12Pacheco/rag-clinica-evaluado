@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import tempfile
 from pathlib import Path
 
@@ -45,7 +46,8 @@ def test_claude_code_stdio_command_separates_client_and_server_flags() -> None:
 
     assert "claude mcp add --transport stdio clinica-ceibo -- " in snippet
     server_command = snippet.split(" -- ", 1)[1]
-    assert "clinic-rag mcp serve" in server_command or "clinic_rag mcp serve" in server_command
+    # shutil.which returns clinic-rag.EXE on Windows, so the launcher suffix is optional.
+    assert re.search(r"clinic[-_]rag(\.exe)? mcp serve", server_command, re.IGNORECASE)
     assert server_command.endswith("--role patient")
 
 
