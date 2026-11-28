@@ -18,8 +18,8 @@ import { Select } from "../../components/ui/Select";
 import { Skeleton } from "../../components/ui/Skeleton";
 import { useToast } from "../../components/ui/Toast";
 import { t } from "../../i18n/es-EC";
+import { formatDate, formatPercent } from "../../lib/format";
 import { pickPreviousRun } from "./evaluationData";
-import { shortIdentifier } from "../../lib/labels";
 import { ForestPlot } from "./ForestPlot";
 import { HistoryChart } from "./HistoryChart";
 import { RunControls } from "./RunControls";
@@ -85,7 +85,7 @@ export function EvaluacionPage() {
             <div className="mb-2 flex items-center justify-between text-sm text-fg">
               <span>{t("evaluacion.run.progress")}</span>
               <span className="font-mono tabular-nums text-muted">
-                {Math.round(progress * 100)}%
+                {formatPercent(progress)}
               </span>
             </div>
             <div
@@ -141,7 +141,7 @@ export function EvaluacionPage() {
                         onValueChange={setExplicitId}
                         options={(runs.data?.items ?? []).map((run) => ({
                           value: run.id,
-                          label: `${run.kind === "quick" ? t("evaluacion.run.quick") : t("evaluacion.run.full")} · ${shortIdentifier(run.id)}`,
+                          label: `${run.kind === "quick" ? t("evaluacion.run.quick") : t("evaluacion.run.full")} · ${formatDate(run.ts)}`,
                         }))}
                       />
                     </div>

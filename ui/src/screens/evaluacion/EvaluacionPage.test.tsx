@@ -64,13 +64,23 @@ describe("EvaluacionPage", () => {
     expect(within(cards).getByText(t("evaluacion.stat.p95"))).toBeInTheDocument();
   });
 
-  it("labels the run selector in Spanish with a short identifier", async () => {
+  it("labels the run selector with the human scope and timestamp", async () => {
     renderPage();
     await screen.findByTestId("eval-stat-cards");
     const select = screen.getByLabelText(t("evaluacion.run.select"));
-    expect(select).toHaveTextContent(t("evaluacion.run.quick"));
-    expect(select).toHaveTextContent("job-eval…");
-    expect(select).not.toHaveTextContent("quick · job-eval-1");
+    expect(select).toHaveTextContent("Rápida (40) · 22 nov 2026, 07:05");
+    expect(select).not.toHaveTextContent("job-eval");
+    expect(select).not.toHaveTextContent(/quick/i);
+  });
+
+  it("names the deterministic provider without raw ids", async () => {
+    renderPage();
+    await screen.findByTestId("eval-stat-cards");
+    await userEvent.click(screen.getByRole("combobox", { name: t("evaluacion.run.model") }));
+    expect(
+      await screen.findByRole("option", { name: "Modelo demo (determinista)" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("option", { name: /Fake/ })).not.toBeInTheDocument();
   });
 
   it("renders the p95 latency with its unit", async () => {
@@ -90,6 +100,24 @@ describe("EvaluacionPage", () => {
     expect(await screen.findByTestId("eval-metrics")).toBeInTheDocument();
   });
 
+  it("keeps the 100 % axis on one line and states missing CIs explicitly", async () => {
+    renderPage();
+    const plot = await screen.findByTestId("eval-forest-plot");
+    const axis = within(plot).getByTestId("forest-axis");
+    const hundred = within(axis).getByText(/100\s*%/);
+    expect(hundred.className).toContain("whitespace-nowrap");
+
+    const abstention = within(plot).getByTestId("forest-row-abstention_precision");
+    expect(within(abstention).queryByTestId("forest-ci")).toBeNull();
+    expect(within(abstention).getByText(t("evaluacion.forest.noCi"))).toBeInTheDocument();
+
+    const recall = within(plot).getByTestId("forest-row-recall@5");
+    expect(within(recall).getByTestId("forest-track")).toHaveAttribute(
+      "title",
+      expect.stringContaining(`IC${String.fromCharCode(160)}95${String.fromCharCode(160)}%: 50,0–76,0`),
+    );
+  });
+
   it("groups the twelve forest-plot metrics and flags small samples", async () => {
     renderPage();
     const plot = await screen.findByTestId("eval-forest-plot");
@@ -107,7 +135,7 @@ describe("EvaluacionPage", () => {
     mockTwoRuns();
     renderPage();
     const cards = await screen.findByTestId("eval-stat-cards");
-    expect(await within(cards).findByText("+20.0 pp")).toBeInTheDocument();
+    expect(await within(cards).findByText(/\+20,0\s*pp/)).toBeInTheDocument();
     expect(within(cards).getByText("-1")).toBeInTheDocument();
     expect(within(cards).getByText("+15 ms")).toBeInTheDocument();
     const plot = await screen.findByTestId("eval-forest-plot");

@@ -12,7 +12,7 @@ import { Table, type Column } from "../../components/ui/Table";
 import { useToast } from "../../components/ui/Toast";
 import { t } from "../../i18n/es-EC";
 import { actorLabel, auditEventLabel } from "../../lib/labels";
-import { formatRunDate } from "../formatMetrics";
+import { formatDate } from "../../lib/format";
 import { ChainStatusCard } from "./ChainStatusCard";
 
 interface AuditRow {
@@ -58,7 +58,7 @@ export function AuditoriaPage() {
     {
       key: "time",
       header: t("auditoria.table.time"),
-      render: (row) => <span className="whitespace-nowrap text-muted">{formatRunDate(row.ts)}</span>,
+      render: (row) => <span className="whitespace-nowrap text-muted">{formatDate(row.ts)}</span>,
     },
     {
       key: "actor",

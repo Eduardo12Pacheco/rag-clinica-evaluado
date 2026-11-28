@@ -10,7 +10,7 @@ import { Select } from "../../components/ui/Select";
 import { Skeleton } from "../../components/ui/Skeleton";
 import { t } from "../../i18n/es-EC";
 import { cn } from "../../components/ui/utils";
-import { deltaTone, formatMetric, formatSignedDelta } from "../formatMetrics";
+import { deltaTone, formatCi, formatMetric, formatSignedDelta } from "../../lib/format";
 import { CompareView } from "./CompareView";
 import { ComparisonTable } from "./ComparisonTable";
 import { FactorCharts } from "./FactorCharts";
@@ -130,10 +130,7 @@ export function RunDetail({ result, isLoading, error, running, onRetry }: RunDet
         <StatCard
           label={t("experimentos.stat.ndcg", { k: result.spec.reference_k })}
           value={formatMetric(bestSummary.mean)}
-          hint={t("experimentos.detail.ciHint", {
-            low: bestSummary.ci_low.toFixed(4),
-            high: bestSummary.ci_high.toFixed(4),
-          })}
+          hint={formatCi(bestSummary.ci_low, bestSummary.ci_high)}
         />
         <StatCard
           label={t("experimentos.stat.delta")}

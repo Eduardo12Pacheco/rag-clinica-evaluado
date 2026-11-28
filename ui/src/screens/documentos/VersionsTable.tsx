@@ -2,7 +2,8 @@ import type { VersionRow } from "../../api/types";
 import { Badge } from "../../components/ui/Badge";
 import { Table, type Column } from "../../components/ui/Table";
 import { t } from "../../i18n/es-EC";
-import { formatDateTime, formatInteger, shortHash } from "./format";
+import { ShortId } from "../../components/ui/ShortId";
+import { formatDate, formatInteger } from "../../lib/format";
 
 function CurrentBadge({ current }: { current: boolean }) {
   if (!current) {
@@ -29,12 +30,17 @@ export function VersionsTable({ versions, isLoading, error, onRetry }: VersionsT
     {
       key: "hash",
       header: t("documentos.viewer.versions.hash"),
-      render: (row) => <span className="font-mono text-xs text-muted">{shortHash(row.content_hash)}</span>,
+      render: (row) => (
+        <ShortId
+          value={row.content_hash}
+          label={t("common.copyHash", { value: row.content_hash.slice(0, 8) })}
+        />
+      ),
     },
     {
       key: "date",
       header: t("documentos.viewer.versions.date"),
-      render: (row) => formatDateTime(row.created_at),
+      render: (row) => formatDate(row.created_at),
     },
     {
       key: "parser",

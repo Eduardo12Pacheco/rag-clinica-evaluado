@@ -13,6 +13,7 @@ import { Select } from "../../components/ui/Select";
 import { Switch } from "../../components/ui/Switch";
 import { useToast } from "../../components/ui/Toast";
 import { t } from "../../i18n/es-EC";
+import { formatPercent } from "../../lib/format";
 
 interface RetrievalCardProps {
   settings: SettingsPayload;
@@ -191,7 +192,7 @@ export function RetrievalCard({ settings, isAdmin }: RetrievalCardProps) {
           isLoading={pull.isPending}
         >
           {jobId != null
-            ? t("ajustes.retrieval.downloading", { percent })
+            ? t("ajustes.retrieval.downloading", { percent: formatPercent(progress) })
             : t("ajustes.retrieval.download")}
         </Button>
         {jobId != null ? (

@@ -4,13 +4,13 @@ import { t } from "../../i18n/es-EC";
 import {
   deltaToneFor,
   formatMetric,
-  formatMilliseconds,
+  formatLatency,
   formatPercent,
   formatSignedCountDelta,
   formatSignedMilliseconds,
   formatSignedPercentPoints,
   type DeltaTone,
-} from "../formatMetrics";
+} from "../../lib/format";
 
 interface StatCardsProps {
   report: EvalReport;
@@ -130,11 +130,11 @@ export function StatCards({ report, previous = null, hasPrevious = false }: Stat
         dense
         volatile
         label={t("evaluacion.stat.p95")}
-        value={formatMilliseconds(p95, 0)}
+        value={formatLatency(p95)}
         hint={
           <span className="inline-flex flex-wrap items-center gap-1">
             <span>
-              {t("evaluacion.stat.p95Hint", { value: formatMilliseconds(report.latency_ms.p50, 0) })}
+              {t("evaluacion.stat.p95Hint", { value: formatLatency(report.latency_ms.p50) })}
             </span>
             <span aria-hidden="true">{"·"}</span>
             {p95Delta ?? (

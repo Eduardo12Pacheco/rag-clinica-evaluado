@@ -13,7 +13,7 @@ import { Select } from "../../components/ui/Select";
 import { Table, type Column } from "../../components/ui/Table";
 import { useToast } from "../../components/ui/Toast";
 import { t } from "../../i18n/es-EC";
-import { formatRunDate } from "../formatMetrics";
+import { formatDate } from "../../lib/format";
 import { copyText } from "../../lib/clipboard";
 import { McpSnippets } from "./McpSnippets";
 
@@ -93,7 +93,7 @@ export function AccessCard() {
       header: t("ajustes.access.created"),
       render: (row) => (
         <span className="whitespace-nowrap text-muted" data-volatile>
-          {formatRunDate(row.created_at)}
+          {formatDate(row.created_at)}
         </span>
       ),
     },
@@ -102,7 +102,7 @@ export function AccessCard() {
       header: t("ajustes.access.lastUsed"),
       render: (row) => (
         <span className="whitespace-nowrap text-muted" data-volatile>
-          {row.last_used_at ? formatRunDate(row.last_used_at) : t("ajustes.access.never")}
+          {row.last_used_at ? formatDate(row.last_used_at) : t("ajustes.access.never")}
         </span>
       ),
     },

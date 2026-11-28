@@ -5,7 +5,7 @@ import { Badge } from "../../components/ui/Badge";
 import { Skeleton } from "../../components/ui/Skeleton";
 import { t } from "../../i18n/es-EC";
 import { cn } from "../../components/ui/utils";
-import { formatInteger } from "./format";
+import { formatInteger } from "../../lib/format";
 
 interface ChunkListProps {
   chunks: ChunkView[];

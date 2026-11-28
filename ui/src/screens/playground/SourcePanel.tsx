@@ -5,6 +5,7 @@ import type { RetrievedChunk } from "../../api/types";
 import { ClassificationBadge } from "../../components/domain/ClassificationBadge";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { t } from "../../i18n/es-EC";
+import { formatMetric } from "../../lib/format";
 
 interface SourcePanelProps {
   chunk: RetrievedChunk | null;
@@ -39,7 +40,7 @@ export function findQuoteSpan(text: string, quote: string | null): QuoteSpan | n
 }
 
 function score(value: number | null | undefined, digits: number): string {
-  return typeof value === "number" ? value.toFixed(digits) : "—";
+  return formatMetric(value, digits);
 }
 
 /** Selected source card with the cited sentence highlighted (S48, T28). */
@@ -76,19 +77,19 @@ export function SourcePanel({ chunk, quote }: SourcePanelProps) {
       <dl className="grid grid-cols-2 gap-x-4 gap-y-1 border-t border-border pt-3" data-testid="source-scores">
         <dt className="text-xs text-muted">{t("playground.retrieval.bm25")}</dt>
         <dd className="text-right font-mono text-xs tabular-nums text-fg">
-          {score(chunk.scores.bm25_score, 3)}
+          {score(chunk.scores.bm25_score, 2)}
         </dd>
         <dt className="text-xs text-muted">{t("playground.retrieval.vector")}</dt>
         <dd className="text-right font-mono text-xs tabular-nums text-fg">
-          {score(chunk.scores.vector_distance, 3)}
+          {score(chunk.scores.vector_distance, 2)}
         </dd>
         <dt className="text-xs text-muted">{t("playground.retrieval.rrf")}</dt>
         <dd className="text-right font-mono text-xs tabular-nums text-fg">
-          {score(chunk.scores.rrf, 4)}
+          {score(chunk.scores.rrf, 2)}
         </dd>
         <dt className="text-xs text-muted">{t("playground.retrieval.rerank")}</dt>
         <dd className="text-right font-mono text-xs tabular-nums text-fg">
-          {score(chunk.scores.rerank, 3)}
+          {score(chunk.scores.rerank, 2)}
         </dd>
       </dl>
       <Link

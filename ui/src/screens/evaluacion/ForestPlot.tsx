@@ -3,7 +3,7 @@ import { Badge } from "../../components/ui/Badge";
 import { Card } from "../../components/ui/Card";
 import { Tooltip } from "../../components/ui/Tooltip";
 import { t } from "../../i18n/es-EC";
-import { formatMetric, formatPercent } from "../formatMetrics";
+import { formatCiPercent, formatMetric, formatPercent } from "../../lib/format";
 import {
   buildForestGroups,
   type ForestRow,
@@ -19,7 +19,7 @@ const ROW_GRID =
   "grid grid-cols-[minmax(116px,150px)_minmax(0,1fr)_54px_72px] items-center gap-2";
 
 function percentLeft(value: number): string {
-  return `${(value * 100).toFixed(4)}%`;
+  return `${value * 100}%`;
 }
 
 function rowLabel(row: ForestRow): string {
@@ -29,10 +29,7 @@ function rowLabel(row: ForestRow): string {
 function rowTooltip(row: ForestRow): string {
   return [
     rowLabel(row),
-    t("evaluacion.metrics.ci", {
-      low: formatPercent(row.ciLow),
-      high: formatPercent(row.ciHigh),
-    }),
+    formatCiPercent(row.ciLow, row.ciHigh),
     t("evaluacion.metrics.target", { value: formatPercent(row.target) }),
     row.smallSample ? t("evaluacion.forest.smallSample") : null,
   ]
@@ -73,10 +70,10 @@ function ForestRowView({ row }: { row: ForestRow }) {
           </Badge>
         ) : null}
         <span className="sr-only">
-          {`${label}: ${formatPercent(row.mean)}, ${t("evaluacion.metrics.ci", {
-            low: formatPercent(row.ciLow),
-            high: formatPercent(row.ciHigh),
-          })}, ${t("evaluacion.metrics.n", { n: row.n })}`}
+          {`${label}: ${formatPercent(row.mean)}, ${formatCiPercent(row.ciLow, row.ciHigh)}, ${t(
+            "evaluacion.metrics.n",
+            { n: row.n },
+          )}${row.constantCi ? `, ${t("evaluacion.forest.noCi")}` : ""}`}
         </span>
       </div>
 
@@ -99,22 +96,26 @@ function ForestRowView({ row }: { row: ForestRow }) {
             style={{ left: percentLeft(row.previousMean) }}
           />
         ) : null}
-        <span
-          data-testid="forest-ci"
-          className="absolute top-1/2 h-0.5 -translate-y-1/2 rounded-full bg-accent opacity-50"
-          style={{
-            left: percentLeft(row.ciLow),
-            width: percentLeft(Math.max(0, row.ciHigh - row.ciLow)),
-          }}
-        />
-        <span
-          className="absolute top-1/2 h-2.5 -translate-x-1/2 -translate-y-1/2 border-l border-accent"
-          style={{ left: percentLeft(row.ciLow) }}
-        />
-        <span
-          className="absolute top-1/2 h-2.5 -translate-x-1/2 -translate-y-1/2 border-l border-accent"
-          style={{ left: percentLeft(row.ciHigh) }}
-        />
+        {row.constantCi ? null : (
+          <>
+            <span
+              data-testid="forest-ci"
+              className="absolute top-1/2 h-0.5 -translate-y-1/2 rounded-full bg-accent opacity-50"
+              style={{
+                left: percentLeft(row.ciLow),
+                width: percentLeft(Math.max(0, row.ciHigh - row.ciLow)),
+              }}
+            />
+            <span
+              className="absolute top-1/2 h-2.5 -translate-x-1/2 -translate-y-1/2 border-l border-accent"
+              style={{ left: percentLeft(row.ciLow) }}
+            />
+            <span
+              className="absolute top-1/2 h-2.5 -translate-x-1/2 -translate-y-1/2 border-l border-accent"
+              style={{ left: percentLeft(row.ciHigh) }}
+            />
+          </>
+        )}
         <span
           data-testid="forest-point"
           className="absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent ring-2 ring-surface"
@@ -125,8 +126,14 @@ function ForestRowView({ row }: { row: ForestRow }) {
       <span className="text-right text-xs font-semibold tabular-nums text-fg">
         {formatPercent(row.mean)}
       </span>
-      <span className="text-right text-xs tabular-nums text-subtle">
+      <span
+        className="whitespace-nowrap text-right text-xs tabular-nums text-subtle"
+        data-testid={row.constantCi ? "forest-no-ci" : undefined}
+      >
         {t("evaluacion.metrics.n", { n: row.n })}
+        {row.constantCi ? (
+          <span className="block text-[10px]">{t("evaluacion.forest.noCi")}</span>
+        ) : null}
       </span>
     </div>
   );
@@ -173,7 +180,7 @@ export function ForestPlot({ report, previousMetrics = null }: ForestPlotProps) 
                 {ticks.map((tick) => (
                   <span
                     key={tick}
-                    className="absolute top-0"
+                    className="absolute top-0 whitespace-nowrap"
                     style={{
                       left: `${String(tick)}%`,
                       transform:
@@ -184,7 +191,7 @@ export function ForestPlot({ report, previousMetrics = null }: ForestPlotProps) 
                             : "translateX(-50%)",
                     }}
                   >
-                    {`${String(tick)} %`}
+                    {formatPercent(tick / 100)}
                   </span>
                 ))}
               </div>

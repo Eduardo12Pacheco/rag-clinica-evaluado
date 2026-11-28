@@ -6,7 +6,7 @@ import { Pane } from "../../components/ui/Pane";
 import { Skeleton } from "../../components/ui/Skeleton";
 import { t } from "../../i18n/es-EC";
 import { cn } from "../../components/ui/utils";
-import { formatMetric, formatRunDate } from "../formatMetrics";
+import { formatMetric, formatDate } from "../../lib/format";
 import { metricLabel } from "../../lib/labels";
 
 interface RunListProps {
@@ -68,7 +68,7 @@ export function RunList({
                   data-volatile
                   className={cn("mt-0.5 block truncate text-xs", selected ? "text-muted" : "text-subtle")}
                 >
-                  {formatRunDate(run.ts)}
+                  {formatDate(run.ts)}
                 </span>
                 {run.status === "running" ? (
                   <span
@@ -89,7 +89,7 @@ export function RunList({
                   <span className="mt-1 block truncate text-xs text-muted">
                     {t("experimentos.detail.bestMetric", {
                       metric: metricLabel(run.summary.best.metric),
-                      value: formatMetric(run.summary.best.value, 3),
+                      value: formatMetric(run.summary.best.value),
                     })}
                   </span>
                 ) : null}

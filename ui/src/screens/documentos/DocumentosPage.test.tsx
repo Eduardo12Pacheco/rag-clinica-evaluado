@@ -174,7 +174,7 @@ describe("DocumentosPage", () => {
     const table = await screen.findByTestId("document-table");
     await userEvent.click(await within(table).findByText(PUBLIC_DOCUMENT.title));
     const drawer = await screen.findByTestId("document-drawer");
-    const shortId = within(drawer).getByTestId("short-id");
+    const shortId = within(drawer).getAllByTestId("short-id")[0]!;
     expect(shortId).toHaveAttribute("title", PUBLIC_DOCUMENT.id);
     expect(shortId).toHaveTextContent("servicio…");
     expect(

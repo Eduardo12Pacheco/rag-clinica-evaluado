@@ -5,7 +5,7 @@ import { Button } from "../../components/ui/Button";
 import { Table, type Column } from "../../components/ui/Table";
 import { t } from "../../i18n/es-EC";
 import { retrievalLabel } from "../../lib/labels";
-import { formatMetric } from "../formatMetrics";
+import { formatCi, formatLatency, formatMetric } from "../../lib/format";
 
 type SortKey = "ndcg" | "recall" | "mrr" | "precision" | "latency";
 
@@ -21,13 +21,10 @@ function summary(run: ExperimentRunCell, name: string): MetricSummary {
   return run.metrics[name] ?? EMPTY_METRIC;
 }
 
-function CiBar({ metric, digits = 4 }: { metric: MetricSummary; digits?: number }) {
+function CiBar({ metric }: { metric: MetricSummary }) {
   const low = Math.max(0, Math.min(1, metric.ci_low));
   const high = Math.max(low, Math.min(1, metric.ci_high));
-  const label = t("experimentos.comparison.ciRange", {
-    low: metric.ci_low.toFixed(digits),
-    high: metric.ci_high.toFixed(digits),
-  });
+  const label = formatCi(metric.ci_low, metric.ci_high);
   return (
     <span
       data-testid="ci-bar"
@@ -159,7 +156,7 @@ export function ComparisonTable({ result }: ComparisonTableProps) {
     key: "latency",
     header: sortHeader("latency", t("experimentos.comparison.latency")),
     render: (run) => (
-      <span className="whitespace-nowrap">{formatMetric(run.latency_ms.p50, 1)}</span>
+      <span className="whitespace-nowrap">{formatLatency(run.latency_ms.p50)}</span>
     ),
   });
 

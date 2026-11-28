@@ -2,7 +2,13 @@ import type { ExperimentResult, ExperimentRunCell } from "../../api/types";
 import { Table, type Column } from "../../components/ui/Table";
 import { t } from "../../i18n/es-EC";
 import { cn } from "../../components/ui/utils";
-import { deltaTone, formatMetric, formatSignedDelta } from "../formatMetrics";
+import {
+  deltaTone,
+  formatLatency,
+  formatMetric,
+  formatSignedDelta,
+  formatSignedMilliseconds,
+} from "../../lib/format";
 
 interface CompareViewProps {
   result: ExperimentResult;
@@ -14,7 +20,7 @@ interface CompareRow {
   label: string;
   a: number;
   b: number;
-  digits?: number;
+  latency?: boolean;
 }
 
 /** A | B | Δ side-by-side view between the best run and a chosen one (S50). */
@@ -57,7 +63,7 @@ export function CompareView({ result, compare }: CompareViewProps) {
       label: t("experimentos.comparison.latency"),
       a: best.latency_ms.p50,
       b: compare.latency_ms.p50,
-      digits: 1,
+      latency: true,
     },
   ];
 
@@ -67,13 +73,13 @@ export function CompareView({ result, compare }: CompareViewProps) {
       key: "a",
       header: t("experimentos.compare.a", { name: best.id }),
       align: "right",
-      render: (row) => formatMetric(row.a, row.digits ?? 4),
+      render: (row) => (row.latency === true ? formatLatency(row.a) : formatMetric(row.a)),
     },
     {
       key: "b",
       header: t("experimentos.compare.b", { name: compare.id }),
       align: "right",
-      render: (row) => formatMetric(row.b, row.digits ?? 4),
+      render: (row) => (row.latency === true ? formatLatency(row.b) : formatMetric(row.b)),
     },
     {
       key: "delta",
@@ -89,7 +95,7 @@ export function CompareView({ result, compare }: CompareViewProps) {
               deltaTone(delta) === "danger" && "text-danger-fg",
             )}
           >
-            {formatSignedDelta(delta)}
+            {row.latency === true ? formatSignedMilliseconds(delta) : formatSignedDelta(delta)}
           </span>
         );
       },

@@ -113,6 +113,7 @@ describe("PlaygroundPage", () => {
     const user = userEvent.setup();
     const button = screen.getByRole("button", { name: t("playground.optionsButton") });
     expect(button).toHaveClass("h-9", "w-9");
+    expect(button.querySelector("svg")).toHaveAttribute("width", "18");
     await user.hover(button);
     expect(await screen.findByRole("tooltip")).toHaveTextContent(t("playground.optionsButton"));
   });
@@ -193,8 +194,8 @@ describe("PlaygroundPage", () => {
     expect(panel.querySelector("mark")).toHaveTextContent("Limpieza dental (profilaxis)");
     expect(panel).toHaveTextContent(t("playground.source.rank", { rank: "1" }));
     expect(panel).toHaveTextContent(t("playground.retrieval.bm25"));
-    expect(panel).toHaveTextContent("-1.250");
-    expect(panel).toHaveTextContent("0.0312");
+    expect(panel).toHaveTextContent("-1,25");
+    expect(panel).toHaveTextContent("0,03");
 
     await userEvent.click(screen.getByRole("button", { name: t("drawer.close") }));
     await waitFor(() => expect(screen.queryByTestId("source-panel")).not.toBeInTheDocument());

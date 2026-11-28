@@ -6,7 +6,7 @@ import { Pane } from "../../components/ui/Pane";
 import { Skeleton } from "../../components/ui/Skeleton";
 import { t } from "../../i18n/es-EC";
 import { cn } from "../../components/ui/utils";
-import { formatMetric, formatRunDate } from "../formatMetrics";
+import { formatDate, formatDuration } from "../../lib/format";
 
 interface TraceListProps {
   traces: TraceRecord[];
@@ -60,7 +60,7 @@ export function TraceList({
                 )}
               >
                 <span className="flex items-center justify-between gap-2">
-                  <span className={cn("text-xs", selected ? "text-muted" : "text-subtle")}>{formatRunDate(trace.ts)}</span>
+                  <span className={cn("text-xs", selected ? "text-muted" : "text-subtle")}>{formatDate(trace.ts)}</span>
                   <StatusBadge status={trace.status} />
                 </span>
                 <span className="mt-1 block truncate text-sm text-fg">
@@ -69,7 +69,7 @@ export function TraceList({
                 <span className="mt-0.5 flex items-center justify-between text-xs text-muted">
                   <span>{t(`playground.role.${trace.role}`)}</span>
                   <span className="font-mono tabular-nums">
-                    {t("common.millis", { value: formatMetric(trace.duration_ms, 1) })}
+                    {formatDuration(trace.duration_ms)}
                   </span>
                 </span>
               </button>

@@ -170,6 +170,8 @@ export interface ForestRow {
   smallSample: boolean;
   target: number;
   previousMean: number | null;
+  /** No bootstrap interval for a deterministic ratio over the whole set. */
+  constantCi: boolean;
 }
 
 export interface ForestGroup {
@@ -210,6 +212,8 @@ export function buildForestGroups(
         smallSample: found.value.n < SMALL_SAMPLE_THRESHOLD,
         target: clamp01(definition.target),
         previousMean: previous != null ? clamp01(previous.mean) : null,
+        constantCi:
+          Math.abs(found.value.ci_high - found.value.ci_low) < 1e-9,
       });
     }
     return { id: group.id, labelKey: group.labelKey, rows };

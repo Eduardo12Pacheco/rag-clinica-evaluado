@@ -15,7 +15,7 @@ import { ErrorBanner } from "../../components/ui/ErrorBanner";
 import { ShortId } from "../../components/ui/ShortId";
 import { useToast } from "../../components/ui/Toast";
 import { t } from "../../i18n/es-EC";
-import { formatDateTime, formatInteger, shortHash } from "./format";
+import { formatDate, formatInteger } from "../../lib/format";
 
 interface DocumentDrawerProps {
   document: DocumentSummary;
@@ -116,15 +116,23 @@ export function DocumentDrawer({
               label={t("documentos.table.chunks")}
               value={formatInteger(document.n_chunks)}
             />
-            <MetadataRow label={t("documentos.drawer.hash")} value={shortHash(hash)} />
+            <MetadataRow
+              label={t("documentos.drawer.hash")}
+              value={
+                <ShortId
+                  value={hash}
+                  label={t("common.copyHash", { value: hash.slice(0, 8) })}
+                />
+              }
+            />
             <MetadataRow
               label={t("documentos.drawer.updated")}
-              value={formatDateTime(document.updated_at)}
+              value={formatDate(document.updated_at)}
             />
             {detail.data?.created_at ? (
               <MetadataRow
                 label={t("documentos.drawer.created")}
-                value={formatDateTime(detail.data.created_at)}
+                value={formatDate(detail.data.created_at)}
               />
             ) : null}
           </dl>

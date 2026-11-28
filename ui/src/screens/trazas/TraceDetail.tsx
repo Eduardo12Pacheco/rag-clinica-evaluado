@@ -8,7 +8,7 @@ import { Skeleton } from "../../components/ui/Skeleton";
 import { Table, type Column } from "../../components/ui/Table";
 import { t } from "../../i18n/es-EC";
 import { channelLabel, llmTaskLabel } from "../../lib/labels";
-import { formatMetric, formatRunDate } from "../formatMetrics";
+import { formatDate, formatDuration, formatLatency } from "../../lib/format";
 
 interface TraceDetailProps {
   trace: TraceRecord | undefined;
@@ -94,7 +94,7 @@ export function TraceDetail({ trace, isLoading, error, onRetry }: TraceDetailPro
       key: "latency",
       header: t("trazas.detail.llmLatency"),
       align: "right",
-      render: (row) => formatMetric(row.latency_ms, 1),
+      render: (row) => formatLatency(row.latency_ms),
     },
   ];
 
@@ -103,7 +103,7 @@ export function TraceDetail({ trace, isLoading, error, onRetry }: TraceDetailPro
       <div className="flex flex-wrap items-center gap-2">
         <StatusBadge status={trace.status} />
         <Badge tone="info">{t(`playground.role.${trace.role}`)}</Badge>
-        <span className="text-xs text-muted">{formatRunDate(trace.ts)}</span>
+        <span className="text-xs text-muted">{formatDate(trace.ts)}</span>
       </div>
 
       <Card title={t("trazas.detail.question")} bodyClassName="p-4">
@@ -119,7 +119,7 @@ export function TraceDetail({ trace, isLoading, error, onRetry }: TraceDetailPro
           <div>
             <dt>{t("trazas.detail.duration")}</dt>
             <dd className="font-mono tabular-nums text-fg">
-              {t("common.millis", { value: formatMetric(trace.duration_ms, 1) })}
+              {formatDuration(trace.duration_ms)}
             </dd>
           </div>
           <div>

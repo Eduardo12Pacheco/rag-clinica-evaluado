@@ -1,7 +1,7 @@
 import { ChevronRight } from "lucide-react";
 import { useState } from "react";
 
-import { t } from "../../i18n/es-EC";
+import { formatDuration } from "../../lib/format";
 import { traceNodeLabel } from "../../lib/labels";
 
 export interface TraceStep {
@@ -54,7 +54,7 @@ export function TraceTimeline({ steps, title }: TraceTimelineProps) {
                 />
               </span>
               <span className="w-16 shrink-0 text-right font-mono text-xs tabular-nums text-muted">
-                {t("common.millis", { value: Math.round(step.duration_ms) })}
+                {formatDuration(step.duration_ms)}
               </span>
             </button>
             {step.summary ? <p className="px-8 pb-1 text-xs text-muted">{step.summary}</p> : null}

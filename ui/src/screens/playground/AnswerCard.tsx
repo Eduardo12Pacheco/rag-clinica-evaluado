@@ -7,6 +7,7 @@ import { Card } from "../../components/ui/Card";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { Skeleton } from "../../components/ui/Skeleton";
 import { t, type TranslationKey } from "../../i18n/es-EC";
+import { formatInteger, formatLatency } from "../../lib/format";
 import type { TraceStep } from "../../components/domain/TraceTimeline";
 import { AgentSteps } from "./AgentSteps";
 import { AnswerText } from "./CitationChip";
@@ -59,12 +60,12 @@ export function AnswerCard({ answer, isStreaming, trace, rounds, onSelectCitatio
           <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
             <span data-volatile>
               <Badge tone="neutral">
-                {t("playground.answer.latency")}: {t("common.millis", { value: Math.round(answer.latency_ms) })}
+                {t("playground.answer.latency")}: {formatLatency(answer.latency_ms)}
               </Badge>
             </span>
             <span data-volatile>
               <Badge tone="neutral">
-                {answer.usage.prompt + answer.usage.completion} {t("playground.answer.tokens")}
+                {formatInteger(answer.usage.prompt + answer.usage.completion)} {t("playground.answer.tokens")}
               </Badge>
             </span>
             {answer.partial ? <Badge tone="warning">{t("playground.answer.partial")}</Badge> : null}

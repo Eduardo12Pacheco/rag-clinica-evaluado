@@ -12,7 +12,7 @@ import {
 import type { EvalRunListItem } from "../../api/types";
 import { Card } from "../../components/ui/Card";
 import { t } from "../../i18n/es-EC";
-import { formatRunDate } from "../formatMetrics";
+import { formatDate, formatPercent } from "../../lib/format";
 
 interface HistoryChartProps {
   runs: EvalRunListItem[];
@@ -29,7 +29,7 @@ export function HistoryChart({ runs }: HistoryChartProps) {
     .filter((run) => run.status === "done" && run.metrics != null)
     .sort((left, right) => left.ts.localeCompare(right.ts))
     .map((run) => ({
-      label: formatRunDate(run.ts),
+      label: formatDate(run.ts),
       approval: metricMean(run, "answer_pass_rate"),
       ndcg: metricMean(run, "ndcg@"),
       leaks: metricMean(run, "leak_count"),
@@ -48,8 +48,15 @@ export function HistoryChart({ runs }: HistoryChartProps) {
               <LineChart data={points} margin={{ top: 8, right: 12, bottom: 4, left: -16 }}>
                 <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
                 <XAxis dataKey="label" tick={{ fill: "var(--text-muted)", fontSize: 11 }} />
-                <YAxis domain={[0, 1]} tick={{ fill: "var(--text-muted)", fontSize: 11 }} />
+                <YAxis
+                  domain={[0, 1]}
+                  tick={{ fill: "var(--text-muted)", fontSize: 11 }}
+                  tickFormatter={(value: number) => formatPercent(value)}
+                />
                 <ChartTooltip
+                  formatter={(value) =>
+                    typeof value === "number" ? formatPercent(value) : String(value)
+                  }
                   contentStyle={{
                     background: "var(--surface)",
                     border: "1px solid var(--border)",
@@ -88,7 +95,7 @@ export function HistoryChart({ runs }: HistoryChartProps) {
           <ul className="sr-only">
             {points.map((point) => (
               <li key={point.label}>
-                {point.label}: {point.approval ?? 0}, {point.ndcg ?? 0}, {point.leaks ?? 0}
+                {point.label}: {formatPercent(point.approval)}, {formatPercent(point.ndcg)}, {formatPercent(point.leaks)}
               </li>
             ))}
           </ul>

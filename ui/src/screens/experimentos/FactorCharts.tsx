@@ -2,7 +2,7 @@ import type { ExperimentResult } from "../../api/types";
 import { Card } from "../../components/ui/Card";
 import { cn } from "../../components/ui/utils";
 import { t, type TranslationKey } from "../../i18n/es-EC";
-import { formatMetric } from "../formatMetrics";
+import { formatCi, formatMetric, formatSignedDelta } from "../../lib/format";
 import {
   factorAxisDomain,
   factorComparisons,
@@ -45,7 +45,7 @@ function deltaValue(point: FactorComparison): string {
   if (point.isBaseline) {
     return t("experimentos.charts.baseline");
   }
-  return `${point.delta >= 0 ? "+" : ""}${point.delta.toFixed(2)}`;
+  return formatSignedDelta(point.delta);
 }
 
 function deltaLabel(point: FactorComparison): string {
@@ -120,9 +120,8 @@ function FactorPlot({
               data-testid={`factor-level-${factor}-${point.level}`}
               title={t("experimentos.charts.pointDelta", {
                 level: levelLabel(factor, point.level),
-                value: formatMetric(point.value, 4),
-                low: formatMetric(point.ciLow, 4),
-                high: formatMetric(point.ciHigh, 4),
+                value: formatMetric(point.value),
+                ci: formatCi(point.ciLow, point.ciHigh),
                 n: point.n,
                 delta: deltaValue(point),
                 baseline: levelLabel(factor, baseline.level),
@@ -166,7 +165,7 @@ function FactorPlot({
               </div>
               <span className="flex shrink-0 items-baseline justify-end gap-1.5 whitespace-nowrap">
                 <span className="font-mono text-xs tabular-nums text-fg">
-                  {formatMetric(point.value, 3)}
+                  {formatMetric(point.value)}
                 </span>
                 <span className={cn("text-[11px] font-medium", tone)}>
                   {deltaLabel(point)}
@@ -192,9 +191,8 @@ function FactorPlot({
           <li key={point.level}>
             {t("experimentos.charts.pointDelta", {
               level: levelLabel(factor, point.level),
-              value: formatMetric(point.value, 4),
-              low: formatMetric(point.ciLow, 4),
-              high: formatMetric(point.ciHigh, 4),
+              value: formatMetric(point.value),
+              ci: formatCi(point.ciLow, point.ciHigh),
               n: point.n,
               delta: deltaValue(point),
               baseline: levelLabel(factor, baseline.level),

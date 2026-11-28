@@ -14,7 +14,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../components/ui/Ta
 import { t } from "../../i18n/es-EC";
 import { shortIdentifier } from "../../lib/labels";
 import { ChunkList } from "./ChunkList";
-import { formatDateTime, formatInteger, shortHash } from "./format";
+import { ShortId } from "../../components/ui/ShortId";
+import { formatDate, formatInteger } from "../../lib/format";
 import { TextWithSpans } from "./TextWithSpans";
 import { VersionsTable } from "./VersionsTable";
 
@@ -154,12 +155,12 @@ export function DocumentViewerPage() {
                     [t("documentos.table.classification"), record.classification],
                     [t("documentos.viewer.version"), String(record.version)],
                     [t("documentos.table.chunks"), formatInteger(record.n_chunks)],
-                    [t("documentos.drawer.hash"), shortHash(record.content_hash)],
-                    [t("documentos.drawer.updated"), formatDateTime(record.updated_at)],
+                    [t("documentos.drawer.hash"), <ShortId key="hash" value={record.content_hash} label={t("common.copyHash", { value: record.content_hash.slice(0, 8) })} />],
+                    [t("documentos.drawer.updated"), formatDate(record.updated_at)],
                     [t("documentos.viewer.source"), record.source_path ?? "—"],
                   ].map(([label, value]) => (
                     <div
-                      key={label}
+                      key={String(label)}
                       className="grid grid-cols-[160px_minmax(0,1fr)] gap-2 border-b border-border py-2 text-sm last:border-b-0"
                     >
                       <dt className="text-muted">{label}</dt>

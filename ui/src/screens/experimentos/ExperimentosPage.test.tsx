@@ -123,7 +123,7 @@ describe("ExperimentosPage", () => {
     const comparison = await screen.findByTestId("experiment-comparison");
     expect(within(comparison).queryByText(t("experimentos.comparison.recall", { k: 5 }))).toBeNull();
     expect(within(comparison).getAllByTestId("ci-bar")).toHaveLength(4);
-    expect(within(comparison).getAllByLabelText(/IC 95%/)).toHaveLength(4);
+    expect(within(comparison).getAllByLabelText(/IC 95/)).toHaveLength(4);
 
     await userEvent.click(
       within(comparison).getByRole("button", { name: t("experimentos.comparison.showMore") }),

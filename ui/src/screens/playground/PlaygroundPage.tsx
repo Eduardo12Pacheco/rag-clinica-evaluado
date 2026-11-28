@@ -116,7 +116,7 @@ export function PlaygroundPage() {
               <Button
                 variant="ghost"
                 iconOnly
-                icon={<SlidersHorizontal size={16} aria-hidden="true" />}
+                icon={<SlidersHorizontal size={18} aria-hidden="true" />}
                 aria-label={t("playground.optionsButton")}
                 aria-expanded={optionsOpen}
                 onClick={() => setOptionsOpen(true)}

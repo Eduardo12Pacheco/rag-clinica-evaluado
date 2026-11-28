@@ -6,6 +6,7 @@ import { ClassificationBadge } from "../../components/domain/ClassificationBadge
 import { Badge } from "../../components/ui/Badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../components/ui/Tabs";
 import { t } from "../../i18n/es-EC";
+import { formatMetric } from "../../lib/format";
 import type { ContextRow, RetrievalRow } from "./useQueryStream";
 import { cn } from "../../components/ui/utils";
 
@@ -17,7 +18,7 @@ const SCORE_COLUMNS = [
 ] as const;
 
 function formatScore(value: number | null | undefined, digits: number): string {
-  return typeof value === "number" ? value.toFixed(digits) : "—";
+  return formatMetric(value, digits);
 }
 
 function scoreFor(row: RetrievalRow, key: (typeof SCORE_COLUMNS)[number]["key"]): string {
@@ -26,13 +27,13 @@ function scoreFor(row: RetrievalRow, key: (typeof SCORE_COLUMNS)[number]["key"])
   }
   switch (key) {
     case "bm25":
-      return formatScore(row.scores.bm25_score, 3);
+      return formatScore(row.scores.bm25_score, 2);
     case "vector":
-      return formatScore(row.scores.vector_distance, 3);
+      return formatScore(row.scores.vector_distance, 2);
     case "rrf":
-      return formatScore(row.scores.rrf, 4);
+      return formatScore(row.scores.rrf, 3);
     case "rerank":
-      return formatScore(row.scores.rerank, 3);
+      return formatScore(row.scores.rerank, 2);
   }
 }
 

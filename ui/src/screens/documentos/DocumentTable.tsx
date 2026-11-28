@@ -4,7 +4,7 @@ import { StatusBadge } from "../../components/domain/StatusBadge";
 import { ShortId } from "../../components/ui/ShortId";
 import { Table, type Column } from "../../components/ui/Table";
 import { t } from "../../i18n/es-EC";
-import { formatDateTime } from "./format";
+import { formatDate } from "../../lib/format";
 
 interface DocumentTableProps {
   documents: DocumentSummary[];
@@ -61,7 +61,7 @@ export function DocumentTable({
       header: t("documentos.table.updated"),
       render: (row) => (
         <span className="inline-block w-[10.5rem] whitespace-nowrap tabular-nums text-muted" data-volatile>
-          {formatDateTime(row.updated_at)}
+          {formatDate(row.updated_at)}
         </span>
       ),
     },
