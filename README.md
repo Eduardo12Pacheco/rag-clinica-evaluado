@@ -14,7 +14,7 @@ Asistente de conocimiento **medido y con control de acceso** para una clínica d
 [![Python 3.12](https://img.shields.io/badge/python-3.12-1D4ED8.svg)](pyproject.toml)
 [![Release](https://img.shields.io/github/v/release/Eduardo12Pacheco/rag-clinica-evaluado?label=release)](https://github.com/Eduardo12Pacheco/rag-clinica-evaluado/releases)
 
-![Demostración de 30 segundos: Playground, citas y panel de recuperación](docs/assets/demo.gif)
+![Demostración: consulta en el Playground, respuesta citada y resaltado de la fuente](docs/assets/demo.gif)
 
 ## Qué demuestra
 
@@ -145,7 +145,7 @@ flowchart LR
 | ![Experimentos claro](docs/assets/screenshots/experimentos-light.png) | ![Experimentos oscuro](docs/assets/screenshots/experimentos-dark.png) |
 | ![Evaluación clara](docs/assets/screenshots/evaluacion-light.png) | ![Evaluación oscura](docs/assets/screenshots/evaluacion-dark.png) |
 
-Capturadas por `scripts/capture_media.py` desde la app real con modelos fake; se regeneran con `pnpm --dir ui capture` (las pruebas marcadas `@capture` no forman parte de `pnpm --dir ui e2e`). La revisión visual final queda a cargo del propietario.
+Capturadas por `scripts/capture_media.py` desde la app real con modelos fake; el GIF muestra el flujo de consulta, citas y fuente. Se regeneran con `pnpm --dir ui capture` (las pruebas marcadas `@capture` no forman parte de `pnpm --dir ui e2e`). La revisión visual final queda a cargo del propietario.
 
 ## Limitaciones
 

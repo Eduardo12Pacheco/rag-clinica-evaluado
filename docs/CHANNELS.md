@@ -119,7 +119,8 @@ Auditoría, Trazas y Ajustes. Si el checkout no tiene la UI compilada,
 proxya `/api` al 24000.
 
 Las capturas y el GIF de `docs/assets/` se regeneran con
-`pnpm --dir ui capture` o `uv run python scripts/capture_media.py`; la suite e2e
+`pnpm --dir ui capture` o `uv run python scripts/capture_media.py`; el GIF graba
+el flujo de consulta, respuesta citada y resaltado de la fuente. La suite e2e
 por defecto (`pnpm --dir ui e2e`) excluye las pruebas marcadas `@capture`, de
 modo que una corrida normal no reescribe archivos versionados.
 

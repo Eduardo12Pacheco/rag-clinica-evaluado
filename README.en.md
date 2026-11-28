@@ -14,7 +14,7 @@ A **measured, access-controlled** knowledge assistant for a fictional dental cli
 [![Python 3.12](https://img.shields.io/badge/python-3.12-1D4ED8.svg)](pyproject.toml)
 [![Release](https://img.shields.io/github/v/release/Eduardo12Pacheco/rag-clinica-evaluado?label=release)](https://github.com/Eduardo12Pacheco/rag-clinica-evaluado/releases)
 
-![30-second demo: Playground, citations and retrieval panel](docs/assets/demo.gif)
+![Demo: Playground query, cited answer and source highlight](docs/assets/demo.gif)
 
 ## What it demonstrates
 
@@ -145,7 +145,7 @@ flowchart LR
 | ![Experiments light](docs/assets/screenshots/experimentos-light.png) | ![Experiments dark](docs/assets/screenshots/experimentos-dark.png) |
 | ![Evaluation light](docs/assets/screenshots/evaluacion-light.png) | ![Evaluation dark](docs/assets/screenshots/evaluacion-dark.png) |
 
-Captured by `scripts/capture_media.py` from the real app with fake models; regenerate them with `pnpm --dir ui capture` (tests tagged `@capture` are not part of `pnpm --dir ui e2e`). Final visual review remains with the owner.
+Captured by `scripts/capture_media.py` from the real app with fake models; the GIF shows the query, citation and source flow. Regenerate them with `pnpm --dir ui capture` (tests tagged `@capture` are not part of `pnpm --dir ui e2e`). Final visual review remains with the owner.
 
 ## Limitations
 
