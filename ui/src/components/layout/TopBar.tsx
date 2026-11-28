@@ -1,5 +1,5 @@
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import { ChevronDown, LogOut, Search, User } from "lucide-react";
+import { ChevronDown, LogOut, Search } from "lucide-react";
 import { useNavigate } from "react-router";
 
 import { useLogout, useModelStatus, useReady, useSession } from "../../api/hooks";
@@ -20,7 +20,15 @@ const ROLE_KEYS: Record<string, TranslationKey> = {
   admin: "user.role.admin",
 };
 
-/** 56 px top bar: brand, search, model status, demo pill, theme and user menu (DESIGN §3). */
+/** Platform-aware command-palette shortcut shown in the top bar (DESIGN §10). */
+export function commandHint(): string {
+  if (typeof navigator !== "undefined" && /Mac|iPhone|iPad/i.test(navigator.userAgent)) {
+    return "⌘K";
+  }
+  return t("search.hint");
+}
+
+/** 56 px full-width top bar: brand, centred search, model status, demo pill, theme and user menu (DESIGN §10). */
 export function TopBar({ theme, onToggleTheme, onOpenPalette }: TopBarProps) {
   const navigate = useNavigate();
   const session = useSession();
@@ -41,57 +49,58 @@ export function TopBar({ theme, onToggleTheme, onOpenPalette }: TopBarProps) {
       ? t("model.online", { model: modelName })
       : t("model.offline");
 
+  const displayName = session.data?.name ?? t("login.required");
+  const initial = displayName.trim().charAt(0).toUpperCase() || "?";
+  const modelPillClass = modelOnline
+    ? "bg-success-soft text-success-fg"
+    : "bg-danger-soft text-danger-fg";
+  const dotClass = modelOnline ? "bg-success" : "bg-danger";
+
   return (
-    <header className="relative flex h-14 shrink-0 items-center gap-4 border-b border-border bg-surface px-4">
-      <div className="flex min-w-0 items-center gap-2">
+    <header className="relative flex h-14 w-full shrink-0 items-center border-b border-border bg-surface px-4">
+      <div className="flex min-w-0 items-center">
         <LogoMark size={28} />
-        <span className="truncate text-sm font-semibold text-fg">{t("app.name")}</span>
-        <span className="hidden truncate text-sm text-muted md:inline">{t("app.product")}</span>
+        <span className="ml-2.5 truncate text-[15px] font-semibold leading-[22px] text-fg">
+          {t("app.name")}
+        </span>
+        <span className="ml-2 hidden truncate text-sm leading-[22px] text-muted md:inline">
+          {t("app.product")}
+        </span>
       </div>
 
       <button
         type="button"
         data-testid="command-trigger"
-        className="absolute left-1/2 top-1/2 hidden h-9 w-full max-w-[420px] -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-[var(--radius-sm)] border border-border bg-surface-2 px-3 text-sm text-subtle hover:border-accent xl:flex"
+        aria-label={t("search.placeholder")}
+        className="absolute left-1/2 top-1/2 flex h-9 w-[min(420px,36vw)] -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-[var(--radius-sm)] border border-border bg-surface-2 px-3 text-sm text-subtle hover:border-accent"
         onClick={onOpenPalette}
       >
         <Search size={16} aria-hidden="true" />
         <span className="truncate">{t("search.placeholder")}</span>
         <kbd className="ml-auto rounded border border-border px-1 font-mono text-[11px] text-muted">
-          {t("search.hint")}
+          {commandHint()}
         </kbd>
       </button>
 
       <div className="ml-auto flex items-center gap-2">
-        <button
-          type="button"
-          aria-label={t("search.placeholder")}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] text-muted hover:bg-surface-2 hover:text-fg xl:hidden"
-          onClick={onOpenPalette}
-        >
-          <Search size={18} aria-hidden="true" />
-        </button>
-        {fake ? (
+        {modelOnline || fake ? (
           <span
             data-testid="model-status"
-            className="inline-flex h-6 items-center gap-1.5 rounded-[var(--radius-pill)] border border-border px-2 text-xs text-muted"
+            className={`inline-flex h-6 items-center gap-1.5 rounded-[var(--radius-pill)] px-2 text-xs font-medium ${modelPillClass}`}
           >
-            <span aria-hidden="true" className={`h-2 w-2 rounded-full ${modelOnline ? "bg-success" : "bg-danger"}`} />
+            <span aria-hidden="true" className={`h-2 w-2 rounded-full ${dotClass}`} />
             <span className="max-w-[220px] truncate">{modelLabel}</span>
           </span>
         ) : (
-          <Tooltip label={online ? t("model.online", { model: modelName }) : t("model.offline")}>
+          <Tooltip label={t("model.offline")}>
             <button
               type="button"
               data-testid="model-status"
               onClick={() => navigate("/ajustes")}
-              className="inline-flex h-6 items-center gap-1.5 rounded-[var(--radius-pill)] border border-border px-2 text-xs text-muted"
+              className={`inline-flex h-6 items-center gap-1.5 rounded-[var(--radius-pill)] px-2 text-xs font-medium ${modelPillClass}`}
             >
-              <span
-                aria-hidden="true"
-                className={`h-2 w-2 rounded-full ${modelOnline ? "bg-success" : "bg-danger"}`}
-              />
-              <span className="max-w-[180px] truncate">{modelLabel}</span>
+              <span aria-hidden="true" className={`h-2 w-2 rounded-full ${dotClass}`} />
+              <span className="max-w-[220px] truncate">{modelLabel}</span>
             </button>
           </Tooltip>
         )}
@@ -109,16 +118,18 @@ export function TopBar({ theme, onToggleTheme, onOpenPalette }: TopBarProps) {
           <DropdownMenu.Trigger asChild>
             <button
               type="button"
-              aria-label={`${session.data?.name ?? t("login.required")} — ${t("user.menu")}`}
+              aria-label={`${displayName} — ${t("user.menu")}`}
               className="inline-flex h-9 items-center gap-2 rounded-[var(--radius-sm)] px-2 text-sm text-fg hover:bg-surface-2"
             >
-              <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-accent-soft text-accent">
-                <User size={14} aria-hidden="true" />
+              <span
+                data-testid="user-avatar"
+                aria-hidden="true"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-accent-soft text-xs font-semibold text-accent"
+              >
+                {initial}
               </span>
-              <span className="hidden max-w-[140px] truncate sm:inline">
-                {session.data?.name ?? t("login.required")}
-              </span>
-              <ChevronDown size={14} aria-hidden="true" className="text-muted" />
+              <span className="hidden max-w-[140px] truncate sm:inline">{displayName}</span>
+              <ChevronDown size={16} aria-hidden="true" className="text-muted" />
             </button>
           </DropdownMenu.Trigger>
           <DropdownMenu.Portal>
