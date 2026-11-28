@@ -143,6 +143,13 @@ def _lines_before(text: str, heading: str, count: int = 18) -> str:
     return "\n".join(text[:index].splitlines()[-count:])
 
 
+def test_readme_shows_the_citation_source_capture() -> None:
+    for path in (README, README_EN):
+        text = path.read_text(encoding="utf-8")
+        assert "docs/assets/screenshots/playground-cita-light.png" in text
+        assert "docs/assets/screenshots/playground-cita-dark.png" in text
+
+
 def test_readme_declares_the_pending_release_above_the_quickstart() -> None:
     cases = (
         (README, "## Inicio rápido", "pendiente"),

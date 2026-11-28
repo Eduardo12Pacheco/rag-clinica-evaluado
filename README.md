@@ -141,6 +141,7 @@ flowchart LR
 | Tema claro | Tema oscuro |
 |---|---|
 | ![Playground claro](docs/assets/screenshots/playground-light.png) | ![Playground oscuro](docs/assets/screenshots/playground-dark.png) |
+| ![Cita con la fuente resaltada](docs/assets/screenshots/playground-cita-light.png) | ![Cita con la fuente resaltada](docs/assets/screenshots/playground-cita-dark.png) |
 | ![Documentos claro](docs/assets/screenshots/documentos-light.png) | ![Documentos oscuro](docs/assets/screenshots/documentos-dark.png) |
 | ![Experimentos claro](docs/assets/screenshots/experimentos-light.png) | ![Experimentos oscuro](docs/assets/screenshots/experimentos-dark.png) |
 | ![Evaluación clara](docs/assets/screenshots/evaluacion-light.png) | ![Evaluación oscura](docs/assets/screenshots/evaluacion-dark.png) |

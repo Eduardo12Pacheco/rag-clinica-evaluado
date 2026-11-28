@@ -49,3 +49,9 @@ def test_demo_video_is_a_dedicated_signature_flow_capture() -> None:
     assert "demo-signature.webm" in spec
     assert "demo.spec.ts" in config
     assert "demo-signature.webm" in script
+
+
+def test_capture_spec_records_the_open_citation_drawer() -> None:
+    spec = (UI / "e2e" / "capture.spec.ts").read_text(encoding="utf-8")
+    assert "playground-cita" in spec
+    assert 'getByTestId("source-panel")' in spec

@@ -8,6 +8,7 @@ import { E2E_PASSWORDS } from "./config";
 const REPO_ROOT = resolve(fileURLToPath(new URL(".", import.meta.url)), "..", "..");
 const SHOTS = resolve(REPO_ROOT, "docs", "assets", "screenshots");
 const LIMPIEZA = "¿Cuánto cuesta la limpieza dental?";
+const VALORACION = "¿Cuánto cuesta la consulta de valoración?";
 
 test.use({
   viewport: { width: 1440, height: 900 },
@@ -33,6 +34,13 @@ async function appShots(page: import("@playwright/test").Page, theme: string) {
   await expect(page.getByTestId("answer-text")).toContainText("$40.00");
   await shot(page, "playground", theme);
 
+  await page.getByRole("button", { name: /^Fuente 1:/ }).first().click();
+  await expect(page.getByTestId("source-panel")).toBeVisible();
+  await expect(page.getByTestId("source-text").locator("mark")).toBeVisible();
+  await shot(page, "playground-cita", theme);
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("source-panel")).toBeHidden();
+
   await page.goto("/documentos");
   await expect(page.getByTestId("document-table").locator("tbody tr").first()).toBeVisible();
   await shot(page, "documentos", theme);
@@ -44,6 +52,11 @@ async function appShots(page: import("@playwright/test").Page, theme: string) {
   await page.goto("/auditoria");
   await expect(page.getByTestId("audit-table").locator("tbody tr").first()).toBeVisible();
   await shot(page, "auditoria", theme);
+
+  await page.goto("/");
+  await page.getByRole("textbox", { name: "Pregunta", exact: true }).fill(VALORACION);
+  await page.getByRole("button", { name: "Preguntar", exact: true }).click();
+  await expect(page.getByTestId("answer-text")).toContainText("$25.00");
 
   await page.goto("/trazas");
   await expect(page.getByRole("heading", { name: "Trazas", level: 1 })).toBeVisible();

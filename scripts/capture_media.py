@@ -1,7 +1,7 @@
 """Capture the README screenshots and the demo GIF from the real fake-mode UI (T19).
 
 Runs the Playwright capture project (which boots ``clinic-rag serve --fake`` with
-a seeded temporary home), verifies the 16 screenshots at 2880x1800 and converts
+a seeded temporary home), verifies the 18 screenshots at 2880x1800 and converts
 the dedicated Playground citation-flow video to ``docs/assets/demo.gif``
 (<= 30 s, <= 6 MB). If ffmpeg is unavailable it falls back to Pillow with a small
 frame set.
@@ -25,6 +25,7 @@ GIF = REPO_ROOT / "docs" / "assets" / "demo.gif"
 SCREENS = (
     "login",
     "playground",
+    "playground-cita",
     "documentos",
     "experimentos",
     "auditoria",
