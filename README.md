@@ -1,4 +1,4 @@
-# rag-clinica-evaluado — assistant RAG evaluado para Clínica Dental Ceibo
+# rag-clinica-evaluado — asistente RAG evaluado para Clínica Dental Ceibo
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero/hero-dark.svg">
