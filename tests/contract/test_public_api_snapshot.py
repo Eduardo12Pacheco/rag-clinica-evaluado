@@ -14,8 +14,10 @@ FIXTURE = Path(__file__).resolve().parent.parent / "fixtures" / "public_api.json
 
 def _signature(target: object) -> str:
     text = str(inspect.signature(target))  # type: ignore[arg-type]
-    # Path defaults render as PosixPath/WindowsPath depending on the runner OS.
-    return re.sub(r"\b(?:Posix|Windows)Path\(", "Path(", text)
+    # Path defaults render as PosixPath/WindowsPath depending on the runner OS, and
+    # annotations as pathlib._local.Path on Python 3.13+.
+    text = re.sub(r"\b(?:Posix|Windows)Path\(", "Path(", text)
+    return text.replace("pathlib._local.Path", "pathlib.Path")
 
 
 def public_api_snapshot() -> dict[str, object]:
