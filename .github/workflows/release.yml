@@ -83,6 +83,9 @@ jobs:
   binaries:
     name: binaries (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    env:
+      # The frozen bundle must come from a Python that can load vec0 (Homebrew on macOS).
+      UV_PYTHON_PREFERENCE: ${{ matrix.os == 'macos-15' && 'only-system' || 'managed' }}
     strategy:
       fail-fast: false
       matrix:
@@ -105,16 +108,21 @@ jobs:
           node-version: 24
           cache: pnpm
           cache-dependency-path: ui/pnpm-lock.yaml
+      - name: Put Homebrew Python first on macOS
+        if: matrix.os == 'macos-15'
+        run: |
+          brew install "python@3.12"
+          echo "$(brew --prefix "python@3.12")/bin" >> "$GITHUB_PATH"
       - name: Install dependencies
-        run: uv sync --frozen --all-extras --group dev --group build
+        run: uv sync --python 3.12 --frozen --all-extras --group dev --group build
       - name: Resolve version
         id: meta
         shell: bash
         run: echo "version=$(uv run clinic-rag version)" >> "$GITHUB_OUTPUT"
       - name: Build the bundle
-        run: uv run --group build python scripts/build_bundle.py --version ${{ steps.meta.outputs.version }}
+        run: uv run --python 3.12 --group build python scripts/build_bundle.py --version ${{ steps.meta.outputs.version }}
       - name: Smoke-test the bundle
-        run: uv run python scripts/smoke_install.py dist/clinic-rag/clinic-rag --expect-version ${{ steps.meta.outputs.version }}
+        run: uv run python scripts/smoke_install.py dist/clinic-rag --expect-version ${{ steps.meta.outputs.version }}
       - name: Upload the bundle
         uses: actions/upload-artifact@v7.0.2
         with:
