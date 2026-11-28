@@ -8,14 +8,38 @@ import { NavRail } from "./NavRail";
 import { TopBar } from "./TopBar";
 import { useTheme } from "./ThemeToggle";
 
-/** App shell: nav rail + top bar + routed content (DESIGN §3). */
+const NAV_EXPANDED_KEY = "nav.expanded";
+
+function initialNavExpanded(): boolean {
+  try {
+    return window.localStorage.getItem(NAV_EXPANDED_KEY) === "true";
+  } catch {
+    return false;
+  }
+}
+
+function persistNavExpanded(expanded: boolean): void {
+  try {
+    window.localStorage.setItem(NAV_EXPANDED_KEY, String(expanded));
+  } catch {
+    // storage can be unavailable in private windows; the rail still toggles
+  }
+}
+
+/** App shell: nav rail + top bar + routed content (DESIGN §3, §9). */
 export function AppShell() {
   const { theme, toggle } = useTheme();
   const ready = useReady();
-  const [expanded, setExpanded] = useState(
-    () => typeof window !== "undefined" && window.innerWidth >= 1440,
-  );
+  const [expanded, setExpanded] = useState(initialNavExpanded);
   const [paletteOpen, setPaletteOpen] = useState(false);
+
+  function toggleNav() {
+    setExpanded((current) => {
+      const next = !current;
+      persistNavExpanded(next);
+      return next;
+    });
+  }
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -30,7 +54,7 @@ export function AppShell() {
 
   return (
     <div className="flex h-full bg-bg">
-      <NavRail expanded={expanded} onToggle={() => setExpanded((value) => !value)} />
+      <NavRail expanded={expanded} onToggle={toggleNav} />
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar theme={theme} onToggleTheme={toggle} onOpenPalette={() => setPaletteOpen(true)} />
         {ready.data && !ready.data.ready ? (

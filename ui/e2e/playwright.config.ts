@@ -38,6 +38,7 @@ export default defineConfig({
       name: "behavior",
       testMatch: [
         "login.spec.ts",
+        "shell.spec.ts",
         "playground.spec.ts",
         "experimentos.spec.ts",
         "evaluacion.spec.ts",

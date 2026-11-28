@@ -15,7 +15,6 @@ import { NavLink } from "react-router";
 import { t, type TranslationKey } from "../../i18n/es-EC";
 import { Tooltip } from "../ui/Tooltip";
 import { cn } from "../ui/utils";
-import { LogoMark } from "./LogoMark";
 
 interface NavItem {
   to: string;
@@ -49,9 +48,6 @@ export function NavRail({ expanded, onToggle }: NavRailProps) {
         expanded ? "w-[220px]" : "w-16",
       )}
     >
-      <div className="flex h-14 items-center justify-center border-b border-border">
-        <LogoMark size={28} />
-      </div>
       <ul className="flex flex-1 flex-col gap-1 p-2">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;

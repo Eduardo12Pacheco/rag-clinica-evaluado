@@ -34,17 +34,25 @@ export function TopBar({ theme, onToggleTheme, onOpenPalette }: TopBarProps) {
     models.data?.chat.model ?? ready.data?.chat.model ?? t("model.offline");
   const role = session.data?.role;
 
+  const modelOnline = fake || online;
+  const modelLabel = fake
+    ? t("model.demo")
+    : online
+      ? t("model.online", { model: modelName })
+      : t("model.offline");
+
   return (
-    <header className="flex h-14 shrink-0 items-center gap-4 border-b border-border bg-surface px-4">
+    <header className="relative flex h-14 shrink-0 items-center gap-4 border-b border-border bg-surface px-4">
       <div className="flex min-w-0 items-center gap-2">
-        <LogoMark size={24} />
+        <LogoMark size={28} />
         <span className="truncate text-sm font-semibold text-fg">{t("app.name")}</span>
         <span className="hidden truncate text-sm text-muted md:inline">{t("app.product")}</span>
       </div>
 
       <button
         type="button"
-        className="ml-auto flex h-9 w-64 max-w-[40vw] items-center gap-2 rounded-[var(--radius-sm)] border border-border bg-surface-2 px-3 text-sm text-subtle hover:border-accent"
+        data-testid="command-trigger"
+        className="absolute left-1/2 top-1/2 hidden h-9 w-full max-w-[420px] -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-[var(--radius-sm)] border border-border bg-surface-2 px-3 text-sm text-subtle hover:border-accent xl:flex"
         onClick={onOpenPalette}
       >
         <Search size={16} aria-hidden="true" />
@@ -54,25 +62,36 @@ export function TopBar({ theme, onToggleTheme, onOpenPalette }: TopBarProps) {
         </kbd>
       </button>
 
-      <div className="flex items-center gap-2">
+      <div className="ml-auto flex items-center gap-2">
+        <button
+          type="button"
+          aria-label={t("search.placeholder")}
+          className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] text-muted hover:bg-surface-2 hover:text-fg xl:hidden"
+          onClick={onOpenPalette}
+        >
+          <Search size={18} aria-hidden="true" />
+        </button>
         {fake ? (
-          <span className="inline-flex h-5 items-center rounded-[var(--radius-pill)] bg-info-soft px-2 text-xs font-medium text-info-fg">
-            {t("model.fake")}
+          <span
+            data-testid="model-status"
+            className="inline-flex h-6 items-center gap-1.5 rounded-[var(--radius-pill)] border border-border px-2 text-xs text-muted"
+          >
+            <span aria-hidden="true" className={`h-2 w-2 rounded-full ${modelOnline ? "bg-success" : "bg-danger"}`} />
+            <span className="max-w-[220px] truncate">{modelLabel}</span>
           </span>
         ) : (
           <Tooltip label={online ? t("model.online", { model: modelName }) : t("model.offline")}>
             <button
               type="button"
+              data-testid="model-status"
               onClick={() => navigate("/ajustes")}
               className="inline-flex h-6 items-center gap-1.5 rounded-[var(--radius-pill)] border border-border px-2 text-xs text-muted"
             >
               <span
                 aria-hidden="true"
-                className={`h-2 w-2 rounded-full ${online ? "bg-success" : "bg-danger"}`}
+                className={`h-2 w-2 rounded-full ${modelOnline ? "bg-success" : "bg-danger"}`}
               />
-              <span className="max-w-[180px] truncate">
-                {online ? t("model.online", { model: modelName }) : t("model.offline")}
-              </span>
+              <span className="max-w-[180px] truncate">{modelLabel}</span>
             </button>
           </Tooltip>
         )}
