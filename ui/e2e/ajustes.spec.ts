@@ -141,9 +141,9 @@ test.describe("ajustes", () => {
     await expect(page.getByTestId("answer-text")).toContainText("$40.00");
 
     await page.getByRole("link", { name: "Auditoría" }).click();
-    await page.getByLabel("Evento").fill("guard.blocked");
+    await page.getByLabel("Evento", { exact: true }).fill("guard.blocked");
     await expect(page.getByText("guard.blocked").first()).toBeVisible();
-    await page.getByLabel("Evento").fill("query.answered");
+    await page.getByLabel("Evento", { exact: true }).fill("query.answered");
     await expect(page.getByText("query.answered").first()).toBeVisible();
   });
 });

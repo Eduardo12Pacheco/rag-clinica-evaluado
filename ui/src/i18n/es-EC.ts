@@ -501,6 +501,7 @@ export const esEC = {
   "audit.actor.ingest": "Ingesta",
   "audit.actor.seed": "Datos de demo",
   "audit.actor.system": "Sistema",
+  "audit.actor.graph": "Grafo del agente",
   "auditoria.empty": "No hay eventos de auditoría que coincidan con los filtros.",
   "auditoria.error": "No se pudo cargar la auditoría.",
   "auditoria.loading": "Cargando eventos de auditoría…",

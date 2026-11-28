@@ -125,6 +125,7 @@ const ACTOR_KEYS: Record<string, TranslationKey> = {
   ingest: "audit.actor.ingest",
   seed: "audit.actor.seed",
   system: "audit.actor.system",
+  graph: "audit.actor.graph",
 };
 
 export function actorLabel(value: string): string {
