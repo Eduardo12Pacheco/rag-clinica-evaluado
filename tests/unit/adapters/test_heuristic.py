@@ -276,3 +276,12 @@ def test_judges_apply_the_deterministic_rules() -> None:
     assert grounded.verdicts[1].supported is False
     assert verdict.correct is True
     assert verdict.completeness == 1.0
+
+
+def test_complete_json_reports_measured_latency() -> None:
+    model = HeuristicChatModel()
+    result = model.complete_json(
+        _request(LlmTask.CLASSIFY, ClassifyOut, {"question": "¿Cuánto cuesta una limpieza?"})
+    )
+
+    assert result.latency_ms > 0

@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import math
 import re
+import time
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any, Protocol
@@ -260,6 +261,7 @@ class HeuristicChatModel:
 
     def complete_json(self, request: JsonRequest[Any]) -> JsonResult[Any]:
         """Dispatch on the task and return a validated deterministic payload."""
+        started = time.perf_counter()
         handlers: dict[LlmTask, Callable[[JsonRequest[Any]], Mapping[str, Any]]] = {
             LlmTask.CLASSIFY: self._classify,
             LlmTask.REWRITE: self._rewrite,
@@ -277,7 +279,8 @@ class HeuristicChatModel:
             prompt=estimate_tokens(prompt_text),
             completion=estimate_tokens(raw),
         )
-        return JsonResult(value=value, usage=usage, latency_ms=0.0, raw=raw)
+        latency_ms = (time.perf_counter() - started) * 1000.0
+        return JsonResult(value=value, usage=usage, latency_ms=latency_ms, raw=raw)
 
     # ------------------------------------------------------------------- tasks
     def _classify(self, request: JsonRequest[Any]) -> Mapping[str, Any]:
