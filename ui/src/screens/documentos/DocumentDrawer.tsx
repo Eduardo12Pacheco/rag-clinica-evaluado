@@ -16,6 +16,7 @@ import { ShortId } from "../../components/ui/ShortId";
 import { useToast } from "../../components/ui/Toast";
 import { t } from "../../i18n/es-EC";
 import { formatDate, formatInteger } from "../../lib/format";
+import { sourceTypeLabel } from "../../lib/labels";
 
 interface DocumentDrawerProps {
   document: DocumentSummary;
@@ -110,7 +111,7 @@ export function DocumentDrawer({
                 />
               }
             />
-            <MetadataRow label={t("documentos.table.type")} value={document.source_type} />
+            <MetadataRow label={t("documentos.table.type")} value={sourceTypeLabel(document.source_type)} />
             <MetadataRow label={t("documentos.table.version")} value={String(document.version)} />
             <MetadataRow
               label={t("documentos.table.chunks")}

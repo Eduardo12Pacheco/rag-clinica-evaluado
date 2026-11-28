@@ -16,6 +16,7 @@ import { shortIdentifier } from "../../lib/labels";
 import { ChunkList } from "./ChunkList";
 import { ShortId } from "../../components/ui/ShortId";
 import { formatDate, formatInteger } from "../../lib/format";
+import { sourceTypeLabel } from "../../lib/labels";
 import { TextWithSpans } from "./TextWithSpans";
 import { VersionsTable } from "./VersionsTable";
 
@@ -151,7 +152,7 @@ export function DocumentViewerPage() {
                 <dl className="max-w-2xl">
                   {[
                     [t("documentos.drawer.id"), record.id],
-                    [t("documentos.drawer.sourceType"), record.source_type],
+                    [t("documentos.drawer.sourceType"), sourceTypeLabel(record.source_type)],
                     [t("documentos.table.classification"), record.classification],
                     [t("documentos.viewer.version"), String(record.version)],
                     [t("documentos.table.chunks"), formatInteger(record.n_chunks)],

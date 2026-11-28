@@ -2,6 +2,7 @@ import type { ExperimentResult } from "../../api/types";
 import { Card } from "../../components/ui/Card";
 import { cn } from "../../components/ui/utils";
 import { t, type TranslationKey } from "../../i18n/es-EC";
+import { chunkingLabel, retrievalLabel } from "../../lib/labels";
 import { formatCi, formatMetric, formatSignedDelta } from "../../lib/format";
 import {
   factorAxisDomain,
@@ -28,6 +29,15 @@ interface FactorChartsProps {
 function levelLabel(factor: FactorName, level: string): string {
   if (factor === "rerank") {
     return level === "1" ? t("common.yes") : t("common.no");
+  }
+  if (factor === "retrieval") {
+    return retrievalLabel(level);
+  }
+  if (factor === "chunking") {
+    return chunkingLabel(level);
+  }
+  if (factor === "k") {
+    return `k=${level}`;
   }
   return level;
 }

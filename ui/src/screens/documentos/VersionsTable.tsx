@@ -4,6 +4,7 @@ import { Table, type Column } from "../../components/ui/Table";
 import { t } from "../../i18n/es-EC";
 import { ShortId } from "../../components/ui/ShortId";
 import { formatDate, formatInteger } from "../../lib/format";
+import { sourceTypeLabel } from "../../lib/labels";
 
 function CurrentBadge({ current }: { current: boolean }) {
   if (!current) {
@@ -45,7 +46,7 @@ export function VersionsTable({ versions, isLoading, error, onRetry }: VersionsT
     {
       key: "parser",
       header: t("documentos.viewer.versions.parser"),
-      render: (row) => row.parser,
+      render: (row) => sourceTypeLabel(row.parser),
     },
     {
       key: "size",

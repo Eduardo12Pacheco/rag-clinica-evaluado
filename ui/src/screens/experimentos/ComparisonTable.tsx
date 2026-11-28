@@ -4,7 +4,7 @@ import type { ExperimentResult, ExperimentRunCell, MetricSummary } from "../../a
 import { Button } from "../../components/ui/Button";
 import { Table, type Column } from "../../components/ui/Table";
 import { t } from "../../i18n/es-EC";
-import { retrievalLabel } from "../../lib/labels";
+import { chunkingLabel, retrievalLabel } from "../../lib/labels";
 import { formatCi, formatLatency, formatMetric } from "../../lib/format";
 
 type SortKey = "ndcg" | "recall" | "mrr" | "precision" | "latency";
@@ -111,7 +111,7 @@ export function ComparisonTable({ result }: ComparisonTableProps) {
       header: t("experimentos.comparison.config"),
       render: (run) => (
         <div className="min-w-0" title={run.id}>
-          <span className="block truncate font-mono text-xs text-fg">{run.chunking}</span>
+          <span className="block truncate font-mono text-xs text-fg">{chunkingLabel(run.chunking)}</span>
           <span className="block truncate text-xs text-muted">
             {t("experimentos.comparison.configSummary", {
               retrieval: retrievalLabel(run.retrieval),

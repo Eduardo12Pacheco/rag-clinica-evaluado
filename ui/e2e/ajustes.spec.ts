@@ -78,7 +78,7 @@ test.describe("ajustes", () => {
     await login(page, "admin", E2E_PASSWORDS.admin);
     await page.getByRole("link", { name: "Ajustes" }).click();
     await page.getByRole("button", { name: "Descargar modelo (118 MB)" }).click();
-    await expect(page.getByText("Descargando… 50%")).toBeVisible();
+    await expect(page.getByText(/Descargando… 50\s*%/)).toBeVisible();
     await expect(page.getByText("Modelo verificado (SHA-256)").first()).toBeVisible();
   });
 

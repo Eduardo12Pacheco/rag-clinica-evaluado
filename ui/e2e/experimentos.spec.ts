@@ -27,15 +27,15 @@ test.describe("experimentos", () => {
     await expect(comparison.locator("tbody tr").first()).toHaveClass(/bg-accent-soft/);
 
     await expect(page.getByTestId("factor-plot-chunking")).toContainText(/IC (sin solape|se solapa)/);
-    await expect(page.getByTestId("factor-plot-chunking")).toContainText("fixed_400_80");
-    await expect(page.getByText("Referencia: markdown_600")).toBeVisible();
+    await expect(page.getByTestId("factor-plot-chunking")).toContainText("Fijo · 400/80");
+    await expect(page.getByText("Referencia: Markdown · 600")).toBeVisible();
     const deltaLabel = cards.getByText("Δ vs. configuración base");
     expect(await deltaLabel.evaluate((element) => getComputedStyle(element).whiteSpace)).toBe(
       "nowrap",
     );
 
     await comparison.getByRole("button", { name: /nDCG@5/ }).click();
-    await expect(comparison.locator("tbody tr").first()).toContainText("fixed_400_80");
+    await expect(comparison.locator("tbody tr").first()).toContainText("Fijo · 400/80");
     await expect(comparison.locator("tbody tr").first()).toContainText("Híbrido");
 
     await page.getByRole("combobox", { name: "Comparar con…" }).click();

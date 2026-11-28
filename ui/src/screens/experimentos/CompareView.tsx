@@ -71,13 +71,13 @@ export function CompareView({ result, compare }: CompareViewProps) {
     { key: "metric", header: t("experimentos.compare.metric"), render: (row) => row.label },
     {
       key: "a",
-      header: t("experimentos.compare.a", { name: best.id }),
+      header: t("experimentos.compare.a"),
       align: "right",
       render: (row) => (row.latency === true ? formatLatency(row.a) : formatMetric(row.a)),
     },
     {
       key: "b",
-      header: t("experimentos.compare.b", { name: compare.id }),
+      header: t("experimentos.compare.b"),
       align: "right",
       render: (row) => (row.latency === true ? formatLatency(row.b) : formatMetric(row.b)),
     },

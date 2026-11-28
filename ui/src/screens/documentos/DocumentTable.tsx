@@ -5,6 +5,7 @@ import { ShortId } from "../../components/ui/ShortId";
 import { Table, type Column } from "../../components/ui/Table";
 import { t } from "../../i18n/es-EC";
 import { formatDate } from "../../lib/format";
+import { sourceTypeLabel } from "../../lib/labels";
 
 interface DocumentTableProps {
   documents: DocumentSummary[];
@@ -39,7 +40,7 @@ export function DocumentTable({
             <span aria-hidden="true">·</span>
             <ClassificationBadge classification={row.classification} compact />
             <span aria-hidden="true">·</span>
-            <span>{row.source_type}</span>
+            <span>{sourceTypeLabel(row.source_type)}</span>
             <span aria-hidden="true">·</span>
             <span className="tabular-nums">
               {t("documentos.table.versionShort", { version: row.version })}

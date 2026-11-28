@@ -38,6 +38,34 @@ const PROVIDER_KEYS: Record<string, TranslationKey> = {
   fake: "common.provider.fake",
 };
 
+const CHUNKING_KEYS: Record<string, TranslationKey> = {
+  fixed: "common.chunking.fixed",
+  recursive: "common.chunking.recursive",
+  markdown: "common.chunking.markdown",
+};
+
+/** Human label for a chunker config id, e.g. markdown_600 -> "Markdown · 600". */
+export function chunkingLabel(value: string): string {
+  const [strategy, size, overlap] = value.split("_");
+  const key = strategy != null ? CHUNKING_KEYS[strategy] : undefined;
+  if (key == null || size == null) {
+    return value;
+  }
+  return overlap != null ? t(key, { size, overlap }) : t(key, { size });
+}
+
+const SOURCE_TYPE_KEYS: Record<string, TranslationKey> = {
+  markdown: "common.sourceType.markdown",
+  pdf: "common.sourceType.pdf",
+  html: "common.sourceType.html",
+  docx: "common.sourceType.docx",
+};
+
+export function sourceTypeLabel(value: string): string {
+  const key = SOURCE_TYPE_KEYS[value];
+  return key != null ? t(key) : value;
+}
+
 export function providerLabel(value: string): string {
   const key = PROVIDER_KEYS[value];
   return key != null ? t(key) : value;

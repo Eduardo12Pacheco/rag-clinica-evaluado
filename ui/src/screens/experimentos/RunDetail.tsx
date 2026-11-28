@@ -14,7 +14,7 @@ import { deltaTone, formatCi, formatMetric, formatSignedDelta } from "../../lib/
 import { CompareView } from "./CompareView";
 import { ComparisonTable } from "./ComparisonTable";
 import { FactorCharts } from "./FactorCharts";
-import { retrievalLabel } from "../../lib/labels";
+import { chunkingLabel, retrievalLabel } from "../../lib/labels";
 
 interface RunDetailProps {
   result: ExperimentResult | undefined;
@@ -100,13 +100,13 @@ export function RunDetail({ result, isLoading, error, running, onRetry }: RunDet
             className="mt-2 flex min-w-0 flex-wrap gap-1.5"
           >
             <Badge tone="accent" className="min-w-0 max-w-full">
-              <span className="min-w-0 truncate" title={best.chunking}>
-                {best.chunking}
+              <span className="min-w-0 truncate" title={chunkingLabel(best.chunking)}>
+                {chunkingLabel(best.chunking)}
               </span>
             </Badge>
             <Badge tone="neutral" className="min-w-0 max-w-full">
-              <span className="min-w-0 truncate" title={best.retrieval}>
-                {best.retrieval}
+              <span className="min-w-0 truncate" title={retrievalLabel(best.retrieval)}>
+                {retrievalLabel(best.retrieval)}
               </span>
             </Badge>
             <Badge
@@ -168,7 +168,7 @@ export function RunDetail({ result, isLoading, error, running, onRetry }: RunDet
                 .map((run) => ({
                   value: run.id,
                   label: t("experimentos.comparison.runOption", {
-                    chunking: run.chunking,
+                    chunking: chunkingLabel(run.chunking),
                     retrieval: retrievalLabel(run.retrieval),
                     rerank: run.rerank ? t("common.yes") : t("common.no"),
                     k: run.k,

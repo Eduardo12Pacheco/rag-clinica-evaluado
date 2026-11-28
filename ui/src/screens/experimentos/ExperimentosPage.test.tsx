@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 
 import { API_BASE, type ExperimentRunCell } from "../../api/types";
 import { t } from "../../i18n/es-EC";
+import { chunkingLabel } from "../../lib/labels";
 import { MOCK_EXPERIMENT_ITEM, MOCK_EXPERIMENT_RESULT } from "../../test/fixtures";
 import { renderScreen } from "../../test/render";
 import { server } from "../../test/setup";
@@ -22,7 +23,7 @@ function optionLabel(run: ExperimentRunCell): string {
         ? "playground.options.mode.vector"
         : "playground.options.mode.bm25";
   return t("experimentos.comparison.runOption", {
-    chunking: run.chunking,
+    chunking: chunkingLabel(run.chunking),
     retrieval: t(retrievalKey),
     rerank: run.rerank ? t("common.yes") : t("common.no"),
     k: run.k,
@@ -52,11 +53,11 @@ describe("ExperimentosPage", () => {
     const bodyRows = within(comparison).getAllByRole("row").slice(1);
     expect(bodyRows).toHaveLength(4);
     expect(bodyRows[0]).toHaveClass("bg-accent-soft");
-    expect(bodyRows[0]).toHaveTextContent(MOCK_EXPERIMENT_RESULT.best.run_id.split("|")[0] ?? "");
+    expect(bodyRows[0]).toHaveTextContent("Markdown · 600");
 
     await userEvent.click(within(comparison).getByRole("button", { name: /nDCG@5/ }));
     const reordered = within(comparison).getAllByRole("row").slice(1);
-    expect(reordered[0]).toHaveTextContent("fixed_400_80");
+    expect(reordered[0]).toHaveTextContent("Fijo · 400/80");
     expect(reordered[0]).toHaveTextContent(t("playground.options.mode.hybrid"));
   });
 
@@ -83,11 +84,11 @@ describe("ExperimentosPage", () => {
     renderPage();
     await screen.findByTestId("experiment-detail");
     const chunking = screen.getByTestId("factor-plot-chunking");
-    expect(chunking).toHaveTextContent("markdown_600");
-    expect(chunking).toHaveTextContent("fixed_400_80");
+    expect(chunking).toHaveTextContent("Markdown · 600");
+    expect(chunking).toHaveTextContent("Fijo · 400/80");
     expect(chunking).toHaveTextContent(t("experimentos.charts.noOverlap"));
     expect(
-      screen.getByText(t("experimentos.charts.reference", { level: "markdown_600" })),
+      screen.getByText(t("experimentos.charts.reference", { level: "Markdown · 600" })),
     ).toBeInTheDocument();
     expect(screen.getByText(t("experimentos.stat.delta"))).toHaveClass("whitespace-nowrap");
   });
@@ -96,8 +97,8 @@ describe("ExperimentosPage", () => {
     renderPage();
     await screen.findByTestId("experiment-detail");
     const chips = screen.getByTestId("best-config-chips");
-    expect(chips).toHaveTextContent("markdown_600");
-    expect(chips).toHaveTextContent("bm25");
+    expect(chips).toHaveTextContent("Markdown · 600");
+    expect(chips).toHaveTextContent("BM25");
     expect(chips).toHaveTextContent(t("common.no"));
     expect(chips).toHaveTextContent("k=5");
     expect(chips).not.toHaveTextContent(MOCK_EXPERIMENT_RESULT.best.run_id);

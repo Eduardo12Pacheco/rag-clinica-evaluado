@@ -107,7 +107,7 @@ describe("DocumentosPage", () => {
     const row = within(table).getAllByRole("row")[1] as HTMLElement;
     const meta = within(row).getByTestId("document-meta");
     expect(meta).toHaveTextContent(t("badge.classification.public"));
-    expect(meta).toHaveTextContent("markdown");
+    expect(meta).toHaveTextContent("Markdown");
     expect(meta).toHaveTextContent(t("documentos.table.versionShort", { version: PUBLIC_DOCUMENT.version }));
     expect(meta).toHaveTextContent(t("badge.status.active"));
     expect(meta).toHaveTextContent("servicio…");
@@ -304,6 +304,6 @@ describe("DocumentViewerPage", () => {
     await screen.findByTestId("document-viewer");
     await userEvent.click(screen.getByRole("tab", { name: t("documentos.viewer.versions") }));
     expect(await screen.findByText(t("documentos.viewer.versions.current"))).toBeInTheDocument();
-    expect(screen.getByText("markdown")).toBeInTheDocument();
+    expect(screen.getByText("Markdown")).toBeInTheDocument();
   });
 });
