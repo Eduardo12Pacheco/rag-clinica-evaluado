@@ -125,6 +125,67 @@ def test_requery_expands_documented_synonyms() -> None:
     assert "brackets" in value.queries[0]
 
 
+def test_generate_deduplicates_redundant_sentences_across_chunks() -> None:
+    model = HeuristicChatModel()
+    context = [
+        {
+            "n": 1,
+            "source": "Servicios y precios",
+            "text": "Limpieza dental (profilaxis): 45 minutos, $40.00.",
+        },
+        {
+            "n": 2,
+            "source": "Especialistas",
+            "text": (
+                "La limpieza dental y la extracción simple pueden realizarlas la "
+                "Dra. Valeria Mendoza o la Dra. Lucía Paredes."
+            ),
+        },
+        {
+            "n": 3,
+            "source": "Preguntas frecuentes",
+            "text": "La limpieza dental (profilaxis) cuesta $40.00 y dura 45 minutos.",
+        },
+    ]
+    value = model.complete_json(
+        _request(
+            LlmTask.GENERATE,
+            GenerateOut,
+            {
+                "question": "¿Cuánto cuesta la limpieza dental?",
+                "context": context,
+                "feedback": None,
+            },
+        )
+    ).value
+
+    assert value.answer.count("$40.00") == 1
+    assert "pueden realizarlas la Dra. Valeria Mendoza" in value.answer
+    assert "cuesta $40.00 y dura 45 minutos" not in value.answer
+
+
+def test_generate_keeps_similar_sentences_with_different_numbers() -> None:
+    model = HeuristicChatModel()
+    context = [
+        {"n": 1, "source": "Precios", "text": "Limpieza dental: 45 minutos, $40.00."},
+        {"n": 2, "source": "Precios", "text": "Valoración de implante: 45 minutos, $40.00."},
+    ]
+    value = model.complete_json(
+        _request(
+            LlmTask.GENERATE,
+            GenerateOut,
+            {
+                "question": "¿Cuánto cuestan la limpieza y la valoración de implante?",
+                "context": context,
+                "feedback": None,
+            },
+        )
+    ).value
+
+    assert "Limpieza dental" in value.answer
+    assert "Valoración de implante" in value.answer
+
+
 def test_generate_copies_sentences_with_citations_and_drops_feedback() -> None:
     model = HeuristicChatModel()
     context = [

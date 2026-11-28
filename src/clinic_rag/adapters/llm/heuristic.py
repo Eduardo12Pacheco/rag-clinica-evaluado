@@ -102,6 +102,8 @@ _CITATION_MARKER = re.compile(r"\[\d{1,2}(?:\s*,\s*\d{1,2})*\]")
 _NUMBER = re.compile(r"\$?\d+(?:[.,:]\d+)*%?")
 _TERMINAL = ".!?"
 MIN_HISTORY_CONTENT_TOKENS = 3
+REDUNDANT_NUMBER_JACCARD = 0.6
+REDUNDANT_TEXT_JACCARD = 0.8
 
 
 class DocumentFrequencySource(Protocol):
@@ -162,6 +164,46 @@ def _weighted_coverage(
 
 def _digits(text: str) -> set[str]:
     return {re.sub(r"\D", "", match) for match in _NUMBER.findall(text)}
+
+
+def _sentence_signature(sentence: str) -> tuple[frozenset[str], frozenset[str]]:
+    return frozenset(analyze(sentence)), frozenset(_digits(sentence))
+
+
+def _jaccard(left: frozenset[str], right: frozenset[str]) -> float:
+    if not left and not right:
+        return 1.0
+    union = left | right
+    return len(left & right) / len(union) if union else 0.0
+
+
+def _redundant(
+    signature: tuple[frozenset[str], frozenset[str]],
+    seen: Sequence[tuple[frozenset[str], frozenset[str]]],
+) -> bool:
+    """Near-duplicate sentences from different chunks must not repeat a fact.
+
+    Same numeric facts (e.g. ``45 minutos, $40.00``) are redundant from 0.6
+    token Jaccard; number-free paraphrases need 0.8 to avoid dropping a
+    different service that happens to share wording.
+    """
+    tokens, numbers = signature
+    if not tokens:
+        return False
+    for other_tokens, other_numbers in seen:
+        if (
+            numbers
+            and numbers == other_numbers
+            and _jaccard(tokens, other_tokens) >= REDUNDANT_NUMBER_JACCARD
+        ):
+            return True
+        if (
+            not numbers
+            and not other_numbers
+            and _jaccard(tokens, other_tokens) >= REDUNDANT_TEXT_JACCARD
+        ):
+            return True
+    return False
 
 
 def _next_word(after: str) -> str:
@@ -321,19 +363,32 @@ class HeuristicChatModel:
             return GenerateOut(answer=MSG_ABSTAIN).model_dump(mode="json")
         best = max(candidate[0] for candidate in candidates)
         threshold = best * self.config.generation_ratio
-        selected: list[tuple[int, int, str]] = []
+        selected: list[tuple[float, int, int, int, str]] = []
         per_chunk: dict[int, int] = {}
-        for score, rank, position, number, sentence in sorted(
-            candidates, key=lambda candidate: (-candidate[0], candidate[1], candidate[2])
-        ):
+        for candidate in sorted(candidates, key=lambda item: (-item[0], item[1], item[2])):
+            score, _rank, _position, number, _sentence = candidate
             if score < threshold or len(selected) >= self.config.max_generation_sentences:
                 break
             if per_chunk.get(number, 0) >= self.config.max_sentences_per_chunk:
                 continue
             per_chunk[number] = per_chunk.get(number, 0) + 1
-            selected.append((rank, position, _cite(sentence, number)))
-        selected.sort(key=lambda item: (item[0], item[1]))
-        return GenerateOut(answer=" ".join(part for _, _, part in selected)).model_dump(mode="json")
+            selected.append(candidate)
+        # A fact can appear in several retrieved chunks; keep the sentence from the
+        # best-ranked chunk and drop near-duplicates from the rest of the answer.
+        deduped: list[tuple[float, int, int, int, str]] = []
+        signatures: list[tuple[frozenset[str], frozenset[str]]] = []
+        for candidate in sorted(selected, key=lambda item: (item[1], item[2])):
+            signature = _sentence_signature(candidate[4])
+            if _redundant(signature, signatures):
+                continue
+            signatures.append(signature)
+            deduped.append(candidate)
+        cited = [
+            (rank, position, _cite(sentence, number))
+            for _score, rank, position, number, sentence in deduped
+        ]
+        cited.sort(key=lambda item: (item[0], item[1]))
+        return GenerateOut(answer=" ".join(part for _, _, part in cited)).model_dump(mode="json")
 
     def _judge_groundedness(self, request: JsonRequest[Any]) -> Mapping[str, Any]:
         verdicts: list[GroundednessVerdictOut] = []
