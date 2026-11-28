@@ -35,6 +35,8 @@ DB_OVERRIDABLE = frozenset(
 
 def _type_name(annotation: Any) -> str:
     text = inspect.formatannotation(annotation)
+    # Python 3.13 moved pathlib.Path into pathlib._local; render it as before.
+    text = text.replace("pathlib._local.", "pathlib.")
     return text.replace("pathlib.", "").replace("typing.", "").replace("|", "\\|")
 
 

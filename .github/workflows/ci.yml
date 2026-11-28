@@ -6,6 +6,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      update_visual_baselines:
+        description: "Regenerate the experimentos-detail visual baselines on this runner and upload them as an artifact"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -64,6 +69,10 @@ jobs:
   test:
     name: test (${{ matrix.os }}, Python ${{ matrix.python }})
     runs-on: ${{ matrix.os }}
+    env:
+      # Homebrew's Python is built with loadable SQLite extensions, which vec0 needs.
+      # The uv-managed macOS builds lack them, so macOS uses the Homebrew interpreter.
+      UV_PYTHON_PREFERENCE: ${{ matrix.os == 'macos-15' && 'only-system' || 'managed' }}
     strategy:
       fail-fast: false
       matrix:
@@ -83,14 +92,19 @@ jobs:
           version: "0.13.9"
           enable-cache: true
           python-version: ${{ matrix.python }}
+      - name: Put Homebrew Python first on macOS
+        if: matrix.os == 'macos-15'
+        run: |
+          brew install "python@${{ matrix.python }}"
+          echo "$(brew --prefix "python@${{ matrix.python }}")/bin" >> "$GITHUB_PATH"
       - name: Install dependencies
-        run: uv sync --frozen --all-extras --group dev
+        run: uv sync --python ${{ matrix.python }} --frozen --all-extras --group dev
       - name: Run tests with coverage
         if: matrix.os == 'ubuntu-24.04' && matrix.python == '3.12'
-        run: uv run pytest -m "not e2e and not docker and not model" -q --cov --cov-report=term --cov-fail-under=85
+        run: uv run --python ${{ matrix.python }} pytest -m "not e2e and not docker and not model" -q -rs --cov --cov-report=term --cov-fail-under=85
       - name: Run tests
         if: matrix.os != 'ubuntu-24.04' || matrix.python != '3.12'
-        run: uv run pytest -m "not e2e and not docker and not model" -q
+        run: uv run --python ${{ matrix.python }} pytest -m "not e2e and not docker and not model" -q -rs
 
   eval-gate:
     name: eval-gate
@@ -160,7 +174,20 @@ jobs:
       - name: Install Chromium
         run: pnpm --dir ui exec playwright install --with-deps chromium
       - name: Playwright suite
+        if: ${{ !inputs.update_visual_baselines }}
         run: pnpm --dir ui e2e
+      - name: Regenerate experimentos-detail baselines on this runner
+        if: inputs.update_visual_baselines
+        run: >-
+          pnpm --dir ui exec playwright test --config e2e/playwright.config.ts
+          --project=readonly -g "experimentos detail" --update-snapshots
+      - name: Upload regenerated baselines
+        if: inputs.update_visual_baselines
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: visual-baselines
+          path: ui/e2e/__screenshots__/visual.spec.ts/experimentos-detail-*.png
+          if-no-files-found: error
       - name: Upload Playwright report
         if: failure()
         uses: actions/upload-artifact@v7.0.2
@@ -257,6 +284,10 @@ jobs:
     name: binary-smoke (${{ matrix.os }})
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ${{ matrix.os }}
+    env:
+      # Same interpreter rule as the test job: the frozen bundle must come from a Python
+      # that can load vec0, or the smoke gate reports the brute-force fallback.
+      UV_PYTHON_PREFERENCE: ${{ matrix.os == 'macos-15' && 'only-system' || 'managed' }}
     strategy:
       fail-fast: false
       matrix:
@@ -279,16 +310,21 @@ jobs:
           node-version: 24
           cache: pnpm
           cache-dependency-path: ui/pnpm-lock.yaml
+      - name: Put Homebrew Python first on macOS
+        if: matrix.os == 'macos-15'
+        run: |
+          brew install "python@3.12"
+          echo "$(brew --prefix "python@3.12")/bin" >> "$GITHUB_PATH"
       - name: Install dependencies
-        run: uv sync --frozen --all-extras --group dev --group build
+        run: uv sync --python 3.12 --frozen --all-extras --group dev --group build
       - name: Resolve version
         id: meta
         shell: bash
         run: echo "version=$(uv run clinic-rag version)" >> "$GITHUB_OUTPUT"
       - name: Build the bundle
-        run: uv run --group build python scripts/build_bundle.py --version ${{ steps.meta.outputs.version }}
+        run: uv run --python 3.12 --group build python scripts/build_bundle.py --version ${{ steps.meta.outputs.version }}
       - name: Smoke-test the bundle
-        run: uv run python scripts/smoke_install.py dist/clinic-rag/clinic-rag --expect-version ${{ steps.meta.outputs.version }}
+        run: uv run python scripts/smoke_install.py dist/clinic-rag --expect-version ${{ steps.meta.outputs.version }}
       - name: Upload the bundle
         uses: actions/upload-artifact@v7.0.2
         with:

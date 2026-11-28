@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 from sqlalchemy import text
+from sqlalchemy.exc import OperationalError
 
 from clinic_rag.adapters.storage.engine import (
     create_checkpointer,
@@ -48,7 +49,8 @@ def test_load_vec_helper_works_or_falls_back(tmp_path: Path) -> None:
         if engine.info["vec_available"]:
             assert conn.exec_driver_sql("SELECT vec_version()").scalar_one().startswith("v")
         else:  # pragma: no cover - exercised only on interpreters without extension support
-            with pytest.raises(sqlite3.OperationalError):
+            # SQLAlchemy wraps the sqlite3 error, so the expected type is its OperationalError.
+            with pytest.raises(OperationalError):
                 conn.exec_driver_sql("SELECT vec_version()")
 
 

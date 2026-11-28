@@ -75,8 +75,10 @@ def _run_pyinstaller(dist: Path, work: Path) -> None:
     result = subprocess.run(command, cwd=PROJECT_ROOT, check=False)
     if result.returncode != 0:
         raise SystemExit(f"error: PyInstaller failed with exit code {result.returncode}")
-    if not (dist / BUNDLE_NAME / BUNDLE_NAME).is_file():
-        raise SystemExit(f"error: expected bundle executable at {dist / BUNDLE_NAME / BUNDLE_NAME}")
+    executable_name = f"{BUNDLE_NAME}.exe" if host_os() == "windows" else BUNDLE_NAME
+    executable = dist / BUNDLE_NAME / executable_name
+    if not executable.is_file():
+        raise SystemExit(f"error: expected bundle executable at {executable}")
 
 
 def _bundle_files(bundle: Path) -> list[tuple[Path, str]]:

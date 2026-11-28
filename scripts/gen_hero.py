@@ -206,7 +206,8 @@ def generate(out: Path) -> list[Path]:
     written: list[Path] = []
     for theme in THEMES:
         path = out / f"hero-{theme}.svg"
-        path.write_text(render_theme(theme), encoding="utf-8")
+        # Write bytes so the committed LF endings do not become CRLF on Windows.
+        path.write_bytes(render_theme(theme).encode("utf-8"))
         written.append(path)
     return written
 
