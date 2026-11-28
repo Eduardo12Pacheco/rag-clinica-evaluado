@@ -93,6 +93,7 @@ class IngestService:
         title: str | None = None,
         allow_flagged: bool = False,
         source_path: str | None = None,
+        clock: ClockPort | None = None,
     ) -> IngestOutcome:
         """Ingest raw bytes from one file and return its outcome."""
         if len(data) > MAX_FILE_BYTES:
@@ -110,7 +111,7 @@ class IngestService:
         resolved_title = self._resolve_title(title, parsed)
         resolved_doc_id = self._resolve_doc_id(doc_id, parsed, clean_name)
         digest = content_hash(resolved_classification, resolved_title, parsed.text)
-        now = iso_timestamp(self._clock.now())
+        now = iso_timestamp((clock or self._clock).now())
 
         document = self._store.get_document(resolved_doc_id)
         current = self._store.current_version(resolved_doc_id)
@@ -239,7 +240,7 @@ class IngestService:
             risk_flags=outcome.risk_flags,
         )
 
-    def ingest_path(
+    def ingest_path(  # noqa: PLR0913
         self,
         path: str | Path,
         *,
@@ -247,6 +248,7 @@ class IngestService:
         doc_id: str | None = None,
         title: str | None = None,
         allow_flagged: bool = False,
+        clock: ClockPort | None = None,
     ) -> IngestReport:
         """Ingest one file or a directory tree deterministically (sorted paths)."""
         source = Path(path)
@@ -278,6 +280,7 @@ class IngestService:
                     title=title if title is not None else sidecar.get("title"),
                     allow_flagged=allow_flagged,
                     source_path=str(file_path),
+                    clock=clock,
                 )
             except (ClinicRagError, OSError) as exc:
                 counts["failed"] += 1

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+from datetime import datetime
 from pathlib import Path
 
 from typer.testing import CliRunner
@@ -43,3 +45,17 @@ def test_seed_no_embed_still_reports_embedded_chunks(tmp_path: Path) -> None:
 
     assert result.exit_code == 0, result.stdout + str(result.exception)
     assert "embedded: 86" in result.stdout
+
+
+def test_seed_spreads_document_ingestion_times(tmp_path: Path) -> None:
+    first = _invoke(tmp_path, "seed")
+    second = _invoke(tmp_path, "seed")
+    documents = json.loads(_invoke(tmp_path, "docs", "list", "--json").stdout)
+
+    assert first.exit_code == 0, first.stdout + str(first.exception)
+    assert second.exit_code == 0, second.stdout + str(second.exception)
+    stamps = [datetime.fromisoformat(item["updated"]) for item in documents["items"]]
+    minutes = {stamp.strftime("%Y-%m-%dT%H:%M") for stamp in stamps}
+    assert len(minutes) == len(stamps), stamps
+    ordered = sorted(stamps)
+    assert ordered[-1] > ordered[0]

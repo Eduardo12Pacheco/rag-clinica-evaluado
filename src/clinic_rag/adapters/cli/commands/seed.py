@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import secrets
 import string
+from datetime import timedelta
 from pathlib import Path
 from typing import Annotated
 
@@ -15,6 +16,7 @@ from rich.table import Table
 import clinic_rag
 from clinic_rag.adapters.cli.commands._shared import ContainerFactory, merge_reports
 from clinic_rag.adapters.storage.auth_repo import ensure_demo_users
+from clinic_rag.adapters.storage.clock import SteppingClock
 from clinic_rag.application.ports import DocumentFilters
 from clinic_rag.domain.errors import ClinicRagError
 from clinic_rag.domain.models import Role
@@ -22,6 +24,7 @@ from clinic_rag.domain.models import Role
 console = Console(width=200)
 SAMPLE_DATA = Path(clinic_rag.__file__).parent / "sample_data"
 PASSWORD_ALPHABET = string.ascii_letters + string.digits
+DEMO_INGEST_STEP = timedelta(minutes=2)
 
 
 def demo_credentials() -> list[tuple[str, str]]:
@@ -45,6 +48,16 @@ def _demo_passwords_from_env() -> dict[str, str] | None:
     return parsed or None
 
 
+def _sample_document_count() -> int:
+    """Count the Markdown documents ``seed`` ingests (used to space demo times)."""
+    return sum(
+        1
+        for folder in ("kb", "kb-internal")
+        for path in (SAMPLE_DATA / folder).rglob("*.md")
+        if path.is_file()
+    )
+
+
 def register(app: typer.Typer, *, container: ContainerFactory) -> None:
     """Register the ``seed`` command on the root app."""
 
@@ -66,9 +79,14 @@ def register(app: typer.Typer, *, container: ContainerFactory) -> None:
         """Load the bundled public and internal knowledge base into this home."""
         try:
             with container(ctx) as instance:
+                document_count = _sample_document_count()
+                ingest_clock = SteppingClock(
+                    instance.clock.now() - DEMO_INGEST_STEP * (document_count - 1),
+                    DEMO_INGEST_STEP,
+                )
                 report = merge_reports(
-                    instance.ingest.ingest_path(SAMPLE_DATA / "kb"),
-                    instance.ingest.ingest_path(SAMPLE_DATA / "kb-internal"),
+                    instance.ingest.ingest_path(SAMPLE_DATA / "kb", clock=ingest_clock),
+                    instance.ingest.ingest_path(SAMPLE_DATA / "kb-internal", clock=ingest_clock),
                 )
                 embedded = instance.retrieval.ensure_embeddings() if not no_embed else 0
                 profile = instance.embeddings.profile

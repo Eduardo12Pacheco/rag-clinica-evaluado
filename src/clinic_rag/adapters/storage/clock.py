@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 from clinic_rag.domain.time import iso_timestamp
 
@@ -32,4 +32,23 @@ def frozen_clock() -> FrozenClock:
     return FrozenClock(datetime(2026, 12, 1, 14, 0, tzinfo=UTC))
 
 
-__all__ = ["FrozenClock", "SystemClock", "frozen_clock", "iso_timestamp"]
+class SteppingClock:
+    """Deterministic clock that advances a fixed step on every read.
+
+    Used by ``clinic-rag seed`` so the bundled demo documents carry plausible,
+    varied ingestion times (DESIGN §10 demo realism) while remaining reproducible
+    in their ordering and spacing.
+    """
+
+    def __init__(self, current: datetime, step: timedelta) -> None:
+        self._current = current
+        self._step = step
+
+    def now(self) -> datetime:
+        """Return the next instant of the sequence."""
+        value = self._current
+        self._current = self._current + self._step
+        return value
+
+
+__all__ = ["FrozenClock", "SteppingClock", "SystemClock", "frozen_clock", "iso_timestamp"]
