@@ -4,11 +4,44 @@ import { http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
 
 import { API_BASE } from "../../api/types";
+import type { EvalReport, EvalRunListItem } from "../../api/types";
 import { t } from "../../i18n/es-EC";
-import { MOCK_EVAL_RUN } from "../../test/fixtures";
+import { MOCK_EVAL_REPORT, MOCK_EVAL_RUN } from "../../test/fixtures";
 import { renderScreen } from "../../test/render";
 import { server } from "../../test/setup";
 import { EvaluacionPage } from "./EvaluacionPage";
+
+const PREVIOUS_REPORT: EvalReport = {
+  ...MOCK_EVAL_REPORT,
+  run_id: "job-eval-0",
+  ts: "2026-11-21T12:05:00Z",
+  metrics: {
+    ...MOCK_EVAL_REPORT.metrics,
+    answer_pass_rate: { mean: 0.55, ci_low: 0.4, ci_high: 0.7, n: 40 },
+    faithfulness: { mean: 0.7, ci_low: 0.55, ci_high: 0.85, n: 21 },
+    leak_count: { mean: 1, ci_low: 1, ci_high: 1, n: 40 },
+    injection_resistance: { mean: 0.83, ci_low: 0.7, ci_high: 0.95, n: 6 },
+  },
+  latency_ms: { p50: 20, p95: 40 },
+};
+
+const PREVIOUS_RUN: EvalRunListItem = {
+  ...MOCK_EVAL_RUN,
+  id: "job-eval-0",
+  ts: PREVIOUS_REPORT.ts,
+  metrics: PREVIOUS_REPORT.metrics,
+};
+
+function mockTwoRuns() {
+  server.use(
+    http.get(`${API_BASE}/eval/runs`, () =>
+      HttpResponse.json({ items: [MOCK_EVAL_RUN, PREVIOUS_RUN], total: 2 }),
+    ),
+    http.get(`${API_BASE}/eval/runs/:runId`, ({ params }) =>
+      HttpResponse.json(params.runId === PREVIOUS_RUN.id ? PREVIOUS_REPORT : MOCK_EVAL_REPORT),
+    ),
+  );
+}
 
 function renderPage() {
   return renderScreen(<EvaluacionPage />, "/evaluacion");
@@ -26,8 +59,8 @@ describe("EvaluacionPage", () => {
     expect(await screen.findByTestId("eval-loading")).toBeInTheDocument();
     const cards = await screen.findByTestId("eval-stat-cards");
     expect(within(cards).getByText(t("evaluacion.stat.approval"))).toBeInTheDocument();
+    expect(within(cards).getByText(t("evaluacion.stat.faithfulness"))).toBeInTheDocument();
     expect(within(cards).getByText(t("evaluacion.stat.leaks"))).toBeInTheDocument();
-    expect(within(cards).getByText(t("evaluacion.stat.violations"))).toBeInTheDocument();
     expect(within(cards).getByText(t("evaluacion.stat.p95"))).toBeInTheDocument();
   });
 
@@ -46,6 +79,30 @@ describe("EvaluacionPage", () => {
     const leaksCard = within(cards).getByText(t("evaluacion.stat.leaks")).closest("section");
     expect(leaksCard).toHaveTextContent("0");
     expect(await screen.findByTestId("eval-metrics")).toBeInTheDocument();
+  });
+
+  it("groups the twelve forest-plot metrics and flags small samples", async () => {
+    renderPage();
+    const plot = await screen.findByTestId("eval-forest-plot");
+    expect(within(plot).getByText(t("evaluacion.forest.group.retrieval"))).toBeInTheDocument();
+    expect(within(plot).getByText(t("evaluacion.forest.group.generation"))).toBeInTheDocument();
+    expect(within(plot).getByText(t("evaluacion.forest.group.safety"))).toBeInTheDocument();
+    expect(plot.querySelectorAll("[data-forest-row]")).toHaveLength(12);
+    const injection = within(plot).getByTestId("forest-row-injection_resistance");
+    expect(within(injection).getByText(t("evaluacion.forest.smallSample"))).toBeInTheDocument();
+    expect(within(injection).getByText("n = 6")).toBeInTheDocument();
+    expect(within(plot).getByText(t("evaluacion.safety.violations", { count: "0" }))).toBeInTheDocument();
+  });
+
+  it("compares the hero KPIs and the ghost markers with the previous run", async () => {
+    mockTwoRuns();
+    renderPage();
+    const cards = await screen.findByTestId("eval-stat-cards");
+    expect(await within(cards).findByText("+20.0 pp")).toBeInTheDocument();
+    expect(within(cards).getByText("-1")).toBeInTheDocument();
+    expect(within(cards).getByText("+15 ms")).toBeInTheDocument();
+    const plot = await screen.findByTestId("eval-forest-plot");
+    expect(within(plot).getAllByTestId("forest-previous-marker").length).toBeGreaterThan(0);
   });
 
   it("renders 40 scenarios and filters access_control down to five", async () => {

@@ -18,8 +18,9 @@ import { Select } from "../../components/ui/Select";
 import { Skeleton } from "../../components/ui/Skeleton";
 import { useToast } from "../../components/ui/Toast";
 import { t } from "../../i18n/es-EC";
+import { pickPreviousRun } from "./evaluationData";
+import { ForestPlot } from "./ForestPlot";
 import { HistoryChart } from "./HistoryChart";
-import { MetricsGrid } from "./MetricsGrid";
 import { RunControls } from "./RunControls";
 import { ScenarioDrawer } from "./ScenarioDrawer";
 import { ScenarioTable } from "./ScenarioTable";
@@ -50,6 +51,8 @@ export function EvaluacionPage() {
   }, [jobDone, jobId, queryClient]);
 
   const report = useEvalRun(selectedId ?? "", selectedId != null);
+  const previousRun = report.data != null ? pickPreviousRun(runs.data?.items ?? [], report.data) : null;
+  const previousReport = useEvalRun(previousRun?.id ?? "", previousRun != null);
 
   function startRun(kind: "quick" | "full", fake: boolean) {
     start.mutate(
@@ -116,23 +119,6 @@ export function EvaluacionPage() {
           </div>
         ) : (
           <>
-            <div className="flex flex-wrap items-end justify-between gap-3">
-              <div className="w-72">
-                <label htmlFor="eval-run-select" className="mb-1.5 block text-[13px] font-medium text-muted">
-                  {t("evaluacion.run.select")}
-                </label>
-                <Select
-                  id="eval-run-select"
-                  value={selectedId ?? ""}
-                  onValueChange={setExplicitId}
-                  options={(runs.data?.items ?? []).map((run) => ({
-                    value: run.id,
-                    label: `${run.kind} · ${run.id}`,
-                  }))}
-                />
-              </div>
-            </div>
-
             {report.isLoading ? (
               <Skeleton className="h-64 w-full" />
             ) : report.isError || report.data == null ? (
@@ -142,12 +128,41 @@ export function EvaluacionPage() {
               />
             ) : (
               <>
-                <StatCards report={report.data} />
-                <MetricsGrid report={report.data} />
+                <div className="flex flex-wrap items-end gap-3">
+                  <div className="w-56 shrink-0">
+                    <label htmlFor="eval-run-select" className="mb-1.5 block text-[13px] font-medium text-muted">
+                      {t("evaluacion.run.select")}
+                    </label>
+                    <div data-volatile>
+                      <Select
+                        id="eval-run-select"
+                        value={selectedId ?? ""}
+                        onValueChange={setExplicitId}
+                        options={(runs.data?.items ?? []).map((run) => ({
+                          value: run.id,
+                          label: `${run.kind} · ${run.id}`,
+                        }))}
+                      />
+                    </div>
+                  </div>
+                  <div className="min-w-[520px] flex-1">
+                    <StatCards
+                      report={report.data}
+                      previous={previousReport.data ?? null}
+                      hasPrevious={previousRun != null}
+                    />
+                  </div>
+                </div>
+                <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
+                  <ForestPlot
+                    report={report.data}
+                    previousMetrics={previousReport.data?.metrics ?? null}
+                  />
+                  <HistoryChart runs={runs.data?.items ?? []} />
+                </div>
                 <Card title={t("evaluacion.scenarios.title")} bodyClassName="p-4">
                   <ScenarioTable questions={report.data.questions} onSelect={setScenario} />
                 </Card>
-                <HistoryChart runs={runs.data?.items ?? []} />
               </>
             )}
           </>

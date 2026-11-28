@@ -36,14 +36,14 @@ export function HistoryChart({ runs }: HistoryChartProps) {
     }));
 
   return (
-    <Card title={t("evaluacion.history.title")} bodyClassName="p-4">
+    <Card title={t("evaluacion.history.title")} bodyClassName="p-4" className="h-full">
       {points.length === 0 ? (
         <p className="text-sm text-muted" data-testid="eval-history-empty">
           {t("evaluacion.history.empty")}
         </p>
       ) : (
         <div data-testid="eval-history-chart" data-volatile>
-          <div className="h-56 w-full" aria-hidden="true" inert>
+          <div className="h-64 w-full" aria-hidden="true" inert>
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={points} margin={{ top: 8, right: 12, bottom: 4, left: -16 }}>
                 <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
