@@ -98,9 +98,9 @@ export function DocumentosPage() {
               <Select
                 id="document-classification"
                 value={classification}
+                placeholder={t("documentos.filter.all")}
                 onValueChange={(value) => setClassification(value as "" | Classification)}
                 options={[
-                  { value: "", label: t("documentos.filter.all") },
                   { value: "public", label: t("badge.classification.public") },
                   { value: "internal", label: t("badge.classification.internal") },
                 ]}
@@ -116,9 +116,9 @@ export function DocumentosPage() {
               <Select
                 id="document-status"
                 value={status}
+                placeholder={t("documentos.filter.all")}
                 onValueChange={setStatus}
                 options={[
-                  { value: "", label: t("documentos.filter.all") },
                   { value: "active", label: t("badge.status.active") },
                   { value: "quarantined", label: t("badge.status.quarantined") },
                   { value: "deleted", label: t("badge.status.deleted") },

@@ -74,6 +74,18 @@ describe("DocumentosPage", () => {
     expect(await screen.findAllByTestId("table-loading")).not.toHaveLength(0);
   });
 
+  it("defaults the classification and status filters to Todas", async () => {
+    renderPage();
+    const classification = await screen.findByLabelText(t("documentos.filter.classification"));
+    const status = screen.getByLabelText(t("documentos.filter.status"));
+    expect(classification).toHaveTextContent(t("documentos.filter.all"));
+    expect(status).toHaveTextContent(t("documentos.filter.all"));
+
+    await userEvent.click(classification);
+    await userEvent.click(await screen.findByRole("option", { name: t("badge.classification.public") }));
+    expect(classification).toHaveTextContent(t("badge.classification.public"));
+  });
+
   it("renders 16 documents with exactly one internal lock badge", async () => {
     renderPage();
     const table = await screen.findByTestId("document-table");
