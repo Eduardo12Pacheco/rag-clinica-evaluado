@@ -6,7 +6,8 @@ import { Pane } from "../../components/ui/Pane";
 import { Skeleton } from "../../components/ui/Skeleton";
 import { t } from "../../i18n/es-EC";
 import { cn } from "../../components/ui/utils";
-import { formatRunDate } from "../formatMetrics";
+import { formatMetric, formatRunDate } from "../formatMetrics";
+import { metricLabel } from "../../lib/labels";
 
 interface RunListProps {
   runs: ExperimentListItem[];
@@ -85,8 +86,11 @@ export function RunList({
                   </span>
                 ) : null}
                 {run.summary?.best ? (
-                  <span className="mt-1 block truncate font-mono text-xs text-muted">
-                    {run.summary.best.metric} = {run.summary.best.value.toFixed(4)}
+                  <span className="mt-1 block truncate text-xs text-muted">
+                    {t("experimentos.detail.bestMetric", {
+                      metric: metricLabel(run.summary.best.metric),
+                      value: formatMetric(run.summary.best.value, 3),
+                    })}
                   </span>
                 ) : null}
               </button>
