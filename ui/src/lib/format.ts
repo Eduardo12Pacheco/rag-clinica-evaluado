@@ -116,10 +116,28 @@ export function formatLatency(value: number | null | undefined): string {
   if (!isValid(value)) {
     return "—";
   }
+  if (value > 0 && value < 1) {
+    return "<1 ms";
+  }
   if (Math.abs(value) < 1_000) {
     return `${formatNumber(Math.round(value), 0)} ms`;
   }
   return `${formatNumber(value / 1_000, 1)} s`;
+}
+
+/**
+ * Trace-step durations keep sub-second detail instead of collapsing to "<1 s".
+ * A zero measurement is not a duration and renders as an em dash.
+ */
+export function formatTraceDuration(value: number | null | undefined): string {
+  if (!isValid(value) || value <= 0) {
+    return "—";
+  }
+  if (value >= 1_000) {
+    return formatDuration(value);
+  }
+  const digits = value >= 10 ? 1 : 2;
+  return `${formatNumber(value, digits)} ms`;
 }
 
 /** Event durations: "<1 s", "12 s", "4 min 05 s", "2 h 15 min" (DESIGN §9). */

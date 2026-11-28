@@ -7,8 +7,9 @@ import { ErrorBanner } from "../../components/ui/ErrorBanner";
 import { Skeleton } from "../../components/ui/Skeleton";
 import { Table, type Column } from "../../components/ui/Table";
 import { t } from "../../i18n/es-EC";
-import { channelLabel, llmTaskLabel } from "../../lib/labels";
-import { formatDate, formatDuration, formatLatency } from "../../lib/format";
+import { channelLabel, llmTaskLabel, traceNodeSummary, traceRetrievalSummary } from "../../lib/labels";
+import { formatDate, formatLatency, formatTraceDuration } from "../../lib/format";
+import { TechnicalDetails } from "../../components/ui/TechnicalDetails";
 
 interface TraceDetailProps {
   trace: TraceRecord | undefined;
@@ -25,17 +26,11 @@ interface LlmCallRow {
   latency_ms: number;
 }
 
-function summaryText(summary: Record<string, unknown>): string {
-  return Object.entries(summary)
-    .map(([key, value]) => `${key}: ${String(value)}`)
-    .join(" · ");
-}
-
 function asSteps(trace: TraceRecord): TraceStep[] {
   return (trace.data.nodes ?? []).map((node) => ({
     node: node.node,
     duration_ms: node.duration_ms,
-    summary: summaryText(node.summary ?? {}),
+    summary: traceNodeSummary(node.node, node.summary),
     data: node.summary ?? {},
   }));
 }
@@ -119,7 +114,7 @@ export function TraceDetail({ trace, isLoading, error, onRetry }: TraceDetailPro
           <div>
             <dt>{t("trazas.detail.duration")}</dt>
             <dd className="font-mono tabular-nums text-fg">
-              {formatDuration(trace.duration_ms)}
+              {formatTraceDuration(trace.duration_ms)}
             </dd>
           </div>
           <div>
@@ -142,8 +137,9 @@ export function TraceDetail({ trace, isLoading, error, onRetry }: TraceDetailPro
         {retrievalCalls.length > 0 ? (
           <ul className="mt-2 space-y-1">
             {retrievalCalls.map((call, index) => (
-              <li key={index} className="font-mono text-xs text-muted">
-                {JSON.stringify(call)}
+              <li key={index} className="text-xs text-muted">
+                <span>{traceRetrievalSummary(call)}</span>
+                <TechnicalDetails data={call} />
               </li>
             ))}
           </ul>

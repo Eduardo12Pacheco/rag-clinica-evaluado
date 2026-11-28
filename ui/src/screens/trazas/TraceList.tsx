@@ -6,7 +6,7 @@ import { Pane } from "../../components/ui/Pane";
 import { Skeleton } from "../../components/ui/Skeleton";
 import { t } from "../../i18n/es-EC";
 import { cn } from "../../components/ui/utils";
-import { formatDate, formatDuration } from "../../lib/format";
+import { formatDate, formatTraceDuration } from "../../lib/format";
 
 interface TraceListProps {
   traces: TraceRecord[];
@@ -69,7 +69,7 @@ export function TraceList({
                 <span className="mt-0.5 flex items-center justify-between text-xs text-muted">
                   <span>{t(`playground.role.${trace.role}`)}</span>
                   <span className="font-mono tabular-nums">
-                    {formatDuration(trace.duration_ms)}
+                    {formatTraceDuration(trace.duration_ms)}
                   </span>
                 </span>
               </button>

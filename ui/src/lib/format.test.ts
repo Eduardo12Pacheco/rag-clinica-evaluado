@@ -14,6 +14,7 @@ import {
   formatSignedDelta,
   formatSignedMilliseconds,
   formatSignedPercentPoints,
+  formatTraceDuration,
   formatTime,
   NBSP,
 } from "./format";
@@ -65,7 +66,17 @@ describe("shared es-EC formats (DESIGN §10)", () => {
     expect(formatLatency(420)).toBe("420 ms");
     expect(formatLatency(1_200)).toBe("1,2 s");
     expect(formatLatency(14_467.5)).toBe("14,5 s");
+    expect(formatLatency(0.42)).toBe("<1 ms");
     expect(formatLatency(undefined)).toBe("—");
+  });
+
+  it("formats trace durations in milliseconds without losing sub-second detail", () => {
+    expect(formatTraceDuration(0)).toBe("—");
+    expect(formatTraceDuration(0.039)).toBe("0,04 ms");
+    expect(formatTraceDuration(10.43)).toBe("10,4 ms");
+    expect(formatTraceDuration(56.7)).toBe("56,7 ms");
+    expect(formatTraceDuration(1_500)).toBe("2 s");
+    expect(formatTraceDuration(undefined)).toBe("—");
   });
 
   it("formats event durations with the DESIGN §9 unit ladder", () => {

@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
 
@@ -21,6 +21,24 @@ describe("TrazasPage", () => {
     expect(within(detail).getAllByText(t("traza.task.generate")).length).toBeGreaterThan(0);
     expect(within(detail).getAllByText("generate").length).toBeGreaterThan(0);
     expect(within(detail).getByText(t("trazas.detail.retrievalCalls", { count: 1 }))).toBeInTheDocument();
+  });
+
+  it("humanises node summaries and hides raw JSON until expanded", async () => {
+    renderRoutes("/trazas/run-1");
+    const detail = await screen.findByTestId("trace-detail");
+
+    expect(within(detail).getByText("Pregunta de 34 caracteres")).toBeInTheDocument();
+    expect(within(detail).getByText("Sin bloqueos")).toBeInTheDocument();
+    expect(within(detail).getByText("5 fragmentos para «limpieza dental»")).toBeInTheDocument();
+    expect(within(detail).getByText("Respondida · 1 de 1 oración respaldada")).toBeInTheDocument();
+    expect(detail.textContent).not.toContain("question_length");
+    expect(detail.textContent).not.toContain("returned");
+    expect(detail.textContent).not.toContain("rule:");
+    expect(detail.textContent).not.toContain('{"query"');
+
+    const timeline = within(detail).getByTestId("trace-timeline");
+    fireEvent.click(within(timeline).getAllByRole("button", { name: "Detalles técnicos" })[0]!);
+    expect(within(timeline).getByText(/"question_length": 34/)).toBeInTheDocument();
   });
 
   it("selects the newest trace when no deep link is present", async () => {
