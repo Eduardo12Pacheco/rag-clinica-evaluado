@@ -27,9 +27,14 @@ test.describe("evaluacion", () => {
     const cards = page.getByTestId("eval-stat-cards");
     await expect(cards).toBeVisible({ timeout: 60_000 });
     await expect(cards.getByText("Tasa de aprobación")).toBeVisible();
+    await expect(cards.getByText("Fidelidad")).toBeVisible();
     const leaks = cards.getByText("Fugas").locator("..").locator("..");
     await expect(leaks).toContainText("0");
     await expect(page.getByTestId("eval-metrics")).toBeVisible();
+    const plot = page.getByTestId("eval-forest-plot");
+    await expect(plot.getByText("Recuperación")).toBeVisible();
+    await expect(plot.getByText("Seguridad y abstención")).toBeVisible();
+    await expect(plot.locator("[data-forest-row]")).toHaveCount(12);
 
     const table = page.getByTestId("scenario-table");
     await expect(table.locator("tbody tr")).toHaveCount(40);
