@@ -71,7 +71,6 @@ export function TopBar({ theme, onToggleTheme, onOpenPalette }: TopBarProps) {
       <button
         type="button"
         data-testid="command-trigger"
-        aria-label={t("search.placeholder")}
         className="absolute left-1/2 top-1/2 flex h-9 w-[min(420px,36vw)] -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-[var(--radius-sm)] border border-border bg-surface-2 px-3 text-sm text-subtle hover:border-accent"
         onClick={onOpenPalette}
       >
@@ -118,18 +117,17 @@ export function TopBar({ theme, onToggleTheme, onOpenPalette }: TopBarProps) {
           <DropdownMenu.Trigger asChild>
             <button
               type="button"
-              aria-label={`${displayName} — ${t("user.menu")}`}
               className="inline-flex h-9 items-center gap-2 rounded-[var(--radius-sm)] px-2 text-sm text-fg hover:bg-surface-2"
             >
               <span
                 data-testid="user-avatar"
-                aria-hidden="true"
                 className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-accent-soft text-xs font-semibold text-accent"
               >
                 {initial}
               </span>
               <span className="hidden max-w-[140px] truncate sm:inline">{displayName}</span>
               <ChevronDown size={16} aria-hidden="true" className="text-muted" />
+              <span className="sr-only">{t("user.menu")}</span>
             </button>
           </DropdownMenu.Trigger>
           <DropdownMenu.Portal>

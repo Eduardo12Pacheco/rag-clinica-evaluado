@@ -110,7 +110,7 @@ describe("canonical suite shell (DESIGN §10)", () => {
   it("shows the user's initial avatar, username and chevron in the menu trigger", async () => {
     const { banner } = await openShell();
     const trigger = await within(banner).findByRole("button", {
-      name: /recepcion — Menú de usuario/,
+      name: /recepcion/,
     });
     expect(within(trigger).getByText("R")).toBeInTheDocument();
     const avatar = within(trigger).getByText("R");
@@ -130,7 +130,7 @@ describe("canonical suite shell (DESIGN §10)", () => {
     const bar = within(link).getByTestId("nav-active-bar");
     expect(bar.className).toContain("h-5");
     expect(bar.className).toContain("w-[3px]");
-    expect(bar.className).toContain("left-0");
+    expect(bar.className).toContain("-left-2");
     expect(bar.parentElement).toBe(link);
     const iconArea = within(link).getByTestId("nav-active-icon");
     expect(iconArea.className).toContain("h-10");

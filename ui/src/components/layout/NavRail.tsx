@@ -10,7 +10,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { NavLink } from "react-router";
+import { Link, useMatch } from "react-router";
 
 import { t, type TranslationKey } from "../../i18n/es-EC";
 import { Tooltip } from "../ui/Tooltip";
@@ -42,43 +42,38 @@ interface NavRailProps {
 
 function NavItemRow({ item, expanded }: { item: NavItem; expanded: boolean }) {
   const Icon = item.icon;
+  const isActive = useMatch({ path: item.to, end: item.end ?? false }) != null;
   const link = (
-    <NavLink
+    <Link
       to={item.to}
-      end={item.end}
-      className={({ isActive }) =>
-        cn(
-          "relative flex h-11 items-center rounded-[var(--radius-sm)] text-muted transition-colors",
-          expanded ? "w-full px-0" : "w-full justify-center",
-          isActive && "text-accent",
-        )
-      }
-    >
-      {({ isActive }) => (
-        <>
-          {isActive ? (
-            <span
-              data-testid="nav-active-bar"
-              aria-hidden="true"
-              className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r bg-accent"
-            />
-          ) : null}
-          <span
-            data-testid={isActive ? "nav-active-icon" : undefined}
-            className={cn(
-              "flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] transition-colors",
-              expanded ? "ml-0" : "mx-auto",
-              isActive ? "bg-accent-soft text-accent" : "group-hover:bg-surface-2",
-            )}
-          >
-            <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
-          </span>
-          <span className={cn("truncate text-sm", expanded ? "ml-2" : "sr-only")}>
-            {t(item.labelKey)}
-          </span>
-        </>
+      aria-current={isActive ? "page" : undefined}
+      className={cn(
+        "relative flex h-11 items-center rounded-[var(--radius-sm)] text-muted transition-colors",
+        expanded ? "w-full px-0" : "w-full justify-center",
+        isActive && "text-accent",
       )}
-    </NavLink>
+    >
+      {isActive ? (
+        <span
+          data-testid="nav-active-bar"
+          aria-hidden="true"
+          className="absolute -left-2 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r bg-accent"
+        />
+      ) : null}
+      <span
+        data-testid={isActive ? "nav-active-icon" : undefined}
+        className={cn(
+          "flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] transition-colors",
+          expanded ? "ml-0" : "mx-auto",
+          isActive ? "bg-accent-soft text-accent" : "group-hover:bg-surface-2",
+        )}
+      >
+        <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
+      </span>
+      <span className={cn("truncate text-sm", expanded ? "ml-2" : "sr-only")}>
+        {t(item.labelKey)}
+      </span>
+    </Link>
   );
   return (
     <li className="group">

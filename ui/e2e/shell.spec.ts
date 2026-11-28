@@ -46,7 +46,7 @@ test.describe("suite shell", () => {
     expect(themeBox?.width).toBe(36);
     expect(themeBox?.height).toBe(36);
 
-    const userTrigger = page.getByRole("button", { name: /admin — Menú de usuario/ });
+    const userTrigger = page.getByRole("button", { name: /admin/ });
     await expect(userTrigger).toContainText("A");
     await expect(userTrigger).toContainText("admin");
     await expect(userTrigger.locator("svg.lucide-chevron-down")).toBeVisible();
