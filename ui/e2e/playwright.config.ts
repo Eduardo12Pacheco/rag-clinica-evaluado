@@ -32,7 +32,7 @@ export default defineConfig({
     },
     {
       name: "capture",
-      testMatch: ["capture.spec.ts"],
+      testMatch: ["capture.spec.ts", "demo.spec.ts"],
     },
     {
       name: "behavior",

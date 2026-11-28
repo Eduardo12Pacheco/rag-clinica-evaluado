@@ -38,3 +38,14 @@ def test_capture_spec_title_carries_the_tag() -> None:
 def test_capture_media_uses_the_opt_in_script() -> None:
     script = (ROOT / "scripts" / "capture_media.py").read_text(encoding="utf-8")
     assert '"capture"' in script
+
+
+def test_demo_video_is_a_dedicated_signature_flow_capture() -> None:
+    spec = (UI / "e2e" / "demo.spec.ts").read_text(encoding="utf-8")
+    config = (UI / "e2e" / "playwright.config.ts").read_text(encoding="utf-8")
+    script = (ROOT / "scripts" / "capture_media.py").read_text(encoding="utf-8")
+    assert "@capture" in spec
+    assert "Fuente 1: Servicios y precios" in spec
+    assert "demo-signature.webm" in spec
+    assert "demo.spec.ts" in config
+    assert "demo-signature.webm" in script

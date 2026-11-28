@@ -23,6 +23,18 @@ test.describe("playground", () => {
     await login(page, "recepcion", E2E_PASSWORDS.recepcion);
     await ask(page, LIMPIEZA);
 
+    const options = page.getByRole("button", { name: "Opciones" });
+    await expect(options).toHaveClass(/h-9/);
+    await options.hover();
+    await expect(page.getByRole("tooltip")).toContainText("Opciones");
+
+    await expect(page.getByRole("button", { name: "¿Cuál es la política de cancelación?" })).toHaveCount(0);
+    await page.getByRole("button", { name: "Más ejemplos" }).click();
+    await page.getByRole("menuitem", { name: "¿Cuál es la política de cancelación?" }).click();
+    await expect(page.getByRole("textbox", { name: "Pregunta", exact: true })).toHaveValue(
+      "¿Cuál es la política de cancelación?",
+    );
+
     const answer = page.getByTestId("answer-text");
     await expect(answer).toContainText("$40.00");
     await expect(answer).toContainText("[1]");

@@ -7,13 +7,11 @@ import { E2E_PASSWORDS } from "./config";
 
 const REPO_ROOT = resolve(fileURLToPath(new URL(".", import.meta.url)), "..", "..");
 const SHOTS = resolve(REPO_ROOT, "docs", "assets", "screenshots");
-const VIDEO = resolve(REPO_ROOT, "ui", "test-results", "capture-demo.webm");
 const LIMPIEZA = "¿Cuánto cuesta la limpieza dental?";
 
 test.use({
   viewport: { width: 1440, height: 900 },
   deviceScaleFactor: 2,
-  video: { mode: "on", size: { width: 1440, height: 900 } },
 });
 
 async function shot(page: import("@playwright/test").Page, name: string, theme: string) {
@@ -61,7 +59,7 @@ async function appShots(page: import("@playwright/test").Page, theme: string) {
   await shot(page, "ajustes", theme);
 }
 
-test("@capture captures every screen in both themes and records the demo video", async ({
+test("@capture captures every screen in both themes", async ({
   page,
 }) => {
   test.setTimeout(180_000);
@@ -87,10 +85,5 @@ test("@capture captures every screen in both themes and records the demo video",
   await setTheme(page, "dark");
   await appShots(page, "dark");
 
-  const video = page.video();
   await page.close();
-  if (video != null) {
-    mkdirSync(resolve(REPO_ROOT, "ui", "test-results"), { recursive: true });
-    await video.saveAs(VIDEO);
-  }
 });
