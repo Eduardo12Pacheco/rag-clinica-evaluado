@@ -1,10 +1,14 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  deltaToneFor,
   formatMilliseconds,
   formatMetric,
   formatPercent,
+  formatSignedCountDelta,
   formatSignedDelta,
+  formatSignedMilliseconds,
+  formatSignedPercentPoints,
 } from "./formatMetrics";
 
 describe("formatMetrics", () => {
@@ -27,5 +31,22 @@ describe("formatMetrics", () => {
     expect(formatPercent(undefined)).toBe("—");
     expect(formatSignedDelta(0.0212)).toBe("+0.0212");
     expect(formatSignedDelta(-0.0002)).toBe("-0.0002");
+  });
+
+  it("formats previous-run deltas with a single unit", () => {
+    expect(formatSignedPercentPoints(2.42)).toBe("+2.4 pp");
+    expect(formatSignedPercentPoints(-0.04)).toBe("0.0 pp");
+    expect(formatSignedMilliseconds(-12.4)).toBe("-12 ms");
+    expect(formatSignedMilliseconds(0.2)).toBe("0 ms");
+    expect(formatSignedCountDelta(1)).toBe("+1");
+    expect(formatSignedCountDelta(-2)).toBe("-2");
+    expect(formatSignedCountDelta(0)).toBe("0");
+  });
+
+  it("tones deltas according to whether higher or lower is better", () => {
+    expect(deltaToneFor(0.02, "higher")).toBe("success");
+    expect(deltaToneFor(0.02, "lower")).toBe("danger");
+    expect(deltaToneFor(-0.02, "lower")).toBe("success");
+    expect(deltaToneFor(0, "higher")).toBe("muted");
   });
 });
