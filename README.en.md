@@ -55,7 +55,7 @@ The numbers below are generated from `evals/results/*.json`; they are never type
 | p95 latency (ms) | 71648.4 | 134 |
 <!-- metrics:end -->
 
-> **v0.1.0 release pending.** The install commands in this section point to a release that does not exist yet. Until it is published, install from source:
+> **v0.1.0 release published.** Use the installers in this section or install from source:
 
 ```bash
 git clone https://github.com/Eduardo12Pacheco/rag-clinica-evaluado && cd rag-clinica-evaluado
@@ -155,8 +155,7 @@ Captured by `scripts/capture_media.py` from the real app with fake models; the G
 - Fake models are heuristics tuned on the same set: their numbers gate pipeline regressions, not product quality.
 - Real-model numbers come from a single machine (RTX 4060 8 GB) on one date; real models are not bundled.
 - BM25 is lexical for Spanish; paraphrases depend on the embedder. The ONNX reranker is optional and downloaded on demand.
-- The Windows and macOS bundles were never built in this round (no CI runner was available); only the Linux x64 bundle was built and validated locally.
-- **v0.1.0 release pending:** GitHub Actions refuses to start jobs due to an account billing lock, so the three-OS matrix and the release publication could not be verified.
+- The Linux x64, macOS arm64 and Windows x64 bundles are built and tested in CI (bundle and installer smoke on all three systems).
 - The assistant does not serve patient channels: it is the knowledge service that the WhatsApp, voice and email repositories could call.
 
 ## License
