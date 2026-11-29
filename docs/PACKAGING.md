@@ -207,8 +207,6 @@ publica el release con `gh release create`.
   Log del plan, no se estiman.
 - La UI debe construirse antes del bundle; el script la construye si falta el
   `index.html`.
-- **Release v0.1.0 pendiente de verificación externa:** al cierre de esta ronda
-  GitHub Actions no inició ningún job por un bloqueo de facturación de la
-  cuenta; los bundles de Windows/macOS y la publicación del release no se
-  pudieron verificar. Los artefactos Linux sí se construyeron y probaron
-  localmente.
+- **Release v0.1.0 publicada:** CI construye y prueba los bundles de Linux x64,
+  macOS arm64 y Windows x64 en sus propios runners. En macOS el job usa el
+  Python de Homebrew, que puede cargar la extensión `vec0` de sqlite-vec.
