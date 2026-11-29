@@ -150,27 +150,29 @@ def test_readme_shows_the_citation_source_capture() -> None:
         assert "docs/assets/screenshots/playground-cita-dark.png" in text
 
 
-def test_readme_declares_the_pending_release_above_the_quickstart() -> None:
+def test_readme_declares_the_published_release_above_the_quickstart() -> None:
     cases = (
-        (README, "## Inicio rápido", "pendiente"),
-        (README_EN, "## Quickstart", "pending"),
+        (README, "## Inicio rápido", "publicada"),
+        (README_EN, "## Quickstart", "published"),
     )
-    for path, heading, pending in cases:
+    for path, heading, status in cases:
         text = path.read_text(encoding="utf-8")
         block = _lines_before(text, heading)
-        assert "v0.1.0" in block, f"{path.name}: the pending release note is missing"
-        assert pending in block.lower(), f"{path.name}: the note must say the release is {pending}"
+        assert "v0.1.0" in block, f"{path.name}: the release note is missing"
+        assert status in block.lower(), f"{path.name}: the note must say the release is {status}"
         assert "uv sync --all-extras --group dev" in block, (
             f"{path.name}: the from-source command must be given above the quickstart"
         )
 
 
-def test_limitations_state_windows_and_macos_bundles_were_never_built() -> None:
+def test_limitations_state_the_ci_built_bundles() -> None:
     spanish = README.read_text(encoding="utf-8").split("## Limitaciones", 1)[1]
     spanish = spanish.split("\n## ", 1)[0]
-    assert "Windows y macOS" in spanish
-    assert "no se construyeron" in spanish
+    assert "no se construyeron" not in spanish
+    assert "pendiente" not in spanish.lower()
+    assert "macOS arm64 y Windows x64 se construyen y prueban en CI" in spanish
     english = README_EN.read_text(encoding="utf-8").split("## Limitations", 1)[1]
     english = english.split("\n## ", 1)[0]
-    assert "Windows and macOS" in english
-    assert "never built" in english
+    assert "never built" not in english
+    assert "pending" not in english.lower()
+    assert "macOS arm64 and Windows x64 bundles are built and tested in CI" in english
