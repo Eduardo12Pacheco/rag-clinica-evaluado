@@ -45,7 +45,7 @@ extras `openai` y `rerank`), desde `uv.lock`, excluyendo los grupos `dev` y
 | `hf-xet` | 1.8.0 | Apache-2.0 | https://pypi.org/project/hf-xet/ |
 | `httpcore` | 1.0.9 | BSD-3-Clause | https://pypi.org/project/httpcore/ |
 | `httpcore2` | 2.16.2 | BSD-3-Clause | https://pypi.org/project/httpcore2/ |
-| `httpx` | 0.28.1 | BSD-3-Clause | https://pypi.org/project/httpx/ |
+| `httpx` | 0.29.0 | BSD-3-Clause | https://pypi.org/project/httpx/ |
 | `httpx2` | 2.16.2 | BSD-3-Clause | https://pypi.org/project/httpx2/ |
 | `httpx2-jsfetch` | 1.0 | BSD-3-Clause | https://pypi.org/project/httpx2-jsfetch/ |
 | `huggingface-hub` | 2.4.0 | Apache-2.0 | https://pypi.org/project/huggingface-hub/ |
@@ -55,8 +55,8 @@ extras `openai` y `rerank`), desde `uv.lock`, excluyendo los grupos `dev` y
 | `jsonpointer` | 3.12 | BSD-3-Clause | https://pypi.org/project/jsonpointer/ |
 | `jsonschema` | 4.26.0 | MIT | https://pypi.org/project/jsonschema/ |
 | `jsonschema-specifications` | 2025.9.1 | MIT | https://pypi.org/project/jsonschema-specifications/ |
-| `langchain-core` | 1.8.4 | MIT | https://pypi.org/project/langchain-core/ |
-| `langchain-ollama` | 1.1.0 | MIT | https://pypi.org/project/langchain-ollama/ |
+| `langchain-core` | 1.8.5 | MIT | https://pypi.org/project/langchain-core/ |
+| `langchain-ollama` | 1.2.0 | MIT | https://pypi.org/project/langchain-ollama/ |
 | `langchain-openai` | 1.8.5 | MIT | https://pypi.org/project/langchain-openai/ |
 | `langchain-protocol` | 0.0.22 | MIT | https://pypi.org/project/langchain-protocol/ |
 | `langgraph` | 1.2.24 | MIT | https://pypi.org/project/langgraph/ |
@@ -112,7 +112,7 @@ extras `openai` y `rerank`), desde `uv.lock`, excluyendo los grupos `dev` y
 | `tokenizers` | 0.23.3 | Apache-2.0 | https://pypi.org/project/tokenizers/ |
 | `tqdm` | 4.70.1 | MPL-2.0 AND MIT | https://pypi.org/project/tqdm/ |
 | `truststore` | 0.10.5 | MIT | https://pypi.org/project/truststore/ |
-| `typer` | 0.29.2 | MIT | https://pypi.org/project/typer/ |
+| `typer` | 0.29.3 | MIT | https://pypi.org/project/typer/ |
 | `typing-extensions` | 4.16.0 | PSF-2.0 | https://pypi.org/project/typing-extensions/ |
 | `typing-inspection` | 0.4.5 | MIT | https://pypi.org/project/typing-inspection/ |
 | `tzdata` | 2026.6 | Apache-2.0 | https://pypi.org/project/tzdata/ |
